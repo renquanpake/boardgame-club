@@ -1,0 +1,53 @@
+{
+  "name": "boardgame-club",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc -b && vite build",
+    "assets": "node scripts/gen-assets.mjs",
+    "preview": "vite preview --host",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:unit": "vitest run",
+    "test:server": "vitest run --config vitest.config.server.ts",
+    "test:typecheck:server": "cd server && npx tsc --noEmit",
+    "test:integration": "vitest run --config vitest.config.node.ts",
+    "test:e2e": "playwright test",
+    "test:typecheck": "tsc --noEmit",
+    "test:all": "npm run test:typecheck && npm run build && npm run test:unit && npm run test:typecheck:server && npm run test:server && npm run test:integration && npm run test:e2e",
+    "lint": "tsc --noEmit",
+    "server": "cd server && npm start",
+    "server:dev": "cd server && npm run dev",
+    "start": "concurrently \"npm run server:dev\" \"npm run dev\""
+  },
+  "dependencies": {
+    "gsap": "^3.15.0",
+    "lucide-react": "^1.24.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2",
+    "zustand": "^4.5.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.47.2",
+    "@testing-library/jest-dom": "^6.5.0",
+    "@testing-library/react": "^16.0.1",
+    "@testing-library/user-event": "^14.5.2",
+    "@types/node": "^26.1.1",
+    "@types/react": "^18.3.11",
+    "@types/react-dom": "^18.3.0",
+    "@types/ws": "^8.18.1",
+    "@vitejs/plugin-react": "^4.3.2",
+    "autoprefixer": "^10.5.2",
+    "concurrently": "^10.0.3",
+    "jsdom": "^25.0.1",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.13",
+    "typescript": "^5.6.2",
+    "vite": "^5.4.8",
+    "vitest": "^2.1.2",
+    "ws": "^8.21.0"
+  }
+}

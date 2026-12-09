@@ -1,0 +1,141 @@
+{
+  "generator": "scripts/gen-assets.mjs",
+  "license": "original-generated",
+  "note": "全部素材由本脚本确定性合成，禁止引入商业游戏资产",
+  "sampleRate": 22050,
+  "bedRate": 16000,
+  "textures": {
+    "liar": {
+      "table": "assets/generated/textures/liar-table.svg",
+      "cardBack": "assets/generated/textures/liar-card-back.svg"
+    },
+    "dou": {
+      "table": "assets/generated/textures/dou-table.svg",
+      "cardBack": "assets/generated/textures/dou-card-back.svg"
+    },
+    "uno": {
+      "table": "assets/generated/textures/uno-table.svg",
+      "cardBack": "assets/generated/textures/uno-card-back.svg"
+    },
+    "avalon": {
+      "table": "assets/generated/textures/avalon-table.svg",
+      "cardBack": "assets/generated/textures/avalon-card-back.svg"
+    },
+    "spy": {
+      "table": "assets/generated/textures/spy-table.svg",
+      "cardBack": "assets/generated/textures/spy-card-back.svg"
+    }
+  },
+  "audio": {
+    "liar": {
+      "heartbeat": {
+        "file": "assets/generated/audio/liar-heartbeat.wav",
+        "bytes": 128044,
+        "sampleRate": 16000
+      },
+      "cylinderRattle": {
+        "file": "assets/generated/audio/liar-cylinderRattle.wav",
+        "bytes": 27386,
+        "sampleRate": 22050
+      },
+      "gunshot": {
+        "file": "assets/generated/audio/liar-gunshot.wav",
+        "bytes": 18566,
+        "sampleRate": 22050
+      },
+      "dryClick": {
+        "file": "assets/generated/audio/liar-dryClick.wav",
+        "bytes": 4012,
+        "sampleRate": 22050
+      }
+    },
+    "dou": {
+      "cardSlap": {
+        "file": "assets/generated/audio/dou-cardSlap.wav",
+        "bytes": 5776,
+        "sampleRate": 22050
+      },
+      "bombBoom": {
+        "file": "assets/generated/audio/dou-bombBoom.wav",
+        "bytes": 30912,
+        "sampleRate": 22050
+      },
+      "gong": {
+        "file": "assets/generated/audio/dou-gong.wav",
+        "bytes": 61782,
+        "sampleRate": 22050
+      },
+      "landlordStamp": {
+        "file": "assets/generated/audio/dou-landlordStamp.wav",
+        "bytes": 14156,
+        "sampleRate": 22050
+      }
+    },
+    "uno": {
+      "plasticClick": {
+        "file": "assets/generated/audio/uno-plasticClick.wav",
+        "bytes": 2690,
+        "sampleRate": 22050
+      },
+      "drawCard": {
+        "file": "assets/generated/audio/uno-drawCard.wav",
+        "bytes": 7982,
+        "sampleRate": 22050
+      },
+      "colorBurst": {
+        "file": "assets/generated/audio/uno-colorBurst.wav",
+        "bytes": 21212,
+        "sampleRate": 22050
+      },
+      "reverseChirp": {
+        "file": "assets/generated/audio/uno-reverseChirp.wav",
+        "bytes": 11510,
+        "sampleRate": 22050
+      }
+    },
+    "avalon": {
+      "bell": {
+        "file": "assets/generated/audio/avalon-bell.wav",
+        "bytes": 48554,
+        "sampleRate": 22050
+      },
+      "choirSwell": {
+        "file": "assets/generated/audio/avalon-choirSwell.wav",
+        "bytes": 70604,
+        "sampleRate": 22050
+      },
+      "bladeSting": {
+        "file": "assets/generated/audio/avalon-bladeSting.wav",
+        "bytes": 13274,
+        "sampleRate": 22050
+      },
+      "missionFail": {
+        "file": "assets/generated/audio/avalon-missionFail.wav",
+        "bytes": 27386,
+        "sampleRate": 22050
+      }
+    },
+    "spy": {
+      "drumHit": {
+        "file": "assets/generated/audio/spy-drumHit.wav",
+        "bytes": 16802,
+        "sampleRate": 22050
+      },
+      "crowdRoll": {
+        "file": "assets/generated/audio/spy-crowdRoll.wav",
+        "bytes": 61782,
+        "sampleRate": 22050
+      },
+      "revealSting": {
+        "file": "assets/generated/audio/spy-revealSting.wav",
+        "bytes": 27386,
+        "sampleRate": 22050
+      },
+      "undercoverHit": {
+        "file": "assets/generated/audio/spy-undercoverHit.wav",
+        "bytes": 36206,
+        "sampleRate": 22050
+      }
+    }
+  }
+}

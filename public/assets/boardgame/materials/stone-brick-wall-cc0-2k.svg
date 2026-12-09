@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <filter id="stoneNoise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04 0.04" numOctaves="5" seed="3" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0.28  0 0 0 0 0.26  0 0 0 0 0.22  0 0 0 0.6 0" result="stoneNoise"/>
+      <feComposite in="stoneNoise" in2="SourceGraphic" operator="in" result="textured"/>
+    </filter>
+    <linearGradient id="stoneGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3a3530"/>
+      <stop offset="40%" stop-color="#34302b"/>
+      <stop offset="70%" stop-color="#2e2a26"/>
+      <stop offset="100%" stop-color="#282420"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#stoneGrad)"/>
+  <rect width="512" height="512" filter="url(#stoneNoise)" opacity="0.4"/>
+  <!-- Brick pattern -->
+  <g fill="none" stroke="rgba(20,18,16,0.5)" stroke-width="1.5">
+    <!-- Row 1 -->
+    <line x1="0" y1="64" x2="512" y2="64"/>
+    <line x1="0" y1="128" x2="512" y2="128"/>
+    <line x1="0" y1="192" x2="512" y2="192"/>
+    <line x1="0" y1="256" x2="512" y2="256"/>
+    <line x1="0" y1="320" x2="512" y2="320"/>
+    <line x1="0" y1="384" x2="512" y2="384"/>
+    <line x1="0" y1="448" x2="512" y2="448"/>
+    <!-- Vertical - offset rows -->
+    <line x1="128" y1="0" x2="128" y2="64"/>
+    <line x1="384" y1="0" x2="384" y2="64"/>
+    <line x1="64" y1="64" x2="64" y2="128"/>
+    <line x1="256" y1="64" x2="256" y2="128"/>
+    <line x1="448" y1="64" x2="448" y2="128"/>
+    <line x1="128" y1="128" x2="128" y2="192"/>
+    <line x1="384" y1="128" x2="384" y2="192"/>
+    <line x1="64" y1="192" x2="64" y2="256"/>
+    <line x1="256" y1="192" x2="256" y2="256"/>
+    <line x1="448" y1="192" x2="448" y2="256"/>
+    <line x1="128" y1="256" x2="128" y2="320"/>
+    <line x1="384" y1="256" x2="384" y2="320"/>
+    <line x1="64" y1="320" x2="64" y2="384"/>
+    <line x1="256" y1="320" x2="256" y2="384"/>
+    <line x1="448" y1="320" x2="448" y2="384"/>
+    <line x1="128" y1="384" x2="128" y2="448"/>
+    <line x1="384" y1="384" x2="384" y2="448"/>
+    <line x1="64" y1="448" x2="64" y2="512"/>
+    <line x1="256" y1="448" x2="256" y2="512"/>
+    <line x1="448" y1="448" x2="448" y2="512"/>
+  </g>
+  <!-- Mortar highlight -->
+  <g fill="none" stroke="rgba(80,75,70,0.12)" stroke-width="0.5">
+    <line x1="0" y1="63" x2="512" y2="63"/>
+    <line x1="0" y1="127" x2="512" y2="127"/>
+    <line x1="0" y1="191" x2="512" y2="191"/>
+    <line x1="0" y1="255" x2="512" y2="255"/>
+    <line x1="0" y1="319" x2="512" y2="319"/>
+    <line x1="0" y1="383" x2="512" y2="383"/>
+    <line x1="0" y1="447" x2="512" y2="447"/>
+  </g>
+  <radialGradient id="stoneVig" cx="50%" cy="50%" r="70%">
+    <stop offset="60%" stop-color="rgba(0,0,0,0)"/>
+    <stop offset="100%" stop-color="rgba(0,0,0,0.35)"/>
+  </radialGradient>
+  <rect width="512" height="512" fill="url(#stoneVig)"/>
+</svg>

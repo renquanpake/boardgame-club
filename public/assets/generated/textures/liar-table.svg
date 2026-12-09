@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="11" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.16"/></feComponentTransfer>
+    </filter>
+    <radialGradient id="vign" cx="50%" cy="46%" r="72%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.42"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="#2a1a12"/>
+  <path d="M0 1.4 Q 128 10.2 256 1.4 T 512 -7.3" stroke="#7a4a24" stroke-opacity="0.16" fill="none" stroke-width="1.36"/><path d="M0 23.7 Q 128 36.9 256 23.7 T 512 10.6" stroke="#7a4a24" stroke-opacity="0.16" fill="none" stroke-width="2.15"/><path d="M0 47.1 Q 128 60.2 256 47.1 T 512 33.9" stroke="#7a4a24" stroke-opacity="0.16" fill="none" stroke-width="0.97"/><path d="M0 71.1 Q 128 85.0 256 71.1 T 512 57.2" stroke="#7a4a24" stroke-opacity="0.16" fill="none" stroke-width="1.23"/><path d="M0 95.2 Q 128 104.8 256 95.2 T 512 85.7" stroke="#7a4a24" stroke-opacity="0.16" fill="none" stroke-width="1.63"/><path d="M0 120.2 Q 128 130.1 256 120.2 T 512 110.3" stroke="#7a4a24" stroke-opacity="0.16" fill="none" stroke-width="1.57"/><path d="M0 143.6 Q 128 153.6 256 143.6 T 512 133.7" stroke="#7a4a24" stroke-opacity="0.16" fill="none" stroke-width="1.00"/><path d="M0 167.3 Q 128 181.0 256 167.3 T 512 153.6" stroke="#7a4a24" stroke-opacity="0.16" fill="none" stroke-width="0.86"/><path d="M0 188.0 Q 128 195.3 256 188.0 T 512 180.8" stroke="#7a4a24" stroke-opacity="0.16" fill="none" stroke-width="1.72"/><path d="M0 209.8 Q 128 219.4 256 209.8 T 512 200.1" stroke="#7a4a24" stroke-opacity="0.16" fill="none" stroke-width="2.28"/><path d="M0 237.6 Q 128 250.9 256 237.6 T 512 224.3" stroke="#7a4a24" stroke-opacity="0.16" fill="none" stroke-width="2.35"/><path d="M0 256.3 Q 128 265.9 256 256.3 T 512 246.7" stroke="#7a4a24" stroke-opacity="0.16" fill="none" stroke-width="2.04"/><path d="M0 279.5 Q 128 287.6 256 279.5 T 512 271.3" stroke="#7a4a24" stroke-opacity="0.16" fill="none" stroke-width="2.18"/><path d="M0 303.6 Q 128 312.4 256 303.6 T 512 294.8" stroke="#7a4a24" stroke-opacity="0.16" fill="none" stroke-width="2.19"/><path d="M0 330.3 Q 128 345.7 256 330.3 T 512 314.9" stroke="#7a4a24" stroke-opacity="0.16" fill="none" stroke-width="1.96"/><path d="M0 350.0 Q 128 360.6 256 350.0 T 512 339.4" stroke="#7a4a24" stroke-opacity="0.16" fill="none" stroke-width="1.75"/><path d="M0 375.8 Q 128 385.9 256 375.8 T 512 365.7" stroke="#7a4a24" stroke-opacity="0.16" fill="none" stroke-width="1.21"/><path d="M0 399.3 Q 128 409.9 256 399.3 T 512 388.8" stroke="#7a4a24" stroke-opacity="0.16" fill="none" stroke-width="0.88"/><path d="M0 423.5 Q 128 430.8 256 423.5 T 512 416.1" stroke="#7a4a24" stroke-opacity="0.16" fill="none" stroke-width="0.86"/><path d="M0 446.3 Q 128 456.3 256 446.3 T 512 436.3" stroke="#7a4a24" stroke-opacity="0.16" fill="none" stroke-width="1.73"/><path d="M0 467.1 Q 128 483.1 256 467.1 T 512 451.2" stroke="#7a4a24" stroke-opacity="0.16" fill="none" stroke-width="1.03"/><path d="M0 489.7 Q 128 496.1 256 489.7 T 512 483.3" stroke="#7a4a24" stroke-opacity="0.16" fill="none" stroke-width="1.63"/>
+  <rect width="512" height="512" filter="url(#grain)"/>
+  <rect width="512" height="512" fill="url(#vign)"/>
+</svg>

@@ -1,0 +1,4495 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+      * { font-family: 'Inter', sans-serif; }
+      .font-playfair { font-family: 'Playfair Display', serif; }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Noto Sans SC', system-ui, sans-serif;
+    background:
+      radial-gradient(circle at 50% -18%, rgba(212, 175, 95, 0.18), transparent 38rem),
+      radial-gradient(circle at 12% 18%, rgba(80, 57, 35, 0.34), transparent 28rem),
+      radial-gradient(circle at 92% 86%, rgba(49, 35, 29, 0.52), transparent 34rem),
+      linear-gradient(180deg, #171210 0%, #0f0d0c 52%, #0b0908 100%);
+    color: #e8dcc8;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid #d4af5f;
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #1a1614;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #4a4441;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #5a5450;
+  }
+}
+
+/* 2026-07-22 实体空间大厅：远景资产 + 可交互入口，不再使用 CSS 道具或魔法粒子。 */
+.club-lobby {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  color: #f1e7d2;
+  background: #17110d;
+}
+
+.club-lobby-backdrop {
+  position: fixed;
+  inset: 0;
+  background-image: url('/assets/boardgame/optimized/dark_wood-diffuse-2k.webp');
+  background-size: cover;
+  background-position: center;
+  filter: brightness(.42) saturate(.72);
+  transform: scale(1.02);
+}
+
+.club-lobby-shade {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 8, 6, .58);
+  box-shadow: inset 0 0 220px rgba(0, 0, 0, .82);
+}
+
+.club-lobby-content {
+  position: relative;
+  z-index: 1;
+  width: min(1380px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 104px 0 54px;
+}
+
+.club-lobby-heading {
+  max-width: 690px;
+  margin-bottom: 34px;
+}
+
+.club-kicker,
+.club-section-label {
+  color: #caa864;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+
+.club-lobby-heading h1 {
+  margin: 8px 0 10px;
+  font-family: 'Noto Serif SC', 'Songti SC', serif;
+  font-size: clamp(34px, 4vw, 58px);
+  font-weight: 600;
+  letter-spacing: .02em;
+  text-shadow: 0 3px 30px rgba(0, 0, 0, .72);
+}
+
+.club-lobby-heading p:last-child {
+  color: rgba(241, 231, 210, .7);
+  font-size: 14px;
+}
+
+.club-lobby-layout {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.club-concierge {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid rgba(202, 168, 100, .27);
+  background: rgba(22, 15, 11, .9);
+  box-shadow: 0 22px 70px rgba(0, 0, 0, .38);
+}
+
+.club-concierge-block {
+  display: grid;
+  gap: 10px;
+}
+
+.club-code-entry {
+  display: grid;
+  grid-template-columns: 1fr 42px;
+  overflow: hidden;
+  border: 1px solid rgba(202, 168, 100, .28);
+  background: #110d0a;
+}
+
+.club-code-entry input {
+  min-width: 0;
+  padding: 11px 12px;
+  border: 0;
+  outline: 0;
+  color: #f1e7d2;
+  background: transparent;
+  font-family: ui-monospace, monospace;
+  letter-spacing: .14em;
+}
+
+.club-code-entry button {
+  display: grid;
+  place-items: center;
+  color: #17110d;
+  background: #caa864;
+}
+
+.club-code-entry button:disabled { opacity: .35; }
+.club-inline-error { color: #e49589; font-size: 12px; }
+.quick-phrase-copy { display: inline-flex; align-items: center; gap: 5px; }
+
+.club-current-room,
+.club-secondary-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 12px;
+  border: 1px solid rgba(202, 168, 100, .22);
+  color: #ead9b7;
+  background: rgba(255, 255, 255, .025);
+  text-align: left;
+}
+
+.club-current-room span { display: grid; flex: 1; font-family: ui-monospace, monospace; }
+.club-current-room small { color: rgba(241, 231, 210, .55); font-family: inherit; font-size: 10px; }
+.club-secondary-link { margin-top: auto; font-size: 12px; }
+
+.club-room-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-auto-rows: 210px;
+  gap: 12px;
+}
+
+.lobby-room-entry {
+  position: relative;
+  grid-column: span 2;
+  overflow: hidden;
+  min-width: 0;
+  border: 1px solid rgba(233, 216, 178, .22);
+  color: #fff7e8;
+  background: #18120f;
+  text-align: left;
+  isolation: isolate;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, .38);
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+
+.lobby-room-entry:nth-child(4),
+.lobby-room-entry:nth-child(5) { grid-column: span 3; }
+
+.lobby-room-entry img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(.7) saturate(.78);
+  transition: transform .55s ease, filter .35s ease;
+}
+
+.lobby-room-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 7, 6, .27);
+  box-shadow: inset 0 -120px 90px rgba(0, 0, 0, .82);
+}
+
+.lobby-room-copy {
+  position: absolute;
+  left: 18px;
+  bottom: 16px;
+  z-index: 1;
+  display: grid;
+  gap: 3px;
+}
+
+.lobby-room-copy small { color: #d7b976; font-size: 10px; letter-spacing: .12em; }
+.lobby-room-copy strong { font-family: 'Noto Serif SC', 'Songti SC', serif; font-size: 22px; letter-spacing: .08em; }
+.lobby-room-copy span { display: flex; align-items: center; gap: 5px; color: rgba(255, 247, 232, .68); font-size: 11px; }
+
+.lobby-room-action {
+  position: absolute;
+  right: 14px;
+  bottom: 16px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #ecd395;
+  font-size: 12px;
+  opacity: .72;
+}
+
+.lobby-room-entry:hover,
+.lobby-room-entry:focus-visible {
+  z-index: 2;
+  border-color: rgba(230, 197, 123, .68);
+  box-shadow: 0 24px 58px rgba(0, 0, 0, .56);
+  transform: translateY(-4px);
+}
+
+.lobby-room-entry:hover img,
+.lobby-room-entry:focus-visible img { transform: scale(1.045); filter: brightness(.86) saturate(.9); }
+
+@media (max-width: 900px) {
+  .club-lobby-content { width: min(100% - 32px, 760px); padding-top: 92px; }
+  .club-lobby-layout { grid-template-columns: 1fr; }
+  .club-concierge { display: grid; grid-template-columns: 1fr 1fr; }
+  .club-secondary-link { margin-top: 0; }
+  .club-room-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 220px; }
+  .lobby-room-entry,
+  .lobby-room-entry:nth-child(4),
+  .lobby-room-entry:nth-child(5) { grid-column: span 1; }
+  .lobby-room-entry:last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 540px) {
+  .club-lobby { overflow: auto; }
+  .club-lobby-content { width: calc(100% - 24px); padding: 78px 0 28px; }
+  .club-lobby-heading { margin-bottom: 22px; }
+  .club-lobby-heading p:last-child { max-width: 34ch; }
+  .club-concierge { grid-template-columns: 1fr; padding: 14px; }
+  .club-room-grid { display: flex; flex-direction: column; gap: 10px; }
+  .lobby-room-entry { min-height: 158px; }
+  .lobby-room-copy strong { font-size: 20px; }
+  .lobby-room-entry:hover { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lobby-room-entry,
+  .lobby-room-entry img { transition: none; }
+}
+
+@layer components {
+  .touch-target {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .text-shadow-candle {
+    text-shadow: 0 0 8px rgba(245, 230, 200, 0.3);
+  }
+
+  .bg-club-gradient {
+    background: linear-gradient(180deg, #1a1614 0%, #0f0d0c 100%);
+  }
+
+  /* Club entrance hall background — deep walnut, parchment dust, brass light */
+  .bg-club-hall {
+    background:
+      linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(255,255,255,0.012) 1px, transparent 1px),
+      radial-gradient(ellipse at 48% -12%, rgba(212,175,95,0.14) 0%, transparent 46%),
+      radial-gradient(ellipse at 6% 20%, rgba(94,64,36,0.24) 0%, transparent 34%),
+      radial-gradient(ellipse at 92% 96%, rgba(61,47,38,0.42) 0%, transparent 42%),
+      linear-gradient(180deg, #18130f 0%, #100d0b 58%, #090807 100%);
+    background-size: 46px 46px, 46px 46px, auto, auto, auto, auto;
+  }
+
+  .card-club {
+    background:
+      linear-gradient(135deg, rgba(73, 53, 40, 0.74) 0%, rgba(38, 29, 24, 0.88) 58%, rgba(24, 19, 16, 0.92) 100%),
+      radial-gradient(circle at 20% 0%, rgba(212,175,95,0.08), transparent 34rem);
+    border: 1px solid rgba(184, 149, 74, 0.18);
+    border-radius: 16px;
+    backdrop-filter: blur(14px) saturate(1.12);
+    box-shadow:
+      inset 0 1px 0 rgba(245,230,200,0.06),
+      inset 0 -1px 0 rgba(0,0,0,0.28),
+      0 10px 34px rgba(0,0,0,0.28);
+    position: relative;
+  }
+
+  .card-club-hover {
+    transition: transform 0.28s cubic-bezier(0.16,1,0.3,1), border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease, filter 0.28s ease;
+  }
+  .card-club-hover:hover {
+    transform: translateY(-3px);
+    border-color: rgba(212, 175, 95, 0.42);
+    filter: saturate(1.05);
+    box-shadow:
+      0 18px 46px rgba(0, 0, 0, 0.42),
+      0 0 22px rgba(184, 149, 74, 0.10),
+      inset 0 1px 0 rgba(245,230,200,0.08);
+  }
+
+  .lux-panel {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .lux-panel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(115deg, transparent 0%, rgba(245,230,200,0.05) 30%, transparent 48%),
+      radial-gradient(circle at 16% 8%, rgba(212,175,95,0.08), transparent 20rem);
+    opacity: 0.75;
+  }
+
+  /* ─── Invitation / credential card — 实体邀请函质感 ─── */
+  .invite-card {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 30% 18%, rgba(245,230,200,0.045), transparent 42%),
+      radial-gradient(circle at 72% 82%, rgba(184,149,74,0.035), transparent 42%),
+      linear-gradient(135deg, rgba(73,53,40,0.76) 0%, rgba(38,29,24,0.9) 58%, rgba(24,19,16,0.94) 100%);
+    border: 1px solid rgba(184,149,74,0.24);
+    border-radius: 16px;
+    box-shadow:
+      inset 0 1px 0 rgba(245,230,200,0.09),
+      inset 0 -1px 0 rgba(0,0,0,0.32),
+      0 14px 44px rgba(0,0,0,0.34);
+  }
+
+  /* Engraved double-rule inner border — 压花双线 */
+  .invite-card::before {
+    content: '';
+    position: absolute;
+    inset: 9px;
+    border: 1px solid rgba(184,149,74,0.13);
+    border-radius: 10px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Paper grain + sheen overlay */
+  .invite-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    pointer-events: none;
+    background:
+      linear-gradient(115deg, transparent 0%, rgba(245,230,200,0.04) 30%, transparent 50%),
+      repeating-linear-gradient(45deg, transparent 0px, rgba(245,230,200,0.014) 1px, transparent 2px, transparent 5px);
+    opacity: 0.85;
+  }
+
+  /* Wax seal — 蜡封 */
+  .wax-seal {
+    position: relative;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 38% 30%, rgba(255,200,180,0.42), transparent 42%),
+      radial-gradient(circle at 50% 50%, #9a2d2d 0%, #6b1d1d 62%, #421010 100%);
+    box-shadow:
+      inset 0 2px 4px rgba(255,200,180,0.22),
+      inset 0 -3px 7px rgba(0,0,0,0.52),
+      0 5px 12px rgba(0,0,0,0.42);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .wax-seal::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    border: 1px dashed rgba(245,230,200,0.22);
+  }
+
+  /* Corner flourish — 角饰 */
+  .invite-corner {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    pointer-events: none;
+    opacity: 0.32;
+    z-index: 2;
+  }
+  .invite-corner-tl { top: 15px; left: 15px; }
+  .invite-corner-tr { top: 15px; right: 15px; transform: scaleX(-1); }
+  .invite-corner-bl { bottom: 15px; left: 15px; transform: scaleY(-1); }
+  .invite-corner-br { bottom: 15px; right: 15px; transform: scale(-1, -1); }
+
+  /* Credential serial text — 会员编号 */
+  .credential-serial {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    letter-spacing: 0.18em;
+    font-size: 10px;
+    color: rgba(184,149,74,0.45);
+  }
+
+  /* ─── Room table seating — 座位围绕桌子 ─── */
+  .room-table-area {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+  }
+
+  /* Central game table */
+  .room-table-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 36%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 1px solid rgba(184,149,74,0.25);
+    box-shadow:
+      inset 0 1px 0 rgba(245,230,200,0.1),
+      inset 0 0 40px rgba(0,0,0,0.3),
+      0 12px 36px rgba(0,0,0,0.4);
+    overflow: hidden;
+  }
+
+  /* Table surface sheen + theme tint overlay */
+  .room-table-center::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+      radial-gradient(circle at 40% 30%, rgba(255,255,255,0.07), transparent 50%),
+      radial-gradient(ellipse at 50% 50%, var(--room-theme-glow, rgba(184,149,74,0.15)) 0%, transparent 70%),
+      linear-gradient(160deg, transparent 0%, rgba(0,0,0,0.18) 100%);
+    pointer-events: none;
+  }
+
+  .room-table-center::after {
+    content: '';
+    position: absolute;
+    inset: 8%;
+    border-radius: 50%;
+    border: 1px dashed rgba(245,230,200,0.1);
+    pointer-events: none;
+  }
+
+  /* Seats positioned radially */
+  .room-seat {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 104px;
+    max-width: 26%;
+    animation: seatEnter 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  @keyframes seatEnter {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.7);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+
+  /* Ready-state glow */
+  .room-seat.is-ready {
+    filter: drop-shadow(0 0 10px rgba(80, 200, 120, 0.35));
+  }
+
+  .room-seat.is-ready .seat-badge-ring {
+    box-shadow: 0 0 0 2px rgba(80, 200, 120, 0.4), 0 0 16px rgba(80, 200, 120, 0.25);
+  }
+
+  /* Empty seat — dashed ghost */
+  .room-seat.is-empty .seat-inner {
+    border-style: dashed;
+    opacity: 0.5;
+  }
+
+  .seat-inner {
+    background: linear-gradient(135deg, rgba(61,47,38,0.72) 0%, rgba(24,19,16,0.88) 100%);
+    border: 1px solid rgba(184,149,74,0.16);
+    border-radius: 14px;
+    padding: 0.5rem 0.35rem;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+  }
+
+  .room-seat:not(.is-empty) .seat-inner:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.4);
+  }
+
+  /* Mobile: collapse to vertical stack with table on top */
+  @media (max-width: 767px) {
+    .room-table-area {
+      aspect-ratio: auto;
+      max-width: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .room-table-center {
+      position: static;
+      transform: none;
+      width: 100%;
+      aspect-ratio: auto;
+      border-radius: 16px;
+      padding: 1.25rem 1rem;
+    }
+    .room-seat {
+      position: static;
+      transform: none;
+      width: 100%;
+      max-width: none;
+      animation: seatEnterMobile 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+    @keyframes seatEnterMobile {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+
+  .page-title {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: "Noto Serif SC", Georgia, serif;
+    color: #d4af5f;
+    letter-spacing: 0.04em;
+  }
+
+  .page-title::before {
+    content: '';
+    width: 0.25rem;
+    height: 1.35rem;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #f5d67e, #8a7038);
+    box-shadow: 0 0 14px rgba(212,175,95,0.36);
+  }
+
+  .surface-shine {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .surface-shine::after {
+    content: '';
+    position: absolute;
+    inset: -60% auto -60% -40%;
+    width: 38%;
+    transform: rotate(18deg);
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.16), transparent);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .surface-shine:hover::after {
+    animation: brassSweep 0.9s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  /* Door frame — five invitation-card entrances */
+  .door-frame {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 18px;
+    transition: transform 0.42s cubic-bezier(0.16,1,0.3,1), box-shadow 0.42s ease, border-color 0.32s ease, filter 0.32s ease;
+    border: 1px solid color-mix(in srgb, var(--theme-accent, #b8954a) 40%, transparent);
+    box-shadow:
+      0 18px 54px rgba(0,0,0,0.34),
+      inset 0 1px 0 rgba(255,255,255,0.08),
+      inset 0 -1px 0 rgba(0,0,0,0.42);
+    transform-style: preserve-3d;
+  }
+
+  .door-frame:hover {
+    transform: translateY(-7px) rotateX(1deg);
+    filter: saturate(1.08) brightness(1.04);
+    box-shadow:
+      0 28px 72px rgba(0,0,0,0.56),
+      0 0 34px color-mix(in srgb, var(--theme-accent, #b8954a) 20%, transparent),
+      inset 0 1px 0 rgba(255,255,255,0.11);
+  }
+
+  .door-frame::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.06) 0%, transparent 28%, rgba(0,0,0,0.38) 100%),
+      radial-gradient(circle at 24% 0%, color-mix(in srgb, var(--theme-accent, #b8954a) 22%, transparent), transparent 54%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .door-frame::after {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    border: 1px solid color-mix(in srgb, var(--theme-accent, #b8954a) 36%, transparent);
+    border-radius: 14px;
+    pointer-events: none;
+    z-index: 2;
+    transition: border-color 0.32s ease, inset 0.32s ease;
+  }
+
+  .door-frame:hover::after {
+    inset: 8px;
+    border-color: color-mix(in srgb, var(--theme-accent, #b8954a) 68%, transparent);
+  }
+
+  .door-frame .invitation-fold {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 74px;
+    height: 74px;
+    background:
+      linear-gradient(135deg, rgba(255,255,255,0.18), transparent 48%),
+      color-mix(in srgb, var(--theme-accent, #b8954a) 18%, rgba(255,255,255,0.04));
+    clip-path: polygon(100% 0, 100% 100%, 0 0);
+    opacity: 0.72;
+    z-index: 3;
+  }
+
+  .invitation-seal {
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.16),
+      inset 0 -10px 16px rgba(0,0,0,0.18),
+      0 10px 24px rgba(0,0,0,0.34),
+      0 0 18px color-mix(in srgb, var(--theme-accent, #b8954a) 18%, transparent);
+    transition: transform 0.36s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.36s ease;
+  }
+
+  .door-frame:hover .invitation-seal {
+    transform: translateY(-2px) scale(1.04) rotate(-2deg);
+  }
+
+  .door-frame .invitation-cta {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .door-frame:hover .invitation-cta {
+    box-shadow: 0 0 18px color-mix(in srgb, var(--theme-accent, #b8954a) 26%, transparent);
+  }
+
+  .identity-avatar {
+    clip-path: polygon(50% 0%, 90% 18%, 82% 80%, 50% 100%, 18% 80%, 10% 18%);
+    border-radius: 0 !important;
+  }
+
+  .identity-avatar::before {
+    content: '';
+    position: absolute;
+    inset: 14%;
+    border: 1px solid rgba(245,230,200,0.14);
+    clip-path: inherit;
+    pointer-events: none;
+  }
+
+  .identity-card {
+    background:
+      linear-gradient(135deg, rgba(232,220,200,0.07), transparent 42%),
+      linear-gradient(180deg, rgba(61,47,38,0.72), rgba(24,19,16,0.88));
+    border: 1px solid rgba(212,175,95,0.18);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.08),
+      0 12px 34px rgba(0,0,0,0.32);
+  }
+
+  .seat-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+  }
+
+  .seat-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 50% -20%, rgba(212,175,95,0.10), transparent 54%),
+      linear-gradient(180deg, rgba(255,255,255,0.04), transparent 35%);
+    opacity: 0.75;
+  }
+
+  .seat-card > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .ledger-card {
+    background:
+      linear-gradient(90deg, rgba(184,149,74,0.16) 0 3px, transparent 3px),
+      linear-gradient(135deg, rgba(61,47,38,0.66), rgba(26,22,18,0.86));
+  }
+
+  /* Plaque — room code plate */
+  .plaque {
+    background:
+      linear-gradient(135deg, rgba(184,149,74,0.18) 0%, rgba(42,31,26,0.72) 100%),
+      radial-gradient(circle at 50% 0%, rgba(245,230,200,0.12), transparent 56%);
+    border: 2px solid rgba(184,149,74,0.34);
+    border-radius: 16px;
+    box-shadow:
+      inset 0 1px 0 rgba(245,230,200,0.14),
+      inset 0 -12px 24px rgba(0,0,0,0.20),
+      0 10px 28px rgba(0,0,0,0.32);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .plaque::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(184,149,74,0.06) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  /* Invitation ticket */
+  .ticket {
+    background:
+      linear-gradient(135deg, rgba(78,58,42,0.78) 0%, rgba(35,27,22,0.94) 100%),
+      radial-gradient(circle at 20% 0%, rgba(212,175,95,0.10), transparent 38rem);
+    border: 1px solid rgba(184,149,74,0.26);
+    border-radius: 18px;
+    position: relative;
+    box-shadow:
+      0 18px 48px rgba(0,0,0,0.36),
+      inset 0 1px 0 rgba(245,230,200,0.10),
+      inset 0 -1px 0 rgba(0,0,0,0.36);
+  }
+
+  .ticket::before,
+  .ticket::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #0f0d0c;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .ticket::before { left: -12px; }
+  .ticket::after { right: -12px; }
+
+  .ticket-grid {
+    background-image:
+      linear-gradient(rgba(184,149,74,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(184,149,74,0.06) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  /* Toggle switch */
+  .toggle-switch {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    border-radius: 9999px;
+    transition: background 0.22s cubic-bezier(0.2,0,0,1);
+    cursor: pointer;
+    border: none;
+  }
+  .toggle-switch span {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 9999px;
+    background: #e8dcc8;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+
+  .dev-scenario {
+    opacity: 0.16;
+    transform: scale(0.92);
+    transform-origin: bottom right;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+
+  .dev-scenario:hover,
+  .dev-scenario:focus-within {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Staggered entrance helper */
+  .stagger-item {
+    opacity: 0;
+    animation: staggerIn 0.4s cubic-bezier(0.16,1,0.3,1) both;
+  }
+
+  @keyframes staggerIn {
+    0% {
+      opacity: 0;
+      transform: translateY(10px);
+      filter: blur(2px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes brassSweep {
+    0% {
+      opacity: 0;
+      transform: translateX(0) rotate(18deg);
+    }
+    18% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateX(360%) rotate(18deg);
+    }
+  }
+
+  @keyframes softFloat {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  /* ─── Cross layout: 4 corners + 1 center (desktop only) ─── */
+  .game-card-cell {
+    grid-column: auto;
+    grid-row: auto;
+    display: flex;
+  }
+  .game-card-cell:nth-child(1) { grid-column: 1; grid-row: 1; } /* 斗地主 top-left */
+  .game-card-cell:nth-child(2) { grid-column: 3; grid-row: 1; } /* UNO top-right */
+  .game-card-cell:nth-child(3) { grid-column: 1; grid-row: 3; } /* 阿瓦隆 bottom-left */
+  .game-card-cell:nth-child(4) { grid-column: 3; grid-row: 3; } /* 谁是卧底 bottom-right */
+  .game-card-cell:nth-child(5) { grid-column: 2; grid-row: 2; } /* 骗子酒馆 center */
+
+  /* Responsive: collapse cross layout into natural flow on tablet & mobile */
+  @media (max-width: 1023px) {
+    .game-card-cell,
+    .game-card-cell:nth-child(n) {
+      grid-column: auto;
+      grid-row: auto;
+    }
+  }
+
+  .game-card {
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+
+  .game-card:hover {
+    box-shadow:
+      0 20px 60px rgba(0, 0, 0, 0.5),
+      0 0 40px var(--theme-glow, rgba(184, 149, 74, 0.2));
+  }
+
+  /* ─── Magical ink/liquid pool background ─── */
+  .magic-pool {
+    position: absolute;
+    inset: -20%;
+    background:
+      radial-gradient(ellipse at 30% 40%, rgba(80, 60, 180, 0.25) 0%, transparent 50%),
+      radial-gradient(ellipse at 70% 30%, rgba(30, 90, 160, 0.22) 0%, transparent 48%),
+      radial-gradient(ellipse at 50% 70%, rgba(120, 60, 40, 0.18) 0%, transparent 52%),
+      radial-gradient(ellipse at 40% 50%, rgba(184, 149, 74, 0.15) 0%, transparent 42%),
+      radial-gradient(circle at 50% 50%, rgba(15, 10, 5, 0.9) 0%, transparent 70%);
+    filter: blur(40px) saturate(1.4);
+    animation: magicPoolDrift 12s ease-in-out infinite;
+  }
+
+  .magic-pool-ripple {
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-conic-gradient(
+        from 0deg at 50% 50%,
+        transparent 0deg 8deg,
+        rgba(212, 175, 95, 0.03) 8deg 10deg
+      );
+    animation: magicRippleSpin 40s linear infinite;
+    opacity: 0.6;
+  }
+
+  @keyframes magicPoolDrift {
+    0%, 100% {
+      transform: translate(0, 0) scale(1);
+      opacity: 0.8;
+    }
+    25% {
+      transform: translate(3%, -2%) scale(1.05);
+      opacity: 0.9;
+    }
+    50% {
+      transform: translate(-2%, 3%) scale(0.96);
+      opacity: 0.75;
+    }
+    75% {
+      transform: translate(-3%, -1%) scale(1.03);
+      opacity: 0.85;
+    }
+  }
+
+  @keyframes magicRippleSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* ─── Entrance animation helpers ─── */
+  .animate-page-enter {
+    animation: pageEnter 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease both;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-badge-pop {
+    animation: badgePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  .animate-shake-x {
+    animation: shakeX 0.4s ease;
+  }
+
+  @keyframes pageEnter {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes badgePop {
+    from { opacity: 0; transform: scale(0.5); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes shakeX {
+    0%, 100% { transform: translateX(0); }
+    20%      { transform: translateX(-6px); }
+    40%      { transform: translateX(6px); }
+    60%      { transform: translateX(-4px); }
+    80%      { transform: translateX(4px); }
+  }
+
+  /* ─── Surface shine sweep ─── */
+  .surface-shine {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .surface-shine::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 40%,
+      rgba(212, 175, 95, 0.12) 45%,
+      rgba(245, 230, 200, 0.18) 50%,
+      rgba(212, 175, 95, 0.12) 55%,
+      transparent 60%
+    );
+    transform: translateX(-100%) rotate(18deg);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .surface-shine:hover::after {
+    animation: brassSweep 0.9s ease forwards;
+  }
+
+
+  /* ─── Lithos Hero Animations ─── */
+  .hero-anim {
+    opacity: 0;
+    animation-fill-mode: forwards;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes heroReveal {
+    0% { opacity: 0; transform: translateY(28px); filter: blur(12px); }
+    100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+  }
+
+  @keyframes heroFadeUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes heroZoom {
+    0% { transform: scale(1.12); }
+    100% { transform: scale(1); }
+  }
+
+  .hero-reveal {
+    animation-name: heroReveal;
+    animation-duration: 1.1s;
+  }
+
+  .hero-fade {
+    animation-name: heroFadeUp;
+    animation-duration: 1s;
+  }
+
+  .hero-zoom {
+    animation: heroZoom 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+
+
+  /* ─── Lobby Page: Wood Table Background ─── */
+  .bg-wood-table {
+    background-color: #1a1410;
+    background-image:
+      /* Wood grain texture */
+      repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        rgba(139, 90, 43, 0.03) 1px,
+        transparent 2px,
+        transparent 20px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        rgba(0, 0, 0, 0.05) 1px,
+        transparent 2px,
+        transparent 8px
+      ),
+      /* Ambient lighting */
+      radial-gradient(ellipse at 50% 0%, rgba(212, 175, 95, 0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 20% 80%, rgba(184, 149, 74, 0.06) 0%, transparent 40%),
+      radial-gradient(ellipse at 80% 80%, rgba(212, 175, 95, 0.06) 0%, transparent 40%),
+      linear-gradient(180deg, #1a1410 0%, #0f0c0a 50%, #0a0908 100%);
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Floating dust particles */
+  .dust-particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: rgba(212, 175, 95, 0.4);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: dustFloat linear infinite;
+  }
+
+  @keyframes dustFloat {
+    0% {
+      transform: translateY(0) translateX(0) scale(1);
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-100vh) translateX(50px) scale(0.5);
+      opacity: 0;
+    }
+  }
+
+  /* Central water ripple / glass effect */
+  .center-glass-pool {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, rgba(212, 175, 95, 0.05) 0%, transparent 70%),
+      radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.03) 0%, transparent 50%);
+    backdrop-filter: blur(2px);
+    border: 1px solid rgba(212, 175, 95, 0.08);
+    box-shadow:
+      inset 0 0 60px rgba(0, 0, 0, 0.3),
+      0 0 40px rgba(0, 0, 0, 0.2);
+    animation: glassPulse 8s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .center-glass-pool::before {
+    content: '';
+    position: absolute;
+    inset: 20px;
+    border-radius: 50%;
+    border: 1px solid rgba(212, 175, 95, 0.05);
+    animation: rippleSpin 30s linear infinite;
+  }
+
+  .center-glass-pool::after {
+    content: '';
+    position: absolute;
+    inset: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(212, 175, 95, 0.03);
+    animation: rippleSpin 20s linear infinite reverse;
+  }
+
+  @keyframes glassPulse {
+    0%, 100% {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 0.6;
+    }
+    50% {
+      transform: translate(-50%, -50%) scale(1.05);
+      opacity: 0.8;
+    }
+  }
+
+  @keyframes rippleSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* Star particles in center */
+  .star-particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: starTwinkle 3s ease-in-out infinite;
+  }
+
+  @keyframes starTwinkle {
+    0%, 100% {
+      opacity: 0.3;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.5);
+    }
+  }
+
+  /* Game card 3D hover effects */
+  .game-card-3d {
+    transform-style: preserve-3d;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+    will-change: transform;
+  }
+
+  .game-card-3d:hover {
+    transform: translateY(-12px) rotateX(2deg) rotateY(0deg);
+    box-shadow:
+      0 30px 60px rgba(0, 0, 0, 0.5),
+      0 0 40px rgba(212, 175, 95, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  /* Physical box edge — 实体游戏盒边沿厚度感 */
+  .game-card-3d::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow:
+      inset 0 0 0 1px rgba(255,255,255,0.05),
+      inset 0 -28px 44px -22px rgba(0,0,0,0.38);
+  }
+
+  .game-card-3d:hover .invitation-seal {
+    transform: translateY(-8px) scale(1.05);
+  }
+
+  /* Metal plaque effect */
+  .metal-plaque {
+    background: linear-gradient(135deg, rgba(184, 149, 74, 0.15) 0%, rgba(42, 31, 26, 0.8) 100%);
+    border: 1px solid rgba(184, 149, 74, 0.3);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.3),
+      0 4px 12px rgba(0, 0, 0, 0.3);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Nav button hover glow */
+  .nav-btn {
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .nav-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(212, 175, 95, 0.3);
+  }
+
+  .nav-btn.active {
+    background: linear-gradient(135deg, rgba(212, 175, 95, 0.2) 0%, rgba(184, 149, 74, 0.15) 100%);
+    border-color: rgba(212, 175, 95, 0.5);
+    box-shadow: 0 0 20px rgba(212, 175, 95, 0.2);
+  }
+
+  /* Room item hover */
+  .room-item {
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .room-item:hover {
+    transform: translateX(4px);
+    border-color: rgba(212, 175, 95, 0.4);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Input glow effect */
+  .input-glow {
+    transition: all 0.3s ease;
+  }
+
+  .input-glow:focus {
+    border-color: rgba(212, 175, 95, 0.6);
+    box-shadow: 0 0 0 3px rgba(212, 175, 95, 0.1), 0 0 20px rgba(212, 175, 95, 0.1);
+  }
+
+  /* Text breathing glow */
+  .text-glow {
+    animation: textGlow 3s ease-in-out infinite;
+  }
+
+  @keyframes textGlow {
+    0%, 100% {
+      text-shadow: 0 0 8px rgba(212, 175, 95, 0.3);
+    }
+    50% {
+      text-shadow: 0 0 16px rgba(212, 175, 95, 0.6), 0 0 24px rgba(212, 175, 95, 0.3);
+    }
+  }
+
+  /* ─── Media queries for lobby ─── */
+  @media (max-width: 768px) {
+    .center-glass-pool {
+      width: 280px;
+      height: 280px;
+    }
+  }
+
+
+  /* Card flip animation for dou */
+  .card-flip {
+    animation: cardFlip 3s ease-in-out infinite;
+  }
+
+  @keyframes cardFlip {
+    0%, 100% { transform: rotateY(0deg) rotate(-3deg); }
+    50% { transform: rotateY(180deg) rotate(3deg); }
+  }
+
+  /* Bounce animation for UNO */
+  .card-bounce {
+    animation: cardBounce 2s ease-in-out infinite;
+  }
+
+  @keyframes cardBounce {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+  }
+
+  /* Pulse for avalon emblem */
+  .emblem-pulse {
+    animation: emblemPulse 4s ease-in-out infinite;
+  }
+
+  @keyframes emblemPulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(197, 164, 74, 0.3); }
+    50% { box-shadow: 0 0 40px rgba(197, 164, 74, 0.6), 0 0 60px rgba(197, 164, 74, 0.3); }
+  }
+
+  /* Eye glow for spy */
+  .eye-glow {
+    animation: eyeGlow 3s ease-in-out infinite;
+  }
+
+  @keyframes eyeGlow {
+    0%, 100% { box-shadow: 0 0 10px rgba(232, 224, 208, 0.3); }
+    50% { box-shadow: 0 0 20px rgba(232, 224, 208, 0.6), 0 0 30px rgba(232, 224, 208, 0.3); }
+  }
+
+  /* ─── Full-screen Scene UI (game table background) ─── */
+
+  /* Scene root — establishes stacking context for the game viewport */
+  .scene-root {
+    position: relative;
+    min-height: calc(100vh - 64px);
+    isolation: isolate;
+  }
+
+  /* Fixed full-viewport background image layer */
+  .scene-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    pointer-events: none;
+  }
+
+  /* Gradient overlay for text contrast — sits above background, below content */
+  .scene-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* Vignette glow for ambiance — adds depth around edges */
+  .scene-vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    background: radial-gradient(ellipse at 50% 45%, transparent 40%, rgba(0,0,0,0.35) 100%);
+    pointer-events: none;
+  }
+
+  /* Content layer — all interactive elements live here */
+  .scene-content {
+    position: relative;
+    z-index: 10;
+  }
+
+  /* Semi-transparent header bar floating on the scene */
+  .scene-header-bar {
+    background: linear-gradient(180deg, rgba(15,12,10,0.72) 0%, rgba(15,12,10,0.45) 100%);
+    backdrop-filter: blur(10px) saturate(1.1);
+    border: 1px solid rgba(184,149,74,0.18);
+    border-radius: 14px;
+    box-shadow:
+      inset 0 1px 0 rgba(245,230,200,0.06),
+      0 8px 24px rgba(0,0,0,0.3);
+  }
+
+  /* ponytail: floating header — compact, doesn't block the table view */
+  .scene-mode {
+    min-height: 100vh;
+  }
+
+  .scene-floating-header {
+    position: fixed;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+    width: min(94vw, 640px);
+    background: linear-gradient(180deg, rgba(12,10,8,0.82) 0%, rgba(15,12,10,0.6) 100%);
+    backdrop-filter: blur(12px) saturate(1.1);
+    border: 1px solid rgba(184,149,74,0.16);
+    border-radius: 12px;
+    box-shadow:
+      inset 0 1px 0 rgba(245,230,200,0.06),
+      0 6px 20px rgba(0,0,0,0.35);
+    padding: 6px 10px;
+  }
+
+  .scene-floating-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .scene-exit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: rgba(184,149,74,0.08);
+    border: 1px solid rgba(184,149,74,0.15);
+    color: #c4b497;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .scene-exit-btn:hover {
+    background: rgba(184,149,74,0.18);
+    border-color: rgba(184,149,74,0.35);
+    color: #e8dcc8;
+  }
+
+  .scene-game-area {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    padding: 56px 4px 88px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .scene-error-banner {
+    border-radius: 10px;
+    border: 1px solid rgba(180,40,30,0.3);
+    background: rgba(80,20,15,0.4);
+    backdrop-filter: blur(6px);
+    padding: 8px 12px;
+    font-size: 13px;
+    color: #f87171;
+    margin: 0 8px 8px;
+  }
+
+  /* Mobile: compact floating header */
+  @media (max-width: 767px) {
+    .scene-floating-header {
+      top: 4px;
+      width: 96vw;
+      padding: 4px 8px;
+    }
+    .scene-floating-controls {
+      gap: 4px;
+    }
+    .scene-game-area {
+      padding: 48px 2px 80px;
+    }
+  }
+
+  /* Semi-transparent panel — lets the scene show through */
+  .scene-panel {
+    background: linear-gradient(135deg, rgba(38,29,24,0.68) 0%, rgba(24,19,16,0.72) 58%, rgba(15,12,10,0.76) 100%);
+    backdrop-filter: blur(8px) saturate(1.08);
+    border: 1px solid rgba(184,149,74,0.14);
+    border-radius: 16px;
+    box-shadow:
+      inset 0 1px 0 rgba(245,230,200,0.05),
+      0 10px 30px rgba(0,0,0,0.28);
+    position: relative;
+  }
+
+  /* Side panel (player list) — slightly more transparent */
+  .scene-side-panel {
+    background: linear-gradient(135deg, rgba(61,47,38,0.55) 0%, rgba(26,22,18,0.65) 100%);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(184,149,74,0.12);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  }
+
+  /* Info card inside scene panel — more transparent than old card-club */
+  .scene-info-card {
+    background: rgba(15,12,10,0.4);
+    border: 1px solid rgba(184,149,74,0.08);
+    border-radius: 10px;
+    backdrop-filter: blur(4px);
+  }
+
+  /* Status badge area — transparent */
+  .scene-status-area {
+    background: rgba(15,12,10,0.3);
+    border: 1px solid rgba(184,149,74,0.08);
+    border-radius: 10px;
+    backdrop-filter: blur(4px);
+  }
+
+  /* Card button on scene — translucent to show table texture */
+  .scene-card-btn {
+    background: rgba(15,12,10,0.5);
+    border: 1px solid rgba(74,68,65,0.4);
+    border-radius: 10px;
+    backdrop-filter: blur(4px);
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+  }
+
+  .scene-card-btn:hover {
+    border-color: rgba(184,149,74,0.35);
+    background: rgba(38,29,24,0.55);
+  }
+
+  .scene-card-btn-active {
+    border-color: rgba(212,175,95,0.6) !important;
+    background: rgba(184,149,74,0.18) !important;
+    color: #d4af5f !important;
+  }
+
+  /* Mobile bottom action bar */
+  .scene-mobile-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    background: linear-gradient(0deg, rgba(15,12,10,0.92) 0%, rgba(15,12,10,0.75) 100%);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(184,149,74,0.15);
+    padding: 0.75rem 1rem;
+    margin: 0 -1rem -1rem;
+  }
+
+  /* Scene enter animation */
+  .scene-enter {
+    animation: sceneEnter 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes sceneEnter {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* ─── Responsive scene adjustments ─── */
+
+  /* Desktop: 1024px+ — full grid layout, centered content */
+  @media (min-width: 1024px) {
+    .scene-root {
+      min-height: calc(100vh - 64px);
+    }
+    .scene-content-grid {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 1rem;
+      align-items: start;
+    }
+    .scene-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+  }
+
+  /* Tablet: 768px–1023px — compressed grid */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .scene-content-grid {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 0.75rem;
+      align-items: start;
+    }
+    .scene-panel {
+      padding: 0.875rem;
+    }
+    .table-uno, .table-avalon {
+      max-width: 380px;
+    }
+    .avalon-mission-slot {
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  /* Mobile: < 768px — single column, scrollable, compact game elements */
+  @media (max-width: 767px) {
+    .scene-content-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .scene-root {
+      min-height: calc(100vh - 120px);
+    }
+    .scene-header-bar {
+      border-radius: 12px;
+      padding: 0.5rem 0.75rem;
+    }
+    .scene-panel {
+      border-radius: 12px;
+    }
+    .game-scene-content {
+      padding: 0.25rem;
+    }
+    .game-table-wrapper {
+      padding: 0.25rem;
+      gap: 0.5rem;
+    }
+    .hand-cards .card-btn {
+      transform: scale(0.9);
+    }
+    .table-uno, .table-avalon {
+      max-width: 320px;
+    }
+    .avalon-mission-slot {
+      width: 36px;
+      height: 36px;
+    }
+    .spy-desc-bubble {
+      font-size: 10px;
+      padding: 2px 6px;
+    }
+    .liar-pile-entry {
+      padding: 3px 6px;
+    }
+    .result-card {
+      max-width: 92vw;
+      margin: 0 auto;
+    }
+    .event-log-item {
+      font-size: 10px;
+    }
+  }
+
+  /* ─── Game-specific Scene Backgrounds ─── */
+
+  /* ===== 斗地主 — Chinese Teahouse at Night ===== */
+  .scene-dou-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      /* Rain streaks */
+      repeating-linear-gradient(
+        100deg,
+        transparent 0px,
+        rgba(180,190,210,0.03) 1px,
+        transparent 2px,
+        transparent 40px
+      ),
+      /* Dark planks wood wall (SVG texture) */
+      linear-gradient(180deg, rgba(18,14,10,0.45) 0%, rgba(12,8,5,0.55) 100%),
+      url('/assets/boardgame/materials/dark-planks-cc0-2k.svg'),
+      /* Base dark room */
+      linear-gradient(180deg, #12100e 0%, #1a1512 40%, #0f0d0b 100%);
+    background-size:
+      60px 100%,
+      auto, 512px 512px,
+      auto;
+    background-repeat: repeat, repeat, repeat, no-repeat;
+    background-position: 0 0, 0 0, 0 0, 0 0;
+  }
+
+  .scene-dou-bg::before {
+    content: '';
+    position: absolute;
+    top: 6%;
+    left: 12%;
+    width: 40px;
+    height: 50px;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255,200,80,0.4) 0%, transparent 60%),
+      linear-gradient(180deg, rgba(255,200,80,0.15), rgba(200,160,60,0.08) 40%, transparent 80%);
+    border-radius: 50% 50% 30% 30%;
+    filter: blur(2px);
+    animation: lanternSway 4s ease-in-out infinite;
+    transform-origin: top center;
+  }
+
+  .scene-dou-bg::after {
+    content: '';
+    position: absolute;
+    top: 5%;
+    right: 18%;
+    width: 35px;
+    height: 45px;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255,200,80,0.3) 0%, transparent 60%),
+      linear-gradient(180deg, rgba(255,200,80,0.12), rgba(200,160,60,0.06) 40%, transparent 80%);
+    border-radius: 50% 50% 30% 30%;
+    filter: blur(2px);
+    animation: lanternSway 4.5s ease-in-out infinite 1s;
+    transform-origin: top center;
+  }
+
+  /* Dou table — dark cherry wood frame with green felt center（实体素材） */
+  .table-dou {
+    position: relative;
+    background:
+      linear-gradient(180deg, rgba(20,12,8,0.6) 0%, rgba(15,10,6,0.65) 100%),
+      url('/assets/boardgame/materials/dark-cherry-wood-cc0-2k.jpg');
+    background-size: auto, 512px 512px;
+    background-repeat: repeat;
+    border: 3px solid #4a3222;
+    border-radius: 18px;
+    box-shadow:
+      inset 0 2px 8px rgba(0,0,0,0.5),
+      inset 0 -2px 6px rgba(0,0,0,0.3),
+      0 8px 32px rgba(0,0,0,0.6),
+      0 2px 0 rgba(139,90,43,0.15);
+  }
+
+  /* Green felt surface — 绒面牌桌前景（实体素材） */
+  .table-dou::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(80,140,90,0.12);
+    border-radius: 14px;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(16,48,28,0.55) 0%, rgba(12,38,22,0.6) 100%),
+      url('/assets/boardgame/materials/dou-emerald-felt-generated-v1.png');
+    background-size: auto, 480px 480px;
+    background-repeat: repeat;
+  }
+
+  .table-dou::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 5%;
+    right: 5%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(245,230,200,0.08), transparent);
+    pointer-events: none;
+  }
+
+  /* Landlord token — wooden plaque */
+  .landlord-token {
+    background:
+      linear-gradient(135deg, #8a7038, #b8954a 40%, #c4a050 50%, #b8954a 60%, #8a7038);
+    border: 2px solid #d4af5f;
+    border-radius: 8px 8px 8px 8px;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.3),
+      inset 0 -2px 4px rgba(0,0,0,0.3),
+      0 4px 12px rgba(184,149,74,0.3);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+    font-family: 'Noto Serif SC', serif;
+    animation: landlordGlow 2s ease-in-out infinite;
+  }
+
+  @keyframes landlordGlow {
+    0%, 100% { box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 4px 12px rgba(184,149,74,0.3); }
+    50% { box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 4px 24px rgba(184,149,74,0.6), 0 0 40px rgba(184,149,74,0.2); }
+  }
+
+  /* Fan-shaped hand cards for dou */
+  .hand-fan {
+    display: flex;
+    justify-content: center;
+    perspective: 600px;
+  }
+
+  .hand-fan .card-slot {
+    position: relative;
+    transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1), margin 0.2s ease;
+    transform-origin: bottom center;
+    cursor: pointer;
+  }
+
+  .hand-fan .card-slot:hover {
+    transform: translateY(-12px) scale(1.05);
+    z-index: 10;
+  }
+
+  .hand-fan .card-slot.selected {
+    transform: translateY(-18px) scale(1.08);
+    z-index: 20;
+  }
+
+  /* Dou play area — center of table, green felt（实体素材） */
+  .dou-play-area {
+    position: relative;
+    border: 1px solid rgba(80,140,90,0.15);
+    border-radius: 14px;
+    background:
+      linear-gradient(180deg, rgba(14,42,26,0.5) 0%, rgba(10,32,20,0.55) 100%),
+      url('/assets/boardgame/materials/dou-emerald-felt-generated-v1.png');
+    background-size: auto, 480px 480px;
+    background-repeat: repeat;
+    min-height: 80px;
+  }
+
+  /* Card fly-in animation — 出牌飞入中央 */
+  .dou-play-area .playing-card,
+  .dou-play-area .card-mini {
+    animation: cardFlyIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  @keyframes cardFlyIn {
+    0% {
+      opacity: 0;
+      transform: translateY(90px) scale(0.8) rotate(-4deg);
+    }
+    60% {
+      opacity: 1;
+      transform: translateY(-6px) scale(1.06) rotate(1deg);
+    }
+    100% {
+      transform: translateY(0) scale(1) rotate(0);
+    }
+  }
+
+  .dou-play-area::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px dashed rgba(184,149,74,0.06);
+    border-radius: 12px;
+    pointer-events: none;
+  }
+
+  /* Dou bottom cards (di pai) area */
+  .dou-bottom-cards {
+    position: relative;
+  }
+
+  .dou-bottom-cards .card-back {
+    width: 48px;
+    height: 68px;
+    background: url('/assets/boardgame/materials/classic-card-back-generated-v1.png') center/cover no-repeat;
+    border: 1px solid #4a3222;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    overflow: hidden;
+  }
+
+  .dou-bottom-cards .card-back::after {
+    content: none;
+  }
+
+  /* Dou bomb counter badge */
+  .dou-bomb-counter {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 8px;
+    background: rgba(220,38,38,0.15);
+    border: 1px solid rgba(220,38,38,0.3);
+    color: #f87171;
+    font-size: 11px;
+    font-weight: 600;
+    animation: pulse-bomb 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-bomb {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(220,38,38,0.2); }
+    50% { box-shadow: 0 0 8px 2px rgba(220,38,38,0.15); }
+  }
+
+  /* Dou bottom cards display (revealed for landlord) */
+  .dou-bottom-cards-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .dou-bottom-card {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .dou-bottom-card.revealed {
+    animation: card-reveal 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes card-reveal {
+    0% { transform: rotateY(180deg) scale(0.8); opacity: 0; }
+    100% { transform: rotateY(0) scale(1); opacity: 1; }
+  }
+
+  /* Dou bomb flash effect on play area */
+  .dou-bomb-flash {
+    animation: bomb-flash 0.6s ease-out;
+    border-color: rgba(220,38,38,0.4) !important;
+    background: rgba(220,38,38,0.08) !important;
+  }
+
+  @keyframes bomb-flash {
+    0% {
+      box-shadow: 0 0 0 0 rgba(220,38,38,0.5);
+      transform: scale(1);
+    }
+    30% {
+      box-shadow: 0 0 20px 4px rgba(220,38,38,0.3);
+      transform: scale(1.02);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(220,38,38,0);
+      transform: scale(1);
+    }
+  }
+
+  /* Dou history bomb entry */
+  .dou-history-bomb {
+    background: rgba(220,38,38,0.08);
+    border-left: 2px solid rgba(220,38,38,0.4);
+    padding-left: 6px;
+    border-radius: 4px;
+  }
+
+
+  /* ===== UNO — Retro Party Room ===== */
+  .scene-uno-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      /* Colored party lights */
+      radial-gradient(ellipse at 20% 15%, rgba(230,57,70,0.1) 0%, transparent 25%),
+      radial-gradient(ellipse at 50% 10%, rgba(255,210,63,0.08) 0%, transparent 30%),
+      radial-gradient(ellipse at 80% 18%, rgba(29,122,184,0.08) 0%, transparent 25%),
+      radial-gradient(ellipse at 35% 85%, rgba(42,157,74,0.06) 0%, transparent 20%),
+      /* Cream white wall upper area */
+      linear-gradient(0deg, transparent 0%, transparent 38%, rgba(232,224,208,0.12) 38%, rgba(232,224,208,0.06) 100%),
+      /* Checkerboard floor (SVG texture) */
+      linear-gradient(180deg, rgba(15,18,28,0.25) 0%, rgba(15,18,28,0.35) 100%),
+      url('/assets/boardgame/materials/checkerboard-floor-cc0-2k.svg'),
+      /* Base */
+      linear-gradient(180deg, #1a1520 0%, #2a1a20 40%, #1a1510 100%);
+    background-size:
+      auto, auto, auto, auto,
+      100% 100%,
+      auto, 512px 512px,
+      auto;
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat, no-repeat;
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 55%, 0 0;
+  }
+
+  .scene-uno-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+      /* Colored party lights */
+      radial-gradient(ellipse at 20% 15%, rgba(230,57,70,0.12) 0%, transparent 25%),
+      radial-gradient(ellipse at 50% 10%, rgba(255,210,63,0.1) 0%, transparent 30%),
+      radial-gradient(ellipse at 80% 18%, rgba(29,122,184,0.1) 0%, transparent 25%),
+      radial-gradient(ellipse at 35% 85%, rgba(42,157,74,0.08) 0%, transparent 20%),
+      /* Center glow */
+      radial-gradient(ellipse at 50% 50%, rgba(255,210,63,0.05) 0%, transparent 50%),
+      /* Vignette */
+      radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(0,0,0,0.4) 100%);
+    pointer-events: none;
+  }
+
+  .scene-uno-bg::after {
+    content: '';
+    position: absolute;
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 4px;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        #e63946 0px, #e63946 20px,
+        #ffd23f 20px, #ffd23f 40px,
+        #1d7ab8 40px, #1d7ab8 60px,
+        #2a9d4a 60px, #2a9d4a 80px
+      );
+    border-radius: 2px;
+    filter: blur(2px);
+    animation: unoLightStrip 3s linear infinite;
+    opacity: 0.6;
+  }
+
+  @keyframes unoLightStrip {
+    0% { opacity: 0.6; }
+    50% { opacity: 0.9; }
+    100% { opacity: 0.6; }
+  }
+
+  /* UNO table — round party table */
+  .table-uno {
+    position: relative;
+    background:
+      /* Colored spots */
+      radial-gradient(circle at 25% 30%, rgba(230,57,70,0.08) 0%, transparent 35%),
+      radial-gradient(circle at 70% 40%, rgba(255,210,63,0.08) 0%, transparent 35%),
+      radial-gradient(circle at 40% 70%, rgba(29,122,184,0.06) 0%, transparent 35%),
+      radial-gradient(circle at 65% 75%, rgba(42,157,74,0.06) 0%, transparent 35%),
+      /* Table top */
+      radial-gradient(ellipse at 50% 50%, #2a3550 0%, #1a2840 60%, #152040 100%);
+    border: 3px solid rgba(255,210,63,0.25);
+    border-radius: 50%;
+    box-shadow:
+      inset 0 2px 12px rgba(0,0,0,0.5),
+      0 8px 40px rgba(0,0,0,0.5);
+    aspect-ratio: 1;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .table-uno::before {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    border: 1px solid rgba(255,210,63,0.08);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  /* UNO color ring indicator */
+  .uno-color-ring {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 3px solid rgba(255,255,255,0.2);
+    box-shadow:
+      inset 0 0 16px rgba(0,0,0,0.3),
+      0 0 20px currentColor,
+      0 4px 12px rgba(0,0,0,0.3);
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  /* UNO direction arrow */
+  .uno-direction {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    transition: transform 0.3s ease;
+    animation: uno-direction-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes uno-direction-pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+
+  /* UNO special card flash effect */
+  .uno-special-flash {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 24px;
+    border-radius: 16px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(8px);
+    z-index: 30;
+    pointer-events: none;
+    animation: uno-flash-pop 1.5s ease-out forwards;
+  }
+
+  @keyframes uno-flash-pop {
+    0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+    20% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+    80% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+  }
+
+  .uno-special-skip { color: #e63946; }
+  .uno-special-reverse { color: #2a9d4a; }
+  .uno-special-draw2 { color: #ffd23f; }
+  .uno-special-wild { color: #9b59b6; }
+  .uno-special-wild4 { color: #e63946; }
+
+  /* UNO challenge prompt */
+  .uno-challenge-prompt {
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: rgba(255,210,63,0.08);
+    border: 1px solid rgba(255,210,63,0.2);
+  }
+
+  /* UNO history special card entry */
+  .uno-history-special {
+    background: rgba(255,210,63,0.06);
+    border-left: 2px solid rgba(255,210,63,0.3);
+  }
+
+  /* UNO special card in hand */
+  .uno-card-special {
+    position: relative;
+  }
+
+  .uno-card-special::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(255,210,63,0.15), transparent);
+    pointer-events: none;
+  }
+
+  /* UNO card style */
+  .uno-card {
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  .uno-card::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .uno-card:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+  }
+
+  .uno-card.selected {
+    transform: translateY(-8px) scale(1.06);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+  }
+
+  /* Physical UNO-style card face with corner indexes and a central emblem. */
+  .uno-real-card {
+    position: relative; display: inline-flex; width: 76px; height: 108px; flex: 0 0 auto;
+    border: 3px solid rgba(255,255,255,.92); border-radius: 11px; color: #fff;
+    box-shadow: 0 8px 16px rgba(0,0,0,.34), inset 0 0 0 2px rgba(0,0,0,.12);
+    overflow: hidden; font-weight: 900; text-shadow: 0 2px 2px rgba(0,0,0,.35);
+  }
+  .uno-real-card::before { content: ''; position: absolute; inset: 19px 8px; border-radius: 50%; background: rgba(255,255,255,.94); transform: rotate(-28deg); opacity: .92; }
+  .uno-card-oval { position: relative; z-index: 1; margin: auto; display: grid; place-items: center; width: 58px; height: 78px; font-size: 42px; line-height: 1; }
+  .uno-card-oval span { color: #222; text-shadow: none; transform: rotate(28deg); }
+  .uno-card-type-skip .uno-card-oval span, .uno-card-type-reverse .uno-card-oval span { font-size: 48px; }
+  .uno-card-type-wild .uno-card-oval span { font-size: 38px; }
+  .uno-card-type-wild4 .uno-card-oval span { font-size: 32px; font-weight: 1000; }
+  .uno-card-corner { position: absolute; z-index: 2; font-size: 14px; line-height: 1; }
+  .uno-card-corner-top { top: 7px; left: 8px; }
+  .uno-card-corner-bottom { right: 8px; bottom: 7px; transform: rotate(180deg); transform-origin: center; }
+  .uno-real-card-small { width: 58px; height: 84px; border-width: 2px; border-radius: 9px; }
+  .uno-real-card-small::before { inset: 14px 6px; }
+  .uno-real-card-small .uno-card-oval { width: 44px; height: 60px; font-size: 30px; }
+  .uno-real-card-small .uno-card-corner { font-size: 11px; }
+  .uno-real-card-small.uno-card-type-skip .uno-card-oval span, .uno-real-card-small.uno-card-type-reverse .uno-card-oval span { font-size: 36px; }
+  .uno-real-card-small.uno-card-type-wild4 .uno-card-oval span { font-size: 24px; }
+  .uno-real-card-button { padding: 0; border: 0; background: transparent; transition: transform .18s ease, filter .18s ease; }
+  .uno-real-card-button:hover:not(:disabled) { transform: translateY(-12px) rotate(-2deg); filter: brightness(1.1); }
+  .uno-real-card-button:focus-visible { outline: 2px solid #f4d27b; outline-offset: 4px; }
+  .uno-card-back {
+    width: 76px; height: 108px; border: 3px solid rgba(255,255,255,.9); border-radius: 11px;
+    background: url('/assets/boardgame/materials/uno-draw-pile-back-generated-v1.png') center/cover no-repeat;
+    box-shadow: 0 8px 16px rgba(0,0,0,.34); transform: rotate(-6deg); transition: transform .18s ease, filter .18s ease;
+    overflow: hidden;
+  }
+  .uno-card-back span { display: none; }
+  .uno-card-back:hover:not(:disabled) { transform: translateY(-6px) rotate(-3deg); filter: brightness(1.12); }
+  .uno-card-back:disabled { opacity: .55; cursor: not-allowed; }
+  .uno-center-piles { min-height: 122px; }
+
+  /* UNO opponent physical card backs — 对手实体牌背 */
+  .uno-opp-cards {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    position: relative;
+    min-height: 42px;
+    margin-top: 5px;
+  }
+  .uno-opp-card {
+    width: 32px;
+    height: 46px;
+    border-radius: 4px;
+    border: 1.5px solid rgba(255,255,255,0.7);
+    background: url('/assets/boardgame/materials/uno-draw-pile-back-generated-v1.png') center 38%/180% auto no-repeat;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.35);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .uno-opp-cards .uno-opp-card + .uno-opp-card { margin-left: -11px; }
+  .uno-opp-cards .uno-opp-card:nth-child(odd) { transform: rotate(-4deg); }
+  .uno-opp-cards .uno-opp-card:nth-child(even) { transform: rotate(3deg) translateY(-1px); }
+  /* Current player highlight */
+  .uno-opp-cards.is-active .uno-opp-card {
+    border-color: rgba(255,210,63,0.7);
+    box-shadow: 0 0 6px rgba(255,210,63,0.3), 0 2px 5px rgba(0,0,0,0.35);
+  }
+  /* +N overflow badge */
+  .uno-opp-overflow {
+    align-self: flex-start;
+    margin: -5px 0 0 4px;
+    font-size: 9px;
+    font-weight: 700;
+    color: #ffd23f;
+    background: rgba(0,0,0,0.7);
+    border-radius: 4px;
+    padding: 0 3px;
+    line-height: 1.4;
+  }
+  /* Mobile: slightly smaller */
+  @media (max-width: 767px) {
+    .uno-table-row { width: 100%; gap: 0.25rem; }
+    .uno-side-players { flex: 0 0 64px; min-width: 0; }
+    .uno-side-players .uno-opponent { width: 64px; min-width: 0; }
+    .uno-side-players .uno-opponent > div:first-child { flex-wrap: wrap; justify-content: center; }
+    .uno-side-players .uno-opponent span { max-width: 64px; overflow: hidden; text-overflow: ellipsis; }
+    .table-uno { width: min(64vw, 250px); padding: 1rem !important; }
+    .uno-opp-cards { min-height: 37px; margin-top: 3px; }
+    .uno-opp-card { width: 22px; height: 33px; }
+    .uno-opp-cards .uno-opp-card + .uno-opp-card { margin-left: -10px; }
+    .uno-opp-overflow { margin-left: 2px; }
+  }
+
+  .playing-card {
+    position: relative; display: inline-flex; width: 58px; height: 82px; flex: 0 0 auto;
+    border: 2px solid #eee; border-radius: 8px; background: linear-gradient(135deg,#fff,#e8e4dc);
+    box-shadow: 0 5px 10px rgba(0,0,0,.35); overflow: hidden; font-weight: 800;
+  }
+  .playing-card::before { content: ''; position: absolute; inset: 17px 9px; border-radius: 50%; background: rgba(235,231,221,.7); transform: rotate(-25deg); }
+  .playing-card-index { position: absolute; z-index: 1; top: 4px; left: 6px; display: flex; flex-direction: column; align-items: center; font-size: 13px; line-height: 1; }
+  .playing-card-index small { font-size: 10px; margin-top: 2px; }
+  .playing-card-index-bottom { top: auto; left: auto; right: 6px; bottom: 4px; transform: rotate(180deg); }
+  .playing-card-suit { position: relative; z-index: 1; margin: auto; font-size: 29px; }
+  .playing-card-small { width: 48px; height: 70px; border-radius: 7px; }
+  .playing-card-small .playing-card-suit { font-size: 23px; }
+  .playing-card-small .playing-card-index { font-size: 11px; }
+  .playing-card-button { padding: 0; border: 0; background: transparent; transition: transform .16s ease, filter .16s ease; }
+  .playing-card-button:hover { transform: translateY(-9px); filter: brightness(1.08); }
+  .playing-card-button:focus-visible { outline: 2px solid #e0b961; outline-offset: 3px; }
+  .playing-card-button .playing-card-selected { transform: translateY(-9px); box-shadow: 0 0 0 2px #e0b961, 0 8px 16px rgba(0,0,0,.4); }
+  .playing-card-target .playing-card { box-shadow: 0 0 0 2px rgba(90,200,120,.7), 0 5px 10px rgba(0,0,0,.35); }
+  .playing-card-stack, .uno-discard-stack { position: relative; display: flex; align-items: center; justify-content: center; min-width: 150px; min-height: 92px; }
+  .playing-card-stack .playing-card { margin-left: -30px; }
+  .playing-card-stack .playing-card:first-child { margin-left: 0; }
+  .playing-card-stack .playing-card:nth-child(odd) { transform: rotate(-3deg) translateY(2px); }
+  .playing-card-stack .playing-card:nth-child(even) { transform: rotate(3deg) translateY(-2px); }
+  .uno-discard-stack .uno-real-card { margin-left: -48px; transform: rotate(-2deg); }
+  .uno-discard-stack .uno-real-card:first-child { margin-left: 0; }
+  .uno-discard-stack .uno-real-card:nth-child(3n) { transform: rotate(3deg) translateY(-2px); }
+  .playing-card-stack-button, .uno-discard-stack-button { border: 0; background: transparent; cursor: pointer; padding: 2px 8px; }
+  .playing-card-stack-button:hover, .uno-discard-stack-button:hover { filter: brightness(1.12); }
+  .playing-card-history, .uno-card-history { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; max-height: 60vh; overflow-y: auto; }
+  .uno-card-history .uno-real-card { margin: 0; transform: none; }
+
+  /* UNO color dot */
+  .uno-color-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.2);
+  }
+
+
+  /* ===== 阿瓦隆 — Medieval Stone Hall ===== */
+  .scene-avalon-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      /* Stone brick wall (SVG texture) */
+      linear-gradient(180deg, rgba(14,16,22,0.4) 0%, rgba(10,12,18,0.55) 100%),
+      url('/assets/boardgame/materials/stone-brick-wall-cc0-2k.svg'),
+      /* Stained glass cold/warm light */
+      radial-gradient(ellipse at 15% 10%, rgba(59,89,152,0.08) 0%, transparent 30%),
+      radial-gradient(ellipse at 85% 12%, rgba(180,90,40,0.06) 0%, transparent 25%),
+      /* Base gradient */
+      linear-gradient(180deg, #1a1820 0%, #2a2828 30%, #201e22 60%, #141218 100%);
+    background-size:
+      auto, 512px 512px,
+      auto, auto,
+      auto;
+    background-repeat: repeat, repeat, no-repeat, no-repeat, no-repeat;
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
+  }
+
+  .scene-avalon-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+      /* Torch light warm glow */
+      radial-gradient(ellipse at 10% 20%, rgba(197,164,74,0.1) 0%, transparent 25%),
+      radial-gradient(ellipse at 90% 15%, rgba(197,164,74,0.08) 0%, transparent 25%),
+      radial-gradient(ellipse at 50% 50%, rgba(59,89,152,0.06) 0%, transparent 40%),
+      radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(0,0,0,0.5) 100%);
+    pointer-events: none;
+  }
+
+  .scene-avalon-bg::after {
+    content: '';
+    position: absolute;
+    top: 3%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 80px;
+    background:
+      radial-gradient(ellipse at 50% 100%, rgba(197,164,74,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(6px);
+    animation: candleFlicker 3s ease-in-out infinite;
+  }
+
+  /* Avalon table — round stone/wood（实体石材） */
+  .table-avalon {
+    position: relative;
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(14,16,22,0.7) 0%, rgba(10,12,18,0.75) 60%, rgba(8,10,14,0.8) 100%),
+      url('/assets/boardgame/materials/rustic-stone-cc0-2k.jpg');
+    background-size: auto, 512px 512px;
+    background-repeat: repeat;
+    border: 2px solid rgba(197,164,74,0.2);
+    border-radius: 50%;
+    box-shadow:
+      inset 0 2px 12px rgba(0,0,0,0.5),
+      0 8px 40px rgba(0,0,0,0.5);
+    aspect-ratio: 1;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .table-avalon::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 35%;
+    height: 35%;
+    border-radius: 50%;
+    border: 1px solid rgba(197,164,74,0.06);
+    pointer-events: none;
+  }
+
+  .avalon-throne {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    background: linear-gradient(135deg, rgba(197,164,74,0.2), rgba(197,164,74,0.05));
+    border: 1px solid rgba(197,164,74,0.25);
+    border-radius: 12px;
+    padding: 4px 10px;
+    font-size: 12px;
+    color: #c5a44a;
+    font-family: 'Noto Serif SC', serif;
+  }
+
+  .avalon-vote-token {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    border: 2px solid;
+    transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s ease;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .avalon-vote-token::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    border: 1px dashed rgba(255,255,255,0.1);
+    pointer-events: none;
+  }
+
+  .avalon-vote-token-approve {
+    background: linear-gradient(135deg, rgba(197,164,74,0.3), rgba(42,157,74,0.2));
+    border-color: rgba(197,164,74,0.5);
+    color: #d4af5f;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 4px 12px rgba(0,0,0,0.3);
+  }
+
+  .avalon-vote-token-approve:hover:not(:disabled) {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 8px 20px rgba(197,164,74,0.2);
+  }
+
+  .avalon-vote-token-reject {
+    background: linear-gradient(135deg, rgba(60,40,40,0.5), rgba(220,38,38,0.15));
+    border-color: rgba(220,38,38,0.4);
+    color: #f87171;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 4px 12px rgba(0,0,0,0.3);
+  }
+
+  .avalon-vote-token-reject:hover:not(:disabled) {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 8px 20px rgba(220,38,38,0.2);
+  }
+
+  .avalon-vote-token:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Avalon mission tracking board — track with connecting line */
+  .avalon-mission-board {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+    padding: 4px 0;
+  }
+
+  /* Connecting track line behind slots */
+  .avalon-mission-board::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 12%;
+    right: 12%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(184,149,74,0.15) 10%, rgba(184,149,74,0.15) 90%, transparent);
+    transform: translateY(-50%);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .avalon-mission-slot {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(184,149,74,0.2);
+    background:
+      linear-gradient(180deg, rgba(20,24,32,0.75) 0%, rgba(14,18,26,0.8) 100%),
+      url('/assets/boardgame/materials/rustic-stone-cc0-2k.jpg') center/128px 128px repeat;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+  }
+
+  .avalon-mission-slot.success {
+    border-color: rgba(42,157,74,0.5);
+    background: rgba(42,157,74,0.1);
+    color: #4ade80;
+  }
+
+  .avalon-mission-slot.fail {
+    border-color: rgba(220,38,38,0.5);
+    background: rgba(220,38,38,0.1);
+    color: #f87171;
+  }
+
+  .avalon-mission-slot.current {
+    border-color: rgba(184,149,74,0.6);
+    box-shadow: 0 0 12px rgba(184,149,74,0.2);
+    animation: pulse-current 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-current {
+    0%, 100% { box-shadow: 0 0 8px rgba(184,149,74,0.15); }
+    50% { box-shadow: 0 0 16px rgba(184,149,74,0.3); }
+  }
+
+  .avalon-reject-counter {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 8px;
+    background: rgba(220,38,38,0.12);
+    border: 1px solid rgba(220,38,38,0.25);
+    color: #f87171;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .avalon-seal {
+    background:
+      radial-gradient(circle at 50% 50%, #c5a44a 0%, #8a7038 50%, #5a4520 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+      inset 0 2px 4px rgba(255,255,255,0.2),
+      0 4px 12px rgba(0,0,0,0.3);
+  }
+
+
+  /* ===== 谁是卧底 — Modern Observation Room ===== */
+  .scene-spy-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      /* Acoustic panel texture (SVG) */
+      linear-gradient(180deg, rgba(16,14,12,0.35) 0%, rgba(20,18,16,0.5) 100%),
+      url('/assets/boardgame/materials/acoustic-panel-cc0-2k.svg'),
+      /* Warm light strip at top */
+      linear-gradient(180deg, rgba(240,232,208,0.06) 0%, transparent 12%, transparent 88%, rgba(0,0,0,0.2) 100%),
+      /* Base */
+      linear-gradient(180deg, #1a1614 0%, #2a2520 40%, #1a1614 100%);
+    background-size:
+      auto, 512px 512px,
+      100% 100%,
+      auto;
+    background-repeat: repeat, repeat, no-repeat, no-repeat;
+    background-position: 0 0, 0 0, 0 0, 0 0;
+  }
+
+  .scene-spy-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+      /* Spotlight warm glow */
+      radial-gradient(ellipse at 50% 30%, rgba(240,232,208,0.06) 0%, transparent 40%),
+      radial-gradient(ellipse at 50% 50%, transparent 0%, rgba(0,0,0,0.25) 100%);
+    pointer-events: none;
+  }
+
+  .scene-spy-bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 20%;
+    background: linear-gradient(180deg, rgba(240,232,208,0.15), transparent);
+    pointer-events: none;
+  }
+
+  .table-spy {
+    position: relative;
+    background:
+      linear-gradient(135deg, #3d3833 0%, #2a2520 50%, #1a1614 100%);
+    border: 1px solid rgba(232,224,208,0.1);
+    border-radius: 20px;
+    box-shadow:
+      inset 0 1px 0 rgba(232,224,208,0.06),
+      0 8px 32px rgba(0,0,0,0.5);
+  }
+
+  /* Speaker spotlight */
+  .spy-spotlight {
+    position: relative;
+    transition: all 0.4s ease;
+  }
+
+  .spy-spotlight.active {
+    box-shadow:
+      0 0 20px rgba(240,232,208,0.15),
+      0 0 40px rgba(240,232,208,0.08);
+    border-color: rgba(240,232,208,0.25);
+  }
+
+  .spy-spotlight.active::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, rgba(240,232,208,0.3), transparent);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  /* Spy suspicion marker */
+  .spy-marker {
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+    user-select: none;
+  }
+
+  .spy-marker:hover {
+    transform: scale(1.2);
+  }
+
+  .spy-marker.active {
+    transform: scale(1.15);
+  }
+
+  /* Spy description history */
+  .spy-description-history {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 200px;
+    overflow-y: auto;
+  }
+
+  .spy-round-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .spy-round-group.current {
+    background: rgba(184,149,74,0.04);
+    border-radius: 6px;
+    padding: 4px 6px;
+  }
+
+  .spy-round-label {
+    font-size: 10px;
+    color: #b8954a;
+    min-width: 36px;
+    padding-top: 2px;
+  }
+
+  .spy-desc-bubble {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 8px;
+    background: rgba(20,16,12,0.4);
+    border: 1px solid rgba(74,68,65,0.2);
+    font-size: 11px;
+  }
+
+  /* Spy vote result */
+  .spy-vote-result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .spy-vote-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 16px;
+    border-radius: 10px;
+  }
+
+  .spy-vote-badge.eliminated {
+    background: rgba(220,38,38,0.1);
+    border: 1px solid rgba(220,38,38,0.3);
+  }
+
+  .spy-vote-badge.tied {
+    background: rgba(255,210,63,0.08);
+    border: 1px solid rgba(255,210,63,0.25);
+  }
+
+
+  /* ===== 骗子酒馆 — Dark Tavern ===== */
+  .scene-liar-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      /* Dark brick wall (SVG texture) */
+      linear-gradient(180deg, rgba(14,10,6,0.4) 0%, rgba(10,6,3,0.55) 100%),
+      url('/assets/boardgame/materials/dark-brick-wall-cc0-2k.svg'),
+      /* Oil lamp light pools */
+      radial-gradient(ellipse at 25% 20%, rgba(196,147,58,0.08) 0%, transparent 25%),
+      radial-gradient(ellipse at 75% 30%, rgba(196,147,58,0.06) 0%, transparent 22%),
+      radial-gradient(ellipse at 50% 50%, rgba(196,147,58,0.04) 0%, transparent 35%),
+      /* Deep shadow edges */
+      radial-gradient(ellipse at 50% 50%, transparent 30%, rgba(0,0,0,0.5) 100%),
+      /* Base darkness */
+      linear-gradient(180deg, #12100e 0%, #1a1510 40%, #0f0d0b 100%);
+    background-size:
+      auto, 512px 512px,
+      auto, auto, auto, auto,
+      auto;
+    background-repeat: repeat, repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+  }
+
+  .scene-liar-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+      /* Oil lamp light */
+      radial-gradient(ellipse at 25% 20%, rgba(196,147,58,0.08) 0%, transparent 25%),
+      radial-gradient(ellipse at 75% 30%, rgba(196,147,58,0.06) 0%, transparent 22%),
+      /* Center glow */
+      radial-gradient(ellipse at 50% 50%, rgba(196,147,58,0.04) 0%, transparent 35%),
+      /* Deep shadow edges */
+      radial-gradient(ellipse at 50% 50%, transparent 30%, rgba(0,0,0,0.5) 100%);
+    pointer-events: none;
+  }
+
+  .scene-liar-bg::after {
+    content: '';
+    position: absolute;
+    top: 8%;
+    left: 15%;
+    width: 24px;
+    height: 40px;
+    background:
+      radial-gradient(ellipse at 50% 100%, rgba(196,147,58,0.15) 0%, transparent 70%);
+    border-radius: 50% 50% 30% 30%;
+    filter: blur(3px);
+    animation: candleFlicker 2.5s ease-in-out infinite;
+  }
+
+  .table-liar {
+    position: relative;
+    background:
+      linear-gradient(180deg, rgba(22,12,6,0.62) 0%, rgba(16,10,5,0.68) 100%),
+      url('/assets/boardgame/materials/wood-table-worn-cc0-2k.jpg');
+    background-size: auto, 640px 640px;
+    background-repeat: repeat;
+    border: 2px solid rgba(60,40,25,0.5);
+    border-radius: 16px;
+    box-shadow:
+      inset 0 2px 8px rgba(0,0,0,0.5),
+      inset 0 -1px 0 rgba(100,70,40,0.05),
+      0 8px 32px rgba(0,0,0,0.6);
+  }
+
+  .table-liar::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(60,40,25,0.15);
+    border-radius: 14px;
+    pointer-events: none;
+  }
+
+  /* Revolver cylinder — liar's bar */
+  .liar-revolver {
+    position: relative;
+    display: flex;
+    gap: 4px;
+  }
+
+  .liar-revolver .chamber {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid #4a3a2a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    background: radial-gradient(circle at 40% 35%, #3a2a20, #1a1510);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+    transition: all 0.3s ease;
+  }
+
+  .liar-revolver .chamber.bullet {
+    border-color: #8a3a2a;
+    background: radial-gradient(circle at 40% 35%, #6a2a1a, #3a1a10);
+    box-shadow:
+      inset 0 2px 4px rgba(0,0,0,0.5),
+      0 0 8px rgba(200,60,30,0.3);
+  }
+
+  .liar-revolver .chamber.spent {
+    border-color: #3a2a20;
+    opacity: 0.4;
+  }
+
+  .liar-revolver .chamber.unknown {
+    border-color: #4a3a2a;
+    background: radial-gradient(circle at 40% 35%, #2a1a14, #15100a);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.6);
+  }
+
+  /* Liar claim token */
+  .liar-claim-token {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: linear-gradient(135deg, rgba(196,147,58,0.12), rgba(196,147,58,0.04));
+    border: 1px solid rgba(196,147,58,0.2);
+    border-radius: 8px;
+    padding: 2px 8px;
+    font-size: 12px;
+  }
+
+  /* Liar risk badge */
+  .liar-risk-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 8px;
+    background: rgba(220,38,38,0.12);
+    border: 1px solid rgba(220,38,38,0.25);
+    color: #f87171;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  /* Liar pile history */
+  .liar-pile-history {
+    max-height: 180px;
+    overflow-y: auto;
+  }
+
+  .liar-pile-entry {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: rgba(20,16,12,0.3);
+    margin-bottom: 2px;
+  }
+
+  .liar-pile-entry.latest {
+    border-left: 2px solid rgba(196,147,58,0.4);
+  }
+
+  .liar-pile-entry.revealed {
+    background: rgba(220,38,38,0.05);
+  }
+
+  .liar-pile-card {
+    display: inline-block;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 10px;
+    border: 1px solid;
+  }
+
+  .liar-pile-card.truthful {
+    background: rgba(42,157,74,0.1);
+    border-color: rgba(42,157,74,0.3);
+    color: #4ade80;
+  }
+
+  .liar-pile-card.lie {
+    background: rgba(220,38,38,0.1);
+    border-color: rgba(220,38,38,0.3);
+    color: #f87171;
+  }
+
+  /* Liar penalty area */
+  .liar-penalty-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(220,38,38,0.2);
+    background: rgba(220,38,38,0.05);
+    text-align: center;
+  }
+
+  .liar-penalty-card {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    border: 1px solid;
+  }
+
+  .liar-penalty-card.truthful {
+    background: rgba(42,157,74,0.1);
+    border-color: rgba(42,157,74,0.3);
+    color: #4ade80;
+  }
+
+  .liar-penalty-card.lie {
+    background: rgba(220,38,38,0.1);
+    border-color: rgba(220,38,38,0.3);
+    color: #f87171;
+  }
+
+  /* Liar reveal result */
+  .liar-reveal-result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  .liar-reveal-result.hit {
+    background: rgba(220,38,38,0.08);
+    border: 1px solid rgba(220,38,38,0.2);
+    animation: liar-hit-flash 0.6s ease-out;
+  }
+
+  .liar-reveal-result.miss {
+    background: rgba(42,157,74,0.06);
+    border: 1px solid rgba(42,157,74,0.2);
+  }
+
+  @keyframes liar-hit-flash {
+    0% { box-shadow: 0 0 0 0 rgba(220,38,38,0.5); }
+    30% { box-shadow: 0 0 20px 4px rgba(220,38,38,0.3); }
+    100% { box-shadow: 0 0 0 0 rgba(220,38,38,0); }
+  }
+
+  /* Full game scene container */
+  .game-scene {
+    position: relative;
+    min-height: 100vh;
+    isolation: isolate;
+  }
+
+  .game-scene-content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 0.5rem;
+  }
+
+  /* Table surface wrapper — centered with good proportions */
+  .game-table-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem;
+    gap: 0.75rem;
+  }
+
+  /* Player seat area */
+  .game-seat {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+  }
+
+  .game-seat.current-turn {
+    background: rgba(184,149,74,0.08);
+    border: 1px solid rgba(184,149,74,0.2);
+  }
+
+  .game-seat.eliminated {
+    opacity: 0.35;
+  }
+
+  /* Hand cards row */
+  .hand-cards {
+    display: flex;
+    justify-content: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    perspective: 400px;
+  }
+
+  /* Mobile: horizontal scroll, no wrap, no clip */
+  @media (max-width: 767px) {
+    .hand-cards {
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      overflow-x: auto;
+      overflow-y: visible;
+      padding: 12px 8px 16px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+    .hand-cards .card-btn {
+      flex: 0 0 auto;
+      transform: none !important;
+    }
+    .hand-cards .card-btn:hover,
+    .hand-cards .card-btn:active {
+      transform: translateY(-10px) !important;
+      z-index: 10;
+    }
+  }
+
+  .hand-cards .card-btn {
+    position: relative;
+    transition: transform 0.15s ease;
+    cursor: pointer;
+    transform-origin: bottom center;
+  }
+
+  .hand-cards .card-btn:hover {
+    transform: translateY(-6px);
+    z-index: 5;
+  }
+
+  .hand-cards .card-btn.selected {
+    transform: translateY(-10px);
+    z-index: 10;
+  }
+
+  /* Center game area — between seats */
+  .game-center-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    min-height: 100px;
+  }
+
+  /* Action bar at bottom */
+  .game-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    padding: 0.5rem 0;
+  }
+
+  /* Seat avatar inline */
+  .seat-inline {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* Turn pulse dot */
+  .turn-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #d4af5f;
+    animation: turnPulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes turnPulse {
+    0%, 100% { box-shadow: 0 0 4px rgba(212,175,95,0.4); }
+    50% { box-shadow: 0 0 12px rgba(212,175,95,0.8), 0 0 20px rgba(212,175,95,0.3); }
+  }
+
+  /* Card back face */
+  .card-back-generic {
+    width: 40px;
+    height: 56px;
+    border-radius: 6px;
+    background: repeating-linear-gradient(
+      45deg,
+      #2d1f14 0px, #2d1f14 3px,
+      #3d2a1a 3px, #3d2a1a 6px
+    );
+    border: 1px solid #4a3222;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ─── Turn breathing glow — 桌沿呼吸光 (轮到我) ─── */
+  .scene-root.my-turn::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    box-shadow: inset 0 0 80px 4px rgba(212, 175, 95, 0.12);
+    animation: turnBreath 2.4s ease-in-out infinite;
+  }
+
+  @keyframes turnBreath {
+    0%, 100% { box-shadow: inset 0 0 60px 2px rgba(212, 175, 95, 0.06); }
+    50% { box-shadow: inset 0 0 100px 6px rgba(212, 175, 95, 0.16); }
+  }
+
+  /* ─── Foldable side dock — 事件记录/快捷短语桌边物件 ─── */
+  .table-dock {
+    position: fixed;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-end;
+    max-width: 320px;
+    pointer-events: none;
+  }
+
+  .table-dock > * {
+    pointer-events: auto;
+  }
+
+  /* Quick phrase floating bar — compact, doesn't push content */
+  .quick-phrase-floating {
+    background: linear-gradient(135deg, rgba(38,29,24,0.88) 0%, rgba(24,19,16,0.92) 100%);
+    backdrop-filter: blur(10px) saturate(1.1);
+    border: 1px solid rgba(184,149,74,0.18);
+    border-radius: 14px;
+    padding: 0.5rem 0.6rem;
+    box-shadow:
+      inset 0 1px 0 rgba(245,230,200,0.06),
+      0 8px 24px rgba(0,0,0,0.32);
+  }
+
+  .quick-phrase-bar {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .quick-phrase-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 0.3rem 0.5rem;
+    border-radius: 10px;
+    background: rgba(15,12,10,0.5);
+    border: 1px solid rgba(74,68,65,0.3);
+    color: #c4b497;
+    transition: border-color 0.18s ease, background 0.18s ease, transform 0.15s ease;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .quick-phrase-btn:hover:not(:disabled) {
+    border-color: rgba(184,149,74,0.4);
+    background: rgba(38,29,24,0.6);
+    transform: translateY(-2px);
+  }
+
+  .quick-phrase-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .quick-phrase-bubbles {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .quick-phrase-bubble {
+    background: linear-gradient(135deg, rgba(184,149,74,0.18), rgba(38,29,24,0.8));
+    border: 1px solid rgba(184,149,74,0.22);
+    border-radius: 12px;
+    padding: 0.3rem 0.6rem;
+    max-width: 220px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  /* Event log floating dock */
+  .event-log-floating {
+    background: linear-gradient(135deg, rgba(38,29,24,0.85) 0%, rgba(24,19,16,0.9) 100%);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(184,149,74,0.15);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    max-height: 280px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .event-log-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.75rem;
+    background: transparent;
+    border: none;
+    color: #c4b497;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    transition: color 0.18s ease;
+  }
+
+  .event-log-toggle:hover {
+    color: #d4af5f;
+  }
+
+  .event-log-list {
+    overflow-y: auto;
+    padding: 0 0.75rem 0.5rem;
+    max-height: 220px;
+  }
+
+  .event-log-preview {
+    padding: 0 0.75rem 0.4rem;
+  }
+
+  .event-log-item {
+    display: flex;
+    gap: 0.4rem;
+    padding: 0.2rem 0;
+    font-size: 11px;
+    color: #c4b497;
+    border-bottom: 1px solid rgba(74,68,65,0.1);
+  }
+
+  .event-log-item:last-child {
+    border-bottom: none;
+  }
+
+  .event-log-time {
+    color: rgba(184,149,74,0.5);
+    font-size: 10px;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .event-log-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .event-type-play { color: #a8c97a; }
+  .event-type-bid { color: #d4af5f; }
+  .event-type-vote { color: #e8a060; }
+  .event-type-mission { color: #7ab8e8; }
+  .event-type-win { color: #f5d67e; font-weight: 600; }
+  .event-type-phrase { color: #c4b497; font-style: italic; }
+
+  /* Connection info banner — floating, not blocking */
+  .connection-info-banner {
+    background: linear-gradient(135deg, rgba(180,60,40,0.22), rgba(120,40,30,0.18));
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(220,80,50,0.3);
+    border-radius: 12px;
+    padding: 0.5rem 0.75rem;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+
+  /* Waiting indicator */
+  .waiting-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .waiting-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #d4af5f;
+    animation: waitingPulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes waitingPulse {
+    0%, 100% { opacity: 0.4; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+
+  /* Rules entry button */
+  .rules-entry-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 8px;
+    background: rgba(15,12,10,0.4);
+    border: 1px solid rgba(74,68,65,0.25);
+    color: #c4b497;
+    cursor: pointer;
+    transition: border-color 0.18s ease, color 0.18s ease;
+  }
+
+  .rules-entry-btn:hover {
+    border-color: rgba(184,149,74,0.35);
+    color: #d4af5f;
+  }
+
+  /* Result overlay — non-blocking, sits above content */
+  .result-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(8,6,5,0.6);
+    backdrop-filter: blur(6px);
+    padding: 1rem;
+  }
+
+  .result-card {
+    background:
+      linear-gradient(135deg, rgba(61,47,38,0.92) 0%, rgba(26,22,18,0.96) 100%),
+      radial-gradient(circle at 20% 0%, rgba(212,175,95,0.08), transparent 38rem);
+    border: 1px solid rgba(184,149,74,0.3);
+    border-radius: 18px;
+    box-shadow:
+      inset 0 1px 0 rgba(245,230,200,0.08),
+      0 20px 60px rgba(0,0,0,0.5);
+    max-width: 440px;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .animate-modal-enter {
+    animation: modalEnter 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes modalEnter {
+    from { opacity: 0; transform: translateY(20px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .result-header {
+    padding: 1.25rem 1.5rem;
+    text-align: center;
+    border-bottom: 1px solid rgba(184,149,74,0.12);
+  }
+
+  .result-header.result-win {
+    background: linear-gradient(180deg, rgba(184,149,74,0.12), transparent);
+  }
+
+  .result-header.result-lose {
+    background: linear-gradient(180deg, rgba(180,60,40,0.08), transparent);
+  }
+
+  .result-body {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .result-actions {
+    padding: 0.75rem 1.5rem 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    border-top: 1px solid rgba(184,149,74,0.08);
+  }
+
+  /* Mobile: dock becomes bottom bar */
+  @media (max-width: 767px) {
+    .table-dock {
+      left: 0.5rem;
+      right: 0.5rem;
+      bottom: 0.5rem;
+      max-width: none;
+    }
+    .quick-phrase-floating {
+      padding: 0.4rem 0.5rem;
+    }
+    .quick-phrase-btn {
+      min-width: 40px;
+      min-height: 40px;
+      padding: 0.25rem 0.4rem;
+    }
+    .event-log-floating {
+      max-height: 200px;
+    }
+  }
+
+  /* Bomb impact ring — 斗地主炸弹冲击圈 */
+  .bomb-impact-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    border: 3px solid rgba(220,38,38,0.6);
+    pointer-events: none;
+    animation: bombRing 0.6s ease-out forwards;
+  }
+
+  @keyframes bombRing {
+    0% { width: 0; height: 0; opacity: 1; }
+    100% { width: 300px; height: 300px; opacity: 0; }
+  }
+
+  /* ─── Generic card back with real image（经典牌背） ─── */
+  .card-back-img {
+    width: 48px;
+    height: 68px;
+    background: url('/assets/boardgame/materials/classic-card-back-generated-v1.png') center/cover no-repeat;
+    border: 1px solid rgba(74,50,34,0.6);
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    overflow: hidden;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  /* ─── Liar seat leather（红皮座椅） ─── */
+  .liar-seat-leather {
+    background:
+      linear-gradient(180deg, rgba(30,10,8,0.55) 0%, rgba(20,8,6,0.6) 100%),
+      url('/assets/boardgame/materials/deep-red-leather-cc0-2k.jpg');
+    background-size: auto, 256px 256px;
+    background-repeat: repeat;
+    border: 1px solid rgba(120,40,30,0.3);
+    border-radius: 10px;
+  }
+
+  /* ─── Parchment panel（羊皮纸） ─── */
+  .parchment-panel {
+    background:
+      linear-gradient(180deg, rgba(255,252,245,0.06) 0%, rgba(245,238,220,0.04) 100%),
+      url('/assets/boardgame/materials/aged-parchment-generated-v1.png');
+    background-size: auto, 560px 560px;
+    background-repeat: repeat;
+    border: 1px solid rgba(184,149,74,0.2);
+    border-radius: 12px;
+  }
+
+  /* ─── Room table wood edge（樱桃木桌沿） ─── */
+  .room-table-wood {
+    background:
+      linear-gradient(180deg, rgba(18,10,6,0.5) 0%, rgba(12,8,4,0.55) 100%),
+      url('/assets/boardgame/materials/dark-cherry-wood-cc0-2k.jpg');
+    background-size: auto, 512px 512px;
+    background-repeat: repeat;
+  }
+
+  /* ═════════════════════════════════════════════════════════════════
+     沉浸式空间构图 — 五款游戏各自的桌面/座位/牌堆空间关系
+     ponytail: 每款场景保留独立组件与独立样式，不创造统一模板
+     ═════════════════════════════════════════════════════════════════ */
+
+  /* ─── 斗地主 — 茶楼空间 ─── */
+  .scene-dou { min-height: 100vh; }
+
+  .dou-table-space {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .dou-opponents-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .dou-seat {
+    background: linear-gradient(135deg, rgba(38,29,24,0.6) 0%, rgba(20,16,12,0.7) 100%);
+    border: 1px solid rgba(184,149,74,0.12);
+    border-radius: 12px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    padding: 0.4rem 0.6rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .dou-seat.current-turn {
+    border-color: rgba(184,149,74,0.35);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3), 0 0 12px rgba(245,180,60,0.1);
+  }
+
+  .dou-seat-inner {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .dou-seat-inner-right {
+    flex-direction: row-reverse;
+  }
+
+  .dou-seat-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3a2a1a, #2a1a10);
+    border: 1px solid rgba(184,149,74,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #c4b497;
+    flex-shrink: 0;
+  }
+
+  .dou-seat-info { text-align: left; }
+  .dou-seat-info-right { text-align: right; }
+  .dou-seat-name { font-size: 11px; color: #c4b497; line-height: 1.2; }
+  .dou-seat-count { font-size: 10px; color: #8a7038; line-height: 1.2; }
+
+  .dou-opp-cards {
+    display: flex;
+    align-items: center;
+  }
+
+  .card-back-mini {
+    width: 18px;
+    height: 26px;
+    border-radius: 3px;
+    background: url('/assets/boardgame/materials/classic-card-back-generated-v1.png') center/cover no-repeat;
+    border: 1px solid rgba(74,50,34,0.5);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+    flex-shrink: 0;
+  }
+
+  .dou-bottom-cards {
+    display: flex;
+    gap: 3px;
+    align-items: center;
+  }
+
+  .dou-landlord-badge {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 2px 0;
+  }
+
+  .dou-landlord-lamp {
+    position: absolute;
+    top: -12px;
+    width: 80px;
+    height: 24px;
+    background: radial-gradient(ellipse at 50% 100%, rgba(245,180,60,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(4px);
+    animation: candleFlicker 3s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .dou-play-surface {
+    min-height: 200px;
+  }
+
+  /* ─── UNO — 复古娱乐室空间 ─── */
+  .scene-uno { min-height: 100vh; }
+
+  .uno-table-space {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .uno-top-players {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .uno-table-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    flex: 1;
+    width: 100%;
+  }
+
+  .uno-side-left, .uno-side-right {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .uno-table-center {
+    min-width: 240px;
+    min-height: 240px;
+    max-width: 360px;
+  }
+
+  /* ─── 阿瓦隆 — 石砌议事厅空间 ─── */
+  .scene-avalon { min-height: 100vh; }
+
+  .avalon-table-space {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .avalon-leader-row {
+    display: flex;
+    justify-content: center;
+  }
+
+  .avalon-players-ring {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    max-width: 600px;
+  }
+
+  .avalon-ritual-area {
+    min-height: 200px;
+  }
+
+  /* ─── 谁是卧底 — 现代观察室空间 ─── */
+  .scene-spy { min-height: 100vh; }
+
+  .spy-table-space {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .spy-speaker-row {
+    display: flex;
+    justify-content: center;
+  }
+
+  .spy-players-ring {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    max-width: 600px;
+  }
+
+  .spy-podium {
+    min-height: 180px;
+    box-shadow:
+      inset 0 1px 0 rgba(232,224,208,0.06),
+      0 8px 32px rgba(0,0,0,0.5),
+      0 0 40px rgba(240,232,208,0.04);
+  }
+
+  /* ─── 骗子酒馆 — 地下赌桌空间 ─── */
+  .scene-liar { min-height: 100vh; }
+
+  .liar-table-space {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .liar-players-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .liar-center-items {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .liar-claim-row, .liar-revolver-row {
+    display: flex;
+    justify-content: center;
+  }
+
+  .liar-play-surface {
+    min-height: 200px;
+    width: 100%;
+  }
+
+  /* ─── 响应式：平板 768×1024 ─── */
+  @media (min-width: 768px) and (max-width: 1024px) {
+    .uno-table-center {
+      min-width: 200px;
+      min-height: 200px;
+      max-width: 300px;
+    }
+    .dou-opponents-row {
+      gap: 0.5rem;
+    }
+  }
+
+  /* ─── 响应式：手机 390×844 — 阶段式重排 ─── */
+  @media (max-width: 767px) {
+    .dou-table-space {
+      padding: 0.25rem 0.5rem;
+      gap: 0.4rem;
+    }
+    .dou-opponents-row {
+      flex-direction: row;
+      gap: 0.4rem;
+    }
+    .dou-seat {
+      padding: 0.3rem 0.5rem;
+    }
+    .dou-seat-avatar {
+      width: 26px;
+      height: 26px;
+      font-size: 10px;
+    }
+    .dou-seat-name { font-size: 10px; }
+    .dou-seat-count { font-size: 9px; }
+    .card-back-mini {
+      width: 14px;
+      height: 20px;
+    }
+
+    .uno-table-space {
+      gap: 0.3rem;
+    }
+    .uno-top-players {
+      gap: 0.5rem;
+    }
+    .uno-table-row {
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .uno-side-left, .uno-side-right {
+      flex-direction: row;
+      gap: 0.4rem;
+    }
+    .uno-table-center {
+      min-width: 180px;
+      min-height: 180px;
+      max-width: 260px;
+      padding: 1rem;
+    }
+
+    .avalon-players-ring {
+      gap: 0.4rem;
+    }
+    .spy-players-ring {
+      gap: 0.4rem;
+    }
+    .liar-players-bar {
+      gap: 0.4rem;
+    }
+    .liar-play-surface {
+      min-height: 160px;
+    }
+  }
+
+  /* ─── 接触阴影 — 牌/牌堆在桌面上的实体感 ─── */
+  .card-back,
+  .uno-real-card,
+  .playing-card-button,
+  .card-btn {
+    box-shadow:
+      0 2px 6px rgba(0,0,0,0.4),
+      0 1px 2px rgba(0,0,0,0.3);
+  }
+
+  /* ─── 桌面纹理叠加 — 绿绒面补充 ─── */
+  .table-dou::before {
+    background:
+      linear-gradient(180deg, rgba(16,48,28,0.55) 0%, rgba(12,38,22,0.6) 100%),
+      url('/assets/boardgame/materials/green-corduroy-cc0-2k.svg'),
+      url('/assets/boardgame/materials/dou-emerald-felt-generated-v1.png');
+    background-size: auto, 256px 256px, 480px 480px;
+    background-repeat: repeat, repeat, repeat;
+  }
+
+  /* ─── 桌面纹理叠加 — 石材补充 ─── */
+  .table-avalon {
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(14,16,22,0.65) 0%, rgba(10,12,18,0.72) 60%, rgba(8,10,14,0.78) 100%),
+      url('/assets/boardgame/materials/stone-brick-wall-cc0-2k.svg'),
+      url('/assets/boardgame/materials/rustic-stone-cc0-2k.jpg');
+    background-size: auto, 256px 256px, 512px 512px;
+    background-repeat: repeat, repeat, repeat;
+  }
+
+  /* ─── UNO 圆桌扩大 ─── */
+  .table-uno {
+    max-width: 360px;
+    min-width: 240px;
+  }
+  @media (min-width: 1025px) {
+    .table-uno {
+      max-width: 420px;
+    }
+  }
+
+  /* ════════════════════════════════════════════════════════════════
+     沉浸式实体桌游视觉重构 — BG-FINAL-IMMERSIVE-VISUAL-20260720
+     ponytail: 每款场景保留独立深度层、实体桌沿与空间座位分布；
+               不使用统一模板换色；手机采用阶段式重排而非等比缩小。
+     ════════════════════════════════════════════════════════════════ */
+
+  /* ─── 通用：场景深度层与悬浮控件 ─── */
+  .game-scene-content {
+    padding: 60px 0 80px;
+  }
+
+  /* 远景环境光层 — 在场景背景与桌面之间增加大气深度 */
+  .scene-dou-bg::before,
+  .scene-uno-bg::before,
+  .scene-avalon-bg::before,
+  .scene-spy-bg::before,
+  .scene-liar-bg::before {
+    z-index: 1;
+  }
+
+  /* 桌面接触阴影 — 让牌/牌堆有实体落地感 */
+  .table-dou,
+  .table-uno,
+  .table-avalon,
+  .table-spy,
+  .table-liar {
+    filter: drop-shadow(0 12px 24px rgba(0,0,0,0.5));
+  }
+
+  /* 回合灯 — 当前行动玩家的座位获得暖光 */
+  .game-seat.current-turn {
+    box-shadow:
+      0 0 16px rgba(212,175,95,0.15),
+      0 0 32px rgba(212,175,95,0.06),
+      inset 0 0 8px rgba(212,175,95,0.04);
+  }
+
+  /* ═══ 1. 斗地主 — 晚清茶楼实体牌桌 ═══ */
+
+  /* 茶楼远景：细雨灯笼 + 宣纸灯光环境 */
+  .scene-dou-bg {
+    background:
+      repeating-linear-gradient(100deg, transparent 0px, rgba(180,190,210,0.04) 1px, transparent 2px, transparent 40px),
+      radial-gradient(ellipse at 15% 8%, rgba(255,200,80,0.06) 0%, transparent 20%),
+      radial-gradient(ellipse at 85% 6%, rgba(255,200,80,0.05) 0%, transparent 18%),
+      linear-gradient(180deg, rgba(18,14,10,0.5) 0%, rgba(12,8,5,0.6) 100%),
+      url('/assets/boardgame/materials/dark-planks-cc0-2k.svg'),
+      linear-gradient(180deg, #12100e 0%, #1a1512 40%, #0f0d0b 100%);
+    background-size: 60px 100%, auto, auto, auto, 512px 512px, auto;
+    background-repeat: repeat, no-repeat, no-repeat, repeat, repeat, no-repeat;
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+  }
+
+  /* 实体绿绒面圆角牌桌 — 暗樱桃木桌沿 */
+  .table-dou {
+    border: 4px solid;
+    border-image: linear-gradient(135deg, #5a3a22, #3a2418 50%, #5a3a22) 1;
+    border-radius: 20px;
+    box-shadow:
+      inset 0 3px 10px rgba(0,0,0,0.55),
+      inset 0 -3px 8px rgba(0,0,0,0.35),
+      0 10px 36px rgba(0,0,0,0.65),
+      0 2px 0 rgba(139,90,43,0.12),
+      0 0 0 1px rgba(90,58,34,0.3);
+  }
+
+  /* 桌沿高光 */
+  .table-dou::after {
+    background: linear-gradient(90deg, transparent, rgba(245,230,200,0.12), transparent);
+    height: 2px;
+  }
+
+  /* 三座环桌分布 — 桌面为视觉中心 */
+  .dou-table-space {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  /* ponytail: 桌面端对手分列左右上方,中央出牌区占据主体 */
+  .dou-opponents-row {
+    position: relative;
+    z-index: 5;
+    padding: 0 0.5rem;
+  }
+
+  .dou-seat {
+    background:
+      linear-gradient(135deg, rgba(38,29,24,0.72) 0%, rgba(20,16,12,0.82) 100%),
+      radial-gradient(circle at 30% 20%, rgba(184,149,74,0.04), transparent 60%);
+    border: 1px solid rgba(184,149,74,0.15);
+    box-shadow:
+      0 4px 16px rgba(0,0,0,0.35),
+      inset 0 1px 0 rgba(245,230,200,0.04);
+  }
+
+  /* 地主木牌 — 实体感增强 */
+  .landlord-token {
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.3),
+      inset 0 -3px 6px rgba(0,0,0,0.35),
+      0 6px 16px rgba(184,149,74,0.35),
+      0 0 0 1px rgba(212,175,95,0.2);
+  }
+
+  /* 叫地主木牌按钮 */
+  .dou-bid-chips {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+  }
+
+  .dou-bid-chip {
+    width: 64px;
+    height: 80px;
+    border-radius: 8px;
+    background:
+      linear-gradient(135deg, #8a6a38 0%, #6a4a26 40%, #5a3a1e 60%, #7a5a32 100%);
+    border: 2px solid #b8954a;
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,0.15),
+      inset 0 -3px 6px rgba(0,0,0,0.3),
+      0 6px 16px rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 18px;
+    font-weight: bold;
+    color: #f5e6c8;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s ease;
+  }
+
+  .dou-bid-chip:hover:not(:disabled) {
+    transform: translateY(-6px) rotate(-2deg);
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,0.2),
+      0 10px 24px rgba(0,0,0,0.5),
+      0 0 16px rgba(184,149,74,0.2);
+  }
+
+  .dou-bid-chip:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* 炸弹冲击 — 桌面短震+灯光 */
+  .dou-bomb-flash {
+    animation: dou-table-shake 0.5s ease;
+  }
+
+  @keyframes dou-table-shake {
+    0%, 100% { transform: translate(0, 0); }
+    15% { transform: translate(-4px, 2px); }
+    30% { transform: translate(3px, -2px); }
+    45% { transform: translate(-3px, 1px); }
+    60% { transform: translate(2px, -1px); }
+    75% { transform: translate(-1px, 1px); }
+  }
+
+  .bomb-impact-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    border: 3px solid rgba(220,38,38,0.5);
+    animation: bomb-ring-expand 0.6s ease-out forwards;
+    pointer-events: none;
+  }
+
+  @keyframes bomb-ring-expand {
+    0% { width: 0; height: 0; opacity: 1; border-width: 4px; }
+    100% { width: 200px; height: 200px; opacity: 0; border-width: 1px; }
+  }
+
+  /* ═══ 2. UNO — 复古娱乐室大圆桌 ═══ */
+
+  /* 娱乐室远景：奶油白墙 + 彩色塑料 + 棋盘格 */
+  .scene-uno-bg {
+    background:
+      radial-gradient(ellipse at 20% 15%, rgba(230,57,70,0.12) 0%, transparent 25%),
+      radial-gradient(ellipse at 50% 8%, rgba(255,210,63,0.1) 0%, transparent 30%),
+      radial-gradient(ellipse at 80% 18%, rgba(29,122,184,0.1) 0%, transparent 25%),
+      radial-gradient(ellipse at 35% 85%, rgba(42,157,74,0.08) 0%, transparent 20%),
+      linear-gradient(0deg, transparent 0%, transparent 38%, rgba(232,224,208,0.15) 38%, rgba(232,224,208,0.08) 100%),
+      linear-gradient(180deg, rgba(15,18,28,0.2) 0%, rgba(15,18,28,0.3) 100%),
+      url('/assets/boardgame/materials/checkerboard-floor-cc0-2k.svg'),
+      linear-gradient(180deg, #1a1520 0%, #2a1a20 40%, #1a1510 100%);
+    background-size: auto, auto, auto, auto, 100% 100%, auto, 512px 512px, auto;
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat, no-repeat;
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 55%, 0 0;
+  }
+
+  /* 大圆桌 — 视觉中心,镀铬边缘 */
+  .table-uno {
+    border: 4px solid rgba(255,210,63,0.3);
+    box-shadow:
+      inset 0 3px 14px rgba(0,0,0,0.55),
+      inset 0 -2px 8px rgba(0,0,0,0.3),
+      0 10px 44px rgba(0,0,0,0.55),
+      0 0 0 2px rgba(255,210,63,0.06);
+  }
+
+  .table-uno::before {
+    inset: 8px;
+    border: 2px solid rgba(255,210,63,0.06);
+  }
+
+  /* 颜色灯环 — 中央唱片/灯环 */
+  .uno-color-ring {
+    width: 56px;
+    height: 56px;
+    border: 4px solid rgba(255,255,255,0.15);
+    box-shadow:
+      inset 0 0 20px rgba(0,0,0,0.35),
+      0 0 28px currentColor,
+      0 0 56px color-mix(in srgb, currentColor 40%, transparent),
+      0 6px 16px rgba(0,0,0,0.35);
+    position: relative;
+  }
+
+  .uno-color-ring::after {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.15), transparent 50%);
+  }
+
+  /* 特殊牌动效 — 牌飞入+旋转+灯环 */
+  .uno-special-flash {
+    background: rgba(0,0,0,0.7);
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 0 32px rgba(255,255,255,0.08);
+    animation: uno-flash-pop 1.5s ease-out forwards;
+  }
+
+  .uno-special-skip .text-2xl { animation: uno-card-spin 0.6s ease; }
+  .uno-special-reverse .text-2xl { animation: uno-card-rotate 0.6s ease; }
+
+  @keyframes uno-card-spin {
+    0% { transform: rotate(0) scale(0.5); opacity: 0; }
+    50% { transform: rotate(180deg) scale(1.3); opacity: 1; }
+    100% { transform: rotate(360deg) scale(1); opacity: 1; }
+  }
+
+  @keyframes uno-card-rotate {
+    0% { transform: scaleX(1) scale(0.5); opacity: 0; }
+    50% { transform: scaleX(-1) scale(1.3); opacity: 1; }
+    100% { transform: scaleX(1) scale(1); opacity: 1; }
+  }
+
+  /* UNO 对手暗牌围桌排列 — 实体牌背 */
+  .uno-opp-card {
+    background: url('/assets/boardgame/materials/uno-draw-pile-back-generated-v1.png') center 38% / 180% auto no-repeat;
+    border: 1px solid rgba(255,210,63,0.15);
+    box-shadow:
+      0 2px 6px rgba(0,0,0,0.4),
+      0 1px 2px rgba(0,0,0,0.3);
+  }
+
+  .uno-opp-cards.is-active .uno-opp-card {
+    border-color: rgba(255,210,63,0.5);
+    box-shadow:
+      0 0 12px rgba(255,210,63,0.2),
+      0 2px 6px rgba(0,0,0,0.4);
+  }
+
+  /* ═══ 3. 阿瓦隆 — 石砌议事圆桌 ═══ */
+
+  /* 议事厅远景：石砖墙 + 烛光 + 彩窗冷暖光 */
+  .scene-avalon-bg {
+    background:
+      radial-gradient(ellipse at 15% 8%, rgba(59,89,152,0.1) 0%, transparent 28%),
+      radial-gradient(ellipse at 85% 10%, rgba(180,90,40,0.08) 0%, transparent 24%),
+      radial-gradient(ellipse at 10% 20%, rgba(197,164,74,0.06) 0%, transparent 22%),
+      radial-gradient(ellipse at 90% 18%, rgba(197,164,74,0.05) 0%, transparent 20%),
+      linear-gradient(180deg, rgba(14,16,22,0.45) 0%, rgba(10,12,18,0.6) 100%),
+      url('/assets/boardgame/materials/stone-brick-wall-cc0-2k.svg'),
+      linear-gradient(180deg, #1a1820 0%, #2a2828 30%, #201e22 60%, #141218 100%);
+    background-size: auto, auto, auto, auto, auto, 512px 512px, auto;
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat, no-repeat;
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+  }
+
+  /* 石砌圆桌 — 粗石边缘 */
+  .table-avalon {
+    border: 3px solid rgba(197,164,74,0.25);
+    box-shadow:
+      inset 0 3px 14px rgba(0,0,0,0.55),
+      inset 0 -2px 8px rgba(0,0,0,0.3),
+      0 10px 44px rgba(0,0,0,0.55),
+      0 0 0 1px rgba(197,164,74,0.08);
+  }
+
+  /* 王冠沿座位移动 — 队长指示器 */
+  .avalon-throne {
+    background:
+      linear-gradient(135deg, rgba(197,164,74,0.25), rgba(197,164,74,0.08)),
+      radial-gradient(circle at 30% 20%, rgba(255,255,255,0.06), transparent 60%);
+    border: 1px solid rgba(197,164,74,0.3);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.08),
+      0 4px 14px rgba(0,0,0,0.3),
+      0 0 12px rgba(197,164,74,0.08);
+  }
+
+  /* 投票牌 — 封闭后翻开 */
+  .avalon-vote-token {
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,0.1),
+      inset 0 -2px 4px rgba(0,0,0,0.3),
+      0 6px 16px rgba(0,0,0,0.35);
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease;
+  }
+
+  .avalon-vote-token::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 25%, rgba(255,255,255,0.08), transparent 50%);
+    pointer-events: none;
+  }
+
+  /* 任务石板 — 投入/洗牌/揭晓 */
+  .avalon-mission-slot {
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.04),
+      0 4px 12px rgba(0,0,0,0.3);
+  }
+
+  .avalon-mission-slot.success {
+    box-shadow:
+      0 0 16px rgba(42,157,74,0.2),
+      inset 0 1px 0 rgba(255,255,255,0.06);
+    animation: avalon-mission-glow 1s ease;
+  }
+
+  .avalon-mission-slot.fail {
+    box-shadow:
+      0 0 16px rgba(220,38,38,0.2),
+      inset 0 1px 0 rgba(255,255,255,0.04);
+    animation: avalon-mission-glow 1s ease;
+  }
+
+  @keyframes avalon-mission-glow {
+    0% { transform: scale(0.8); opacity: 0.5; }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* 忠诚/邪恶阵营色 */
+  .avalon-loyal-glow { box-shadow: 0 0 16px rgba(91,123,184,0.2); }
+  .avalon-evil-glow { box-shadow: 0 0 16px rgba(139,26,42,0.2); }
+
+  /* ═══ 4. 谁是卧底 — 现代观察室 ═══ */
+
+  /* 观察室远景：深木饰面 + 声学软包 + 暖白灯带 */
+  .scene-spy-bg {
+    background:
+      linear-gradient(180deg, rgba(240,232,208,0.08) 0%, transparent 14%, transparent 86%, rgba(0,0,0,0.25) 100%),
+      radial-gradient(ellipse at 50% 25%, rgba(240,232,208,0.06) 0%, transparent 40%),
+      linear-gradient(180deg, rgba(16,14,12,0.4) 0%, rgba(20,18,16,0.55) 100%),
+      url('/assets/boardgame/materials/acoustic-panel-cc0-2k.svg'),
+      linear-gradient(180deg, #1a1614 0%, #2a2520 40%, #1a1614 100%);
+    background-size: 100% 100%, auto, auto, 512px 512px, auto;
+    background-repeat: no-repeat, no-repeat, repeat, repeat, no-repeat;
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
+  }
+
+  /* 中央发言台 */
+  .table-spy {
+    background:
+      linear-gradient(135deg, rgba(61,56,51,0.8) 0%, rgba(42,37,32,0.85) 50%, rgba(26,22,20,0.9) 100%);
+    border: 1px solid rgba(232,224,208,0.12);
+    box-shadow:
+      inset 0 1px 0 rgba(232,224,208,0.08),
+      inset 0 -1px 0 rgba(0,0,0,0.3),
+      0 10px 36px rgba(0,0,0,0.55),
+      0 0 0 1px rgba(232,224,208,0.04);
+  }
+
+  /* 发言者柔和聚光 */
+  .spy-spotlight.active {
+    box-shadow:
+      0 0 24px rgba(240,232,208,0.2),
+      0 0 48px rgba(240,232,208,0.1),
+      inset 0 0 8px rgba(240,232,208,0.04);
+  }
+
+  .spy-spotlight.active::before {
+    background: linear-gradient(90deg, transparent, rgba(240,232,208,0.4), transparent);
+    height: 4px;
+    width: 70%;
+  }
+
+  /* 投票箱 — 桌面设备 */
+  .spy-vote-badge {
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.06),
+      0 4px 14px rgba(0,0,0,0.3);
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  .spy-vote-badge.eliminated {
+    animation: spy-vote-reveal 0.5s ease;
+  }
+
+  @keyframes spy-vote-reveal {
+    0% { transform: scale(0.5) rotateY(90deg); opacity: 0; }
+    50% { transform: scale(1.1) rotateY(0deg); opacity: 1; }
+    100% { transform: scale(1) rotateY(0deg); }
+  }
+
+  /* ═══ 5. 骗子酒馆 — 潮湿地下赌桌 ═══ */
+
+  /* 地下酒馆远景：渗水砖墙 + 煤油灯 + 轻雾 */
+  .scene-liar-bg {
+    background:
+      radial-gradient(ellipse at 25% 18%, rgba(196,147,58,0.1) 0%, transparent 25%),
+      radial-gradient(ellipse at 75% 28%, rgba(196,147,58,0.08) 0%, transparent 22%),
+      radial-gradient(ellipse at 50% 45%, rgba(196,147,58,0.05) 0%, transparent 35%),
+      radial-gradient(ellipse at 50% 50%, transparent 28%, rgba(0,0,0,0.5) 100%),
+      linear-gradient(180deg, rgba(14,10,6,0.45) 0%, rgba(10,6,3,0.6) 100%),
+      url('/assets/boardgame/materials/dark-brick-wall-cc0-2k.svg'),
+      linear-gradient(180deg, #12100e 0%, #1a1510 40%, #0f0d0b 100%);
+    background-size: auto, auto, auto, auto, auto, 512px 512px, auto;
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat, no-repeat;
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+  }
+
+  /* 磨损木桌 — 实体赌桌 */
+  .table-liar {
+    border: 3px solid rgba(60,40,25,0.6);
+    box-shadow:
+      inset 0 3px 10px rgba(0,0,0,0.55),
+      inset 0 -2px 6px rgba(0,0,0,0.3),
+      0 10px 36px rgba(0,0,0,0.65),
+      0 0 0 1px rgba(100,70,40,0.08);
+  }
+
+  /* 红皮座椅 */
+  .liar-seat-leather {
+    background:
+      linear-gradient(135deg, rgba(60,20,18,0.5) 0%, rgba(30,10,8,0.7) 100%),
+      url('/assets/boardgame/materials/deep-red-leather-cc0-2k.jpg');
+    background-size: auto, 128px 128px;
+    background-repeat: repeat, repeat;
+    border: 1px solid rgba(120,40,30,0.25);
+    border-radius: 12px;
+    box-shadow:
+      inset 0 1px 0 rgba(255,200,180,0.06),
+      0 4px 16px rgba(0,0,0,0.35);
+  }
+
+  .liar-seat-leather.eliminated {
+    opacity: 0.2;
+    filter: grayscale(0.8);
+  }
+
+  .liar-seat-leather.current-turn {
+    border-color: rgba(196,147,58,0.4);
+    box-shadow:
+      0 0 16px rgba(196,147,58,0.12),
+      0 4px 16px rgba(0,0,0,0.35);
+  }
+
+  /* 左轮风险刻度 — 机械感 */
+  .liar-revolver {
+    gap: 4px;
+  }
+
+  .chamber {
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease;
+  }
+
+  .chamber.bullet {
+    animation: chamber-load 0.4s ease;
+  }
+
+  @keyframes chamber-load {
+    0% { transform: scale(0.5); opacity: 0; }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* 质疑翻牌 — 灯光收束 */
+  .liar-penalty-area {
+    animation: liar-spotlight 0.4s ease;
+  }
+
+  @keyframes liar-spotlight {
+    0% { filter: brightness(0.3); }
+    100% { filter: brightness(1); }
+  }
+
+  .liar-reveal-result.hit {
+    animation: liar-impact-shake 0.5s ease;
+  }
+
+  @keyframes liar-impact-shake {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-5px, 3px); }
+    40% { transform: translate(4px, -2px); }
+    60% { transform: translate(-3px, 2px); }
+    80% { transform: translate(2px, -1px); }
+  }
+
+  /* 声明牌堆 — 木牌质感 */
+  .liar-claim-token {
+    background:
+      linear-gradient(135deg, rgba(60,40,25,0.6) 0%, rgba(40,28,18,0.7) 100%);
+    border: 1px solid rgba(100,70,40,0.2);
+    border-radius: 10px;
+    padding: 6px 12px;
+    box-shadow:
+      inset 0 1px 0 rgba(255,200,100,0.06),
+      0 4px 12px rgba(0,0,0,0.3);
+  }
+
+  /* 出牌记录 — 可点击查看 */
+  .liar-pile-history {
+    background: rgba(20,12,6,0.3);
+    border: 1px solid rgba(60,40,25,0.15);
+    border-radius: 10px;
+    padding: 8px 10px;
+    max-height: 180px;
+    overflow-y: auto;
+  }
+
+  .liar-pile-entry.latest {
+    background: rgba(196,147,58,0.06);
+    border-left: 2px solid rgba(196,147,58,0.3);
+  }
+
+  /* ═══ 通用：手机阶段式重排 (390×844) ═══ */
+  /* ponytail: 手机不做等比缩小；桌面→对手→手牌→操作按阶段堆叠 */
+  @media (max-width: 767px) {
+    /* 场景内容更紧凑 */
+    .game-scene-content {
+      padding: 52px 0 72px;
+    }
+
+    /* 斗地主：对手横排在上,桌面居中,手牌横滑在下 */
+    .dou-table-space {
+      gap: 0.3rem;
+    }
+    .dou-opponents-row {
+      gap: 0.3rem;
+    }
+    .dou-seat {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* UNO：圆桌居中,对手网格,手牌横滑 */
+    .uno-table-center {
+      min-width: 160px;
+      min-height: 160px;
+      max-width: 220px;
+    }
+    .uno-top-players {
+      gap: 0.4rem;
+    }
+
+    /* 阿瓦隆：石桌居中,玩家网格,投票/任务下方 */
+    .avalon-players-ring {
+      gap: 0.3rem;
+    }
+    .avalon-mission-slot {
+      width: 36px;
+      height: 36px;
+    }
+
+    /* 谁是卧底：发言台居中,玩家网格,描述可滚 */
+    .spy-players-ring {
+      gap: 0.3rem;
+    }
+    .spy-description-history {
+      max-height: 140px;
+    }
+
+    /* 骗子酒馆：赌桌居中,玩家网格,手牌横滑 */
+    .liar-players-bar {
+      gap: 0.3rem;
+    }
+    .liar-play-surface {
+      min-height: 140px;
+    }
+    .liar-revolver {
+      gap: 2px;
+    }
+    .chamber {
+      width: 28px;
+      height: 28px;
+      font-size: 10px;
+    }
+  }
+
+  /* ═══ 平板 (768×1024) 优化 ═══ */
+  @media (min-width: 768px) and (max-width: 1024px) {
+    .dou-table-space {
+      max-width: 700px;
+    }
+    .uno-table-center {
+      min-width: 200px;
+      min-height: 200px;
+      max-width: 300px;
+    }
+    .avalon-players-ring {
+      max-width: 500px;
+    }
+  }
+
+  /* ═══ 减少动态偏好 ═══ */
+  @media (prefers-reduced-motion: reduce) {
+    .dou-bomb-flash,
+    .bomb-impact-ring,
+    .uno-special-flash,
+    .uno-special-skip .text-2xl,
+    .uno-special-reverse .text-2xl,
+    .avalon-mission-slot.success,
+    .avalon-mission-slot.fail,
+    .spy-vote-badge.eliminated,
+    .liar-penalty-area,
+    .liar-reveal-result.hit,
+    .chamber.bullet {
+      animation: none;
+    }
+    .table-dou,
+    .table-uno,
+    .table-avalon,
+    .table-spy,
+    .table-liar {
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.4));
+    }
+  }
+
+}

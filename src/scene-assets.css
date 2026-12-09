@@ -1,0 +1,226 @@
+.club-lobby-backdrop {
+  background-image: url('/assets/boardgame/scenes/club-lobby-v1.webp');
+  background-size: cover;
+  background-position: center;
+  filter: brightness(.66) saturate(.84);
+}
+
+.scene-dou-bg,
+.scene-uno-bg,
+.scene-avalon-bg,
+.scene-spy-bg,
+.scene-liar-bg {
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  filter: none;
+}
+
+.scene-dou-bg { background-image: url('/assets/boardgame/scenes/dou-teahouse-v1.webp'); }
+.scene-uno-bg { background-image: url('/assets/boardgame/scenes/uno-rec-room-v1.webp'); }
+.scene-avalon-bg { background-image: url('/assets/boardgame/scenes/avalon-hall-v1.webp'); }
+.scene-spy-bg { background-image: url('/assets/boardgame/scenes/spy-room-v1.webp'); }
+.scene-liar-bg { background-image: url('/assets/boardgame/scenes/liar-cellar-v1.webp'); }
+
+.scene-dou .scene-overlay { background: rgba(7, 9, 8, .2); }
+.scene-uno .scene-overlay { background: rgba(8, 12, 21, .12); }
+.scene-avalon .scene-overlay { background: rgba(7, 8, 13, .2); }
+.scene-spy .scene-overlay { background: rgba(6, 6, 6, .14); }
+.scene-liar .scene-overlay { background: rgba(8, 5, 3, .22); }
+
+.scene-dou-bg::before,
+.scene-dou-bg::after,
+.scene-uno-bg::before,
+.scene-uno-bg::after,
+.scene-avalon-bg::before,
+.scene-avalon-bg::after,
+.scene-spy-bg::before,
+.scene-spy-bg::after,
+.scene-liar-bg::before,
+.scene-liar-bg::after {
+  content: none;
+  display: none;
+}
+
+.scene-dou .table-dou,
+.scene-uno .table-uno,
+.scene-avalon .table-avalon,
+.scene-spy .table-spy,
+.scene-liar .table-liar {
+  border-color: rgba(255, 255, 255, .1);
+  background-image: none;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .25);
+  backdrop-filter: none;
+}
+
+@media (max-width: 700px) {
+  .scene-dou-bg { background-position: 52% center; }
+  .scene-uno-bg { background-position: 50% center; }
+  .scene-avalon-bg { background-position: 50% center; }
+  .scene-spy-bg { background-position: 50% center; }
+  .scene-liar-bg { background-position: 48% center; }
+}
+
+/* Final tabletop integration: the photograph supplies the room; UI sits on its table. */
+.game-scene-content {
+  padding-top: clamp(58px, 8vh, 82px);
+}
+
+.scene-dou .scene-overlay,
+.scene-uno .scene-overlay,
+.scene-avalon .scene-overlay,
+.scene-spy .scene-overlay,
+.scene-liar .scene-overlay {
+  background: linear-gradient(180deg, rgba(4, 4, 4, .08), rgba(4, 4, 4, .02) 42%, rgba(4, 4, 4, .2));
+}
+
+.scene-dou .table-dou,
+.scene-uno .table-uno,
+.scene-avalon .table-avalon,
+.scene-spy .table-spy,
+.scene-liar .table-liar {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.scene-dou .table-dou::before,
+.scene-dou .table-dou::after,
+.scene-uno .table-uno::before,
+.scene-uno .table-uno::after,
+.scene-avalon .table-avalon::before,
+.scene-avalon .table-avalon::after,
+.scene-spy .table-spy::before,
+.scene-spy .table-spy::after,
+.scene-liar .table-liar::before,
+.scene-liar .table-liar::after {
+  content: none !important;
+  display: none !important;
+}
+
+.scene-dou .dou-play-surface {
+  position: relative;
+  min-height: clamp(430px, 58vh, 610px);
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: visible;
+}
+.dou-hand-zone {
+  position: absolute;
+  left: 50%;
+  bottom: 92px;
+  width: min(96%, 980px);
+  transform: translateX(-50%);
+}
+.dou-action-zone {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  transform: translateX(-50%);
+  z-index: 20;
+}
+.dou-play-area { position: absolute; inset: 26% 8% auto; min-height: 130px; }
+
+.dou-landlord-prop {
+  position: relative;
+  width: 132px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .55));
+}
+.dou-landlord-prop img { position: absolute; inset: -26px -18px; width: calc(100% + 36px); height: calc(100% + 52px); object-fit: contain; }
+.dou-landlord-prop span { position: relative; z-index: 1; color: #f5dfad; font-size: 12px; font-weight: 700; text-shadow: 0 1px 3px #000; }
+
+.uno-color-ring {
+  width: clamp(112px, 11vw, 154px);
+  height: clamp(74px, 8vw, 106px);
+  background: none !important;
+  border: 0 !important;
+  box-shadow: 0 0 28px color-mix(in srgb, var(--uno-current-color) 55%, transparent);
+  border-radius: 50%;
+}
+.uno-color-ring img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 14px rgba(0,0,0,.42)); }
+
+.avalon-leader-row { position: relative; }
+.avalon-crown-prop {
+  position: absolute;
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  left: 50%;
+  top: -44px;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 8px 12px rgba(0,0,0,.56));
+}
+.avalon-envelope-prop {
+  position: absolute;
+  width: clamp(110px, 12vw, 160px);
+  right: 3%;
+  bottom: 3%;
+  opacity: .92;
+  filter: drop-shadow(0 10px 16px rgba(0,0,0,.5));
+  pointer-events: none;
+}
+.spy-podium { position: relative; }
+.spy-ballot-prop {
+  position: absolute;
+  width: clamp(88px, 9vw, 122px);
+  right: 2%;
+  bottom: 3%;
+  opacity: .88;
+  filter: drop-shadow(0 10px 14px rgba(0,0,0,.5));
+  pointer-events: none;
+}
+.scene-spy .spy-podium {
+  transform: translateY(clamp(42px, 8vh, 76px));
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.scene-spy .spy-podium > *:not(.spy-ballot-prop) { width: min(100%, 430px); }
+.liar-revolver-row { position: relative; }
+.liar-cylinder-prop {
+  width: clamp(82px, 8vw, 112px);
+  height: clamp(82px, 8vw, 112px);
+  object-fit: contain;
+  filter: drop-shadow(0 10px 16px rgba(0,0,0,.62));
+}
+.error-boundary-mark {
+  width: 30px;
+  height: 30px;
+  margin-inline: auto;
+  background: url('/assets/boardgame/props/avalon-crown-v1.webp') center / contain no-repeat;
+  filter: sepia(1) saturate(.5);
+}
+
+@media (max-width: 767px) {
+  .game-scene-content { padding-top: 112px; align-items: stretch; }
+  .dou-table-space,
+  .uno-table-space,
+  .avalon-table-space,
+  .spy-table-space,
+  .liar-table-space { min-height: calc(100dvh - 112px); }
+  .scene-dou .table-dou,
+  .scene-uno .table-uno,
+  .scene-avalon .table-avalon,
+  .scene-spy .table-spy,
+  .scene-liar .table-liar { padding-bottom: 86px !important; }
+  .avalon-envelope-prop,
+  .spy-ballot-prop { width: 74px; opacity: .64; }
+  .liar-cylinder-prop { width: 72px; height: 72px; }
+  .scene-dou .dou-play-surface { min-height: calc(100dvh - 245px); }
+  .dou-hand-zone { position: relative; left: auto; bottom: auto; width: 100%; transform: none; margin-top: auto; }
+  .dou-action-zone { position: sticky; left: auto; bottom: 72px; transform: none; }
+  .dou-play-area { position: relative; inset: auto; min-height: 96px; }
+  .scene-spy .spy-podium { transform: translateY(-18px); min-height: 300px; padding-bottom: 88px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dou-landlord-prop,
+  .uno-color-ring,
+  .avalon-crown-prop,
+  .liar-cylinder-prop { animation: none !important; transition: none !important; }
+}

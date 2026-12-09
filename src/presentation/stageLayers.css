@@ -1,0 +1,75 @@
+.presentation-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  overflow: hidden;
+}
+
+.presentation-dim,
+.presentation-vignette,
+.presentation-flash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.presentation-dim {
+  background: #05060a;
+}
+
+.presentation-vignette {
+  background: radial-gradient(circle at 50% 50%, rgba(140, 0, 0, 0) 34%, rgba(150, 8, 8, 0.85) 100%);
+}
+
+.presentation-flash {
+  background: #fff;
+}
+
+.presentation-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 41;
+}
+
+.presentation-particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--particle-color, #e0b961);
+}
+
+.presentation-particle[data-preset='shards'] {
+  background: #d9d2c2;
+  width: 4px;
+  height: 10px;
+}
+
+.presentation-particle[data-preset='sparks'] {
+  background: #ffcf6b;
+  border-radius: 50%;
+}
+
+.presentation-particle[data-preset='dust'] {
+  background: rgba(226, 214, 190, 0.6);
+  border-radius: 50%;
+  width: 3px;
+  height: 3px;
+}
+
+.presentation-particle[data-preset='glow'] {
+  background: rgba(255, 236, 190, 0.85);
+  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+  filter: blur(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .presentation-layer {
+    display: none;
+  }
+}

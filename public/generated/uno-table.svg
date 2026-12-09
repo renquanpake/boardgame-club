@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Checkered floor pattern -->
+    <pattern id="checker" x="0" y="0" width="120" height="120" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="60" height="60" fill="#1a2840"/>
+      <rect x="60" y="0" width="60" height="60" fill="#243660"/>
+      <rect x="0" y="60" width="60" height="60" fill="#243660"/>
+      <rect x="60" y="60" width="60" height="60" fill="#1a2840"/>
+    </pattern>
+    <!-- Wallpaper vertical stripes -->
+    <pattern id="wallpaper" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="3" height="40" fill="#3a2a20"/>
+      <rect x="3" y="0" width="37" height="40" fill="#4a3a2a"/>
+    </pattern>
+    <!-- Radial party light glow -->
+    <radialGradient id="lightRed" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e63946" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#e63946" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lightYellow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd23f" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#ffd23f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lightBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1d7ab8" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#1d7ab8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lightGreen" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2a9d4a" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#2a9d4a" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Center spotlight -->
+    <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd23f" stop-opacity="0.12"/>
+      <stop offset="50%" stop-color="#ffd23f" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#ffd23f" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Vignette -->
+    <radialGradient id="vignette" cx="50%" cy="50%" r="65%">
+      <stop offset="40%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.55"/>
+    </radialGradient>
+    <!-- Wall base gradient -->
+    <linearGradient id="wallBase" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1520"/>
+      <stop offset="50%" stop-color="#2a1a20"/>
+      <stop offset="100%" stop-color="#1a1510"/>
+    </linearGradient>
+    <!-- Light strip gradient -->
+    <linearGradient id="lightStrip" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e63946"/>
+      <stop offset="25%" stop-color="#ffd23f"/>
+      <stop offset="50%" stop-color="#1d7ab8"/>
+      <stop offset="75%" stop-color="#2a9d4a"/>
+      <stop offset="100%" stop-color="#e63946"/>
+    </linearGradient>
+    <!-- Record player disc -->
+    <radialGradient id="recordDisc" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1a1a1a"/>
+      <stop offset="30%" stop-color="#2a2a2a"/>
+      <stop offset="45%" stop-color="#1a1a1a"/>
+      <stop offset="55%" stop-color="#2a2a2a"/>
+      <stop offset="70%" stop-color="#1a1a1a"/>
+      <stop offset="85%" stop-color="#333333"/>
+      <stop offset="92%" stop-color="#e63946"/>
+      <stop offset="100%" stop-color="#1a1a1a"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Base wall -->
+  <rect width="1920" height="1080" fill="url(#wallBase)"/>
+
+  <!-- Upper wall with wallpaper pattern (top 60%) -->
+  <rect width="1920" height="648" fill="url(#wallpaper)" opacity="0.5"/>
+
+  <!-- Lower wall / floor transition (40% from bottom) -->
+  <rect y="648" width="1920" height="432" fill="#1a1512" opacity="0.6"/>
+
+  <!-- Checkered floor (bottom 35%) -->
+  <rect y="702" width="1920" height="378" fill="url(#checker)" opacity="0.7"/>
+
+  <!-- Party light glows on wall -->
+  <ellipse cx="384" cy="162" rx="300" ry="200" fill="url(#lightRed)"/>
+  <ellipse cx="960" cy="108" rx="350" ry="220" fill="url(#lightYellow)"/>
+  <ellipse cx="1536" cy="180" rx="280" ry="190" fill="url(#lightBlue)"/>
+  <ellipse cx="672" cy="540" rx="260" ry="180" fill="url(#lightGreen)"/>
+  <ellipse cx="1280" cy="520" rx="240" ry="170" fill="url(#lightRed)" opacity="0.6"/>
+
+  <!-- Center spotlight on floor -->
+  <ellipse cx="960" cy="756" rx="500" ry="280" fill="url(#centerGlow)"/>
+
+  <!-- Colorful light strip at top (like a disco light bar) -->
+  <rect x="660" y="54" width="600" height="5" rx="2.5" fill="url(#lightStrip)" opacity="0.7"/>
+  <rect x="660" y="62" width="600" height="2" rx="1" fill="url(#lightStrip)" opacity="0.3"/>
+
+  <!-- Retro wall clock (circle) -->
+  <circle cx="1750" cy="180" r="48" fill="#2a1a20" stroke="#8a7038" stroke-width="2" opacity="0.6"/>
+  <circle cx="1750" cy="180" r="42" fill="#1a1018" opacity="0.8"/>
+  <line x1="1750" y1="180" x2="1750" y2="150" stroke="#c4a050" stroke-width="2" opacity="0.5"/>
+  <line x1="1750" y1="180" x2="1770" y2="180" stroke="#c4a050" stroke-width="1.5" opacity="0.5"/>
+  <circle cx="1750" cy="180" r="3" fill="#c4a050" opacity="0.5"/>
+
+  <!-- Record player / turntable on the left side (small, decorative) -->
+  <g transform="translate(200, 350)" opacity="0.4">
+    <!-- Base -->
+    <rect x="0" y="0" width="160" height="120" rx="8" fill="#2a1a20" stroke="#5a4530" stroke-width="1.5"/>
+    <!-- Turntable disc -->
+    <circle cx="55" cy="60" r="42" fill="url(#recordDisc)"/>
+    <circle cx="55" cy="60" r="6" fill="#e63946"/>
+    <circle cx="55" cy="60" r="2" fill="#1a1a1a"/>
+    <!-- Tonearm -->
+    <line x1="120" y1="25" x2="75" y2="55" stroke="#888" stroke-width="2"/>
+    <circle cx="120" cy="25" r="5" fill="#666"/>
+    <!-- Speed selector dots -->
+    <circle cx="120" cy="85" r="3" fill="#ffd23f" opacity="0.5"/>
+    <circle cx="135" cy="85" r="3" fill="#444"/>
+  </g>
+
+  <!-- Soda cups on the right (decorative, stylized) -->
+  <g transform="translate(1560, 420)" opacity="0.35">
+    <!-- Cup 1 -->
+    <path d="M0,0 L10,80 L40,80 L50,0 Z" fill="#e63946" opacity="0.6"/>
+    <ellipse cx="25" cy="0" rx="25" ry="5" fill="#8a1e2a"/>
+    <rect x="8" y="30" width="34" height="12" fill="#fff" opacity="0.3"/>
+    <!-- Cup 2 -->
+    <path d="M60,10 L68,80 L92,80 L100,10 Z" fill="#1d7ab8" opacity="0.6"/>
+    <ellipse cx="80" cy="10" rx="20" ry="4" fill="#0e3a5a"/>
+    <rect x="65" y="35" width="30" height="10" fill="#fff" opacity="0.3"/>
+  </g>
+
+  <!-- Subtle floor reflection of lights -->
+  <ellipse cx="384" cy="900" rx="200" ry="40" fill="#e63946" opacity="0.05"/>
+  <ellipse cx="960" cy="920" rx="250" ry="50" fill="#ffd23f" opacity="0.05"/>
+  <ellipse cx="1536" cy="900" rx="200" ry="40" fill="#1d7ab8" opacity="0.05"/>
+
+  <!-- Wall paneling line (dado rail) -->
+  <rect y="640" width="1920" height="3" fill="#5a4530" opacity="0.3"/>
+  <rect y="643" width="1920" height="2" fill="#1a1010" opacity="0.5"/>
+
+  <!-- Vignette overlay -->
+  <rect width="1920" height="1080" fill="url(#vignette)"/>
+
+  <!-- Subtle noise texture (dots) for atmosphere -->
+  <g opacity="0.03" fill="#ffffff">
+    <circle cx="120" cy="200" r="1"/>
+    <circle cx="340" cy="450" r="1"/>
+    <circle cx="580" cy="120" r="1"/>
+    <circle cx="780" cy="380" r="1"/>
+    <circle cx="1100" cy="220" r="1"/>
+    <circle cx="1340" cy="400" r="1"/>
+    <circle cx="1600" cy="150" r="1"/>
+    <circle cx="1800" cy="350" r="1"/>
+    <circle cx="250" cy="600" r="1"/>
+    <circle cx="650" cy="700" r="1"/>
+    <circle cx="1050" cy="650" r="1"/>
+    <circle cx="1450" cy="720" r="1"/>
+    <circle cx="1750" cy="680" r="1"/>
+    <circle cx="450" cy="850" r="1"/>
+    <circle cx="850" cy="950" r="1"/>
+    <circle cx="1250" cy="880" r="1"/>
+    <circle cx="1650" cy="920" r="1"/>
+  </g>
+</svg>
