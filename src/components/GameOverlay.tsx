@@ -37,7 +37,7 @@ function QuickPhraseIcon({ code }: { code: string }) {
   return <PhraseIcon size={17} strokeWidth={1.8} aria-hidden />
 }
 
-export interface QuickPhraseBubble {
+interface QuickPhraseBubble {
   userId: string
   nickname: string
   phrase: string

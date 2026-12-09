@@ -15,15 +15,15 @@ export interface CameraOptions {
   ease?: string
 }
 
-export type CameraAction = 'focus' | 'push' | 'pull' | 'shake' | 'reset' | 'tilt'
+type CameraAction = 'focus' | 'push' | 'pull' | 'shake' | 'reset' | 'tilt'
 
-export interface CameraStep {
+interface CameraStep {
   action: CameraAction
   target?: string
   options?: CameraOptions
 }
 
-export type ParticlePreset = 'sparks' | 'dust' | 'shards' | 'confetti' | 'glow'
+type ParticlePreset = 'sparks' | 'dust' | 'shards' | 'confetti' | 'glow'
 
 export interface ParticleStep {
   count: number
@@ -32,7 +32,7 @@ export interface ParticleStep {
   durationMs?: number
 }
 
-export interface AnimateTarget {
+interface AnimateTarget {
   selector: string
   from?: Record<string, number | string>
   to?: Record<string, number | string>

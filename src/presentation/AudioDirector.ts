@@ -3,7 +3,7 @@ import { bedForScene, cuesForScene } from './audio/cues'
 import { ProceduralSynthBackend, type SoundBackend } from './audio/synth'
 import { readPrefs, subscribePrefs } from './prefs'
 
-export interface CueOptions {
+interface CueOptions {
   duckBed?: boolean
   delayMs?: number
 }
@@ -100,17 +100,3 @@ export class AudioDirector {
 }
 
 let shared: AudioDirector | null = null
-
-export function getAudioDirector(): AudioDirector {
-  if (!shared) {
-    shared = new AudioDirector()
-    shared.attach()
-  }
-  return shared
-}
-
-export function resetAudioDirector(): void {
-  if (!shared) return
-  shared.dispose()
-  shared = null
-}

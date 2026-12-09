@@ -14,7 +14,7 @@ import { CameraRig, shakePlanFor } from './CameraRig'
 import { AudioDirector } from './AudioDirector'
 import { vibrate } from './haptics'
 
-export interface TimelineDeps {
+interface TimelineDeps {
   audio: AudioDirector
   scene: string
   camera: CameraRig | null
@@ -24,7 +24,7 @@ export interface TimelineDeps {
   particleFactory?: (step: ParticleStep, origin: { x: number; y: number }) => HTMLElement[] | null
 }
 
-export interface PlayResult {
+interface PlayResult {
   played: boolean
   skippedVisualSteps: number
   durationMs: number
@@ -32,7 +32,7 @@ export interface PlayResult {
 
 let easesRegistered = false
 
-export function registerEases(): void {
+function registerEases(): void {
   if (easesRegistered) return
   gsap.registerPlugin(CustomEase, Flip)
   if (!CustomEase.get('clubHit')) {

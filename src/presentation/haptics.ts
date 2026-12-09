@@ -8,9 +8,6 @@ function vibrateFn(): ((pattern: number | number[]) => boolean) | null {
   return typeof holder.vibrate === 'function' ? holder.vibrate.bind(navigator) : null
 }
 
-export function hapticsSupported(): boolean {
-  return vibrateFn() !== null
-}
 
 export function vibrate(pattern: number | number[], enabled: boolean): boolean {
   if (!enabled) return false

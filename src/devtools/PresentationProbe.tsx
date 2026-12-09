@@ -4,7 +4,6 @@ import { LiarScene } from '@/games/LiarScene'
 import { PlayingCard } from '@/components/PlayingCard'
 import { createDirector, type PresentationDirector } from '@/presentation/PresentationDirector'
 import { LIAR_CHALLENGE, LIAR_CHOREOGRAPHY, LIAR_TRIGGER } from '@/presentation/choreography/liar'
-import { createParticleFactory } from '@/presentation/particles'
 
 declare global {
   interface Window {
@@ -105,6 +104,3 @@ export function PresentationProbe() {
   )
 }
 
-export function probeParticleFactory() {
-  return createParticleFactory()
-}

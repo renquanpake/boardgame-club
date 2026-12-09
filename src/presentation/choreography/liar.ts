@@ -3,8 +3,8 @@ import { DEAL, EASING, SHAKE_AMPLITUDE_PX, hitstopFor } from '../juice'
 
 export const LIAR_TRIGGER = 'liar.trigger'
 export const LIAR_CHALLENGE = 'liar.challenge'
-export const LIAR_CARD_FLIP = 'liar.cardFlip'
-export const LIAR_PASS = 'liar.pass'
+const LIAR_CARD_FLIP = 'liar.cardFlip'
+const LIAR_PASS = 'liar.pass'
 
 const CYLINDER = '[data-presentation="cylinder"]'
 const FLASH = '[data-presentation="flash"]'
@@ -102,7 +102,7 @@ export function buildChallengeScript(payload: Record<string, unknown>): MotionSc
   return { name: 'liar.challenge', scene: 'liar', steps }
 }
 
-export function buildCardFlipScript(payload: Record<string, unknown>): MotionScript {
+function buildCardFlipScript(payload: Record<string, unknown>): MotionScript {
   const count = typeof payload.count === 'number' ? payload.count : 1
   return {
     name: 'liar.cardFlip',
@@ -126,7 +126,7 @@ export function buildCardFlipScript(payload: Record<string, unknown>): MotionScr
   }
 }
 
-export function buildPassScript(): MotionScript {
+function buildPassScript(): MotionScript {
   return {
     name: LIAR_PASS,
     scene: 'liar',
@@ -147,4 +147,4 @@ export const LIAR_CHOREOGRAPHY: Record<string, (payload: Record<string, unknown>
   [LIAR_PASS]: () => buildPassScript(),
 }
 
-export const LIAR_SHAKE_AMPLITUDE = SHAKE_AMPLITUDE_PX.elimination
+const LIAR_SHAKE_AMPLITUDE = SHAKE_AMPLITUDE_PX.elimination

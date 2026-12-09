@@ -1,6 +1,6 @@
 import type { GameId } from '@/game-runtime/types'
 
-export interface RuleSection {
+interface RuleSection {
   title: string
   items: string[]
 }

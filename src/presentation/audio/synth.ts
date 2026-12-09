@@ -206,7 +206,3 @@ export class ProceduralSynthBackend implements SoundBackend {
     this.disposed = true
   }
 }
-
-export function dbToLinear(db: number): number {
-  return Math.pow(10, db / 20)
-}

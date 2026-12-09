@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import '@/presentation/playingCard.css'
 
-export interface PlayingCardProps {
+interface PlayingCardProps {
   card: Record<string, unknown>
   selected?: boolean
   small?: boolean

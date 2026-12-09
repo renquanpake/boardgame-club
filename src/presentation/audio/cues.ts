@@ -1,6 +1,6 @@
 import type { BedSpec, CueSpec } from './synth'
 
-export interface SceneSounds {
+interface SceneSounds {
   bed: BedSpec
   cues: Record<string, CueSpec>
 }

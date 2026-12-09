@@ -55,15 +55,15 @@ export function focusTransformFor(target: Rect, root: Rect, strength = 1): Parti
   }
 }
 
-export function pushTransformFor(distancePx: number): Partial<CameraState> {
+function pushTransformFor(distancePx: number): Partial<CameraState> {
   return { z: -Math.abs(distancePx), scale: 1 + Math.abs(distancePx) / 2400 }
 }
 
-export function pullTransformFor(): Partial<CameraState> {
+function pullTransformFor(): Partial<CameraState> {
   return { z: 0, scale: 1 }
 }
 
-export function tiltTransformFor(rotateXDeg: number, rotateYDeg: number): Partial<CameraState> {
+function tiltTransformFor(rotateXDeg: number, rotateYDeg: number): Partial<CameraState> {
   return { rotateX: rotateXDeg, rotateY: rotateYDeg }
 }
 

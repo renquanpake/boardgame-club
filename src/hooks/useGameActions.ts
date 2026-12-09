@@ -61,7 +61,7 @@ export function useGameActions() {
   }
 }
 
-export type GameActionHook = ReturnType<typeof useGameActions>
+type GameActionHook = ReturnType<typeof useGameActions>
 
 // Helper functions
 export function nameOf(names: Map<string, string>, value: unknown): string {

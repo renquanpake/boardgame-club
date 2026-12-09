@@ -26,7 +26,7 @@ export {
 }
 
 // Icon size presets
-export const iconSizes = {
+const iconSizes = {
   xs: 12,
   sm: 14,
   md: 16,
@@ -111,29 +111,6 @@ export function ImpactIcon({ size = iconSizes.md, className, style }: { size?: n
       {/* Central burst */}
       <path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.5 4.5l2.8 2.8M16.7 16.7l2.8 2.8M19.5 4.5l-2.8 2.8M7.3 16.7l-2.8 2.8" />
       <circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none" opacity="0.6" />
-    </svg>
-  )
-}
-
-// Joker card emblem — original SVG for "王炸" rocket type label.
-// A star+sparkle composition representing a wild card.
-export function JokerIcon({ size = iconSizes.md, className, style }: { size?: number; className?: string; style?: CSSProperties }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={`inline-block shrink-0 ${className ?? ''}`}
-      style={style}
-      aria-hidden
-    >
-      <path d="M12 3l2.2 5.5L20 9l-4.5 3.8L17 19l-5-3.2L7 19l1.5-6.2L4 9l5.8-.5z" />
-      <circle cx="12" cy="11" r="1.5" fill="currentColor" stroke="none" />
     </svg>
   )
 }

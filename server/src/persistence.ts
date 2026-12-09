@@ -16,12 +16,12 @@ export interface PersistedUser {
   createdAt: number
 }
 
-export interface PersistedFriendship {
+interface PersistedFriendship {
   userId: string
   friendId: string
 }
 
-export interface PersistedFriendRequest {
+interface PersistedFriendRequest {
   id: string
   fromUserId: string
   toUserId: string
@@ -29,7 +29,7 @@ export interface PersistedFriendRequest {
   status: 'pending' | 'accepted' | 'rejected'
 }
 
-export interface PersistedRoom {
+interface PersistedRoom {
   id: string
   code: string
   gameId: string
@@ -51,7 +51,7 @@ export interface PersistedRoom {
   sessionId?: string | null
 }
 
-export interface PersistedGameSession {
+interface PersistedGameSession {
   id: string
   roomId: string
   gameId: string
@@ -138,12 +138,6 @@ export function loadUsers(): PersistedUser[] {
   return loadData().users
 }
 
-export function saveUsers(users: PersistedUser[]) {
-  const data = loadData()
-  data.users = users
-  scheduleWrite(data)
-}
-
 export function upsertUser(user: PersistedUser) {
   const data = loadData()
   const idx = data.users.findIndex(u => u.id === user.id)
@@ -158,7 +152,7 @@ export function loadFriendships(): PersistedFriendship[] {
   return loadData().friendships
 }
 
-export function saveFriendships(friendships: PersistedFriendship[]) {
+function saveFriendships(friendships: PersistedFriendship[]) {
   const data = loadData()
   data.friendships = friendships
   scheduleWrite(data)
@@ -192,7 +186,7 @@ export function loadFriendRequests(): PersistedFriendRequest[] {
   return loadData().friendRequests
 }
 
-export function saveFriendRequests(requests: PersistedFriendRequest[]) {
+function saveFriendRequests(requests: PersistedFriendRequest[]) {
   const data = loadData()
   data.friendRequests = requests
   scheduleWrite(data)
@@ -219,7 +213,7 @@ export function loadRooms(): PersistedRoom[] {
   return loadData().rooms
 }
 
-export function saveRooms(rooms: PersistedRoom[]) {
+function saveRooms(rooms: PersistedRoom[]) {
   const data = loadData()
   data.rooms = rooms
   scheduleWrite(data)
@@ -245,7 +239,7 @@ export function loadGameSessions(): PersistedGameSession[] {
   return loadData().gameSessions
 }
 
-export function saveGameSessions(sessions: PersistedGameSession[]) {
+function saveGameSessions(sessions: PersistedGameSession[]) {
   const data = loadData()
   data.gameSessions = sessions
   scheduleWrite(data)
@@ -259,26 +253,3 @@ export function upsertGameSession(session: PersistedGameSession) {
   scheduleWrite(data)
 }
 
-export function deleteGameSession(sessionId: string) {
-  const data = loadData()
-  data.gameSessions = data.gameSessions.filter(s => s.id !== sessionId)
-  scheduleWrite(data)
-}
-
-// ---------- Reset (for testing) ----------
-
-export function resetPersistence() {
-  ensureDataDir()
-  fs.writeFileSync(DATA_FILE, JSON.stringify({
-    users: [], friendships: [], friendRequests: [], rooms: [], gameSessions: []
-  }, null, 2), 'utf-8')
-  pendingData = null
-  if (writeTimer) {
-    clearTimeout(writeTimer)
-    writeTimer = null
-  }
-}
-
-export function getDataDir(): string {
-  return DATA_DIR
-}

@@ -3,7 +3,7 @@ import type { PresentationPrefs } from './types'
 
 const REDUCE_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 
-export function systemPrefersReducedMotion(): boolean {
+function systemPrefersReducedMotion(): boolean {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false
   return window.matchMedia(REDUCE_MOTION_QUERY).matches
 }

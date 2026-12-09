@@ -4,10 +4,10 @@
  */
 
 export type ShakeTier = 'normal' | 'ultimate' | 'elimination'
-export type HitstopKind = 'resolve' | 'collide' | 'trigger'
+type HitstopKind = 'resolve' | 'collide' | 'trigger'
 
-export const HITSTOP_BASE_MS = 60
-export const HITSTOP_JITTER_MS = 20
+const HITSTOP_BASE_MS = 60
+const HITSTOP_JITTER_MS = 20
 
 export const SHAKE_AMPLITUDE_PX: Record<ShakeTier, number> = {
   normal: 2,
@@ -15,19 +15,12 @@ export const SHAKE_AMPLITUDE_PX: Record<ShakeTier, number> = {
   elimination: 6,
 }
 
-export const SHAKE_DURATION_RANGE_MS = { min: 200, max: 400 } as const
+const SHAKE_DURATION_RANGE_MS = { min: 200, max: 400 } as const
 
 export const HAPTICS_PATTERNS = {
   play: 10,
   accuse: [30, 20, 30],
   eliminate: [60, 40, 80],
-} as const
-
-export const DRAG = {
-  lerp: 0.2,
-  scale: 1.05,
-  shadowDeepen: 0.4,
-  dropZonePulseHz: 1.2,
 } as const
 
 export const DEAL = {
@@ -62,12 +55,12 @@ export const AUDIO_DUCKING = {
   releaseMs: 400,
 } as const
 
-export const IDLE_BREATH = {
+const IDLE_BREATH = {
   idleThresholdMs: 3000,
   amplitudePx: 1.5,
 } as const
 
-export const COUNTDOWN_TEMPO_RAMP_LAST_SECONDS = 5
+const COUNTDOWN_TEMPO_RAMP_LAST_SECONDS = 5
 
 export function hitstopFor(kind: HitstopKind, jitterSign: number = 1): number {
   const clamped = Math.max(-1, Math.min(1, jitterSign))

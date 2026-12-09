@@ -7,7 +7,7 @@ const LAST_ROOM_KEY = 'bgc_last_room'
 const LAST_SESSION_KEY = 'bgc_last_session'
 const SETTINGS_KEY = 'bgc_settings'
 
-export interface UserSettings {
+interface UserSettings {
   quickPhrasesEnabled: boolean
   muted: boolean
   reduceMotion: boolean

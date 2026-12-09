@@ -19,7 +19,7 @@ function setStatus(status: RealtimeStatus) {
   }
 }
 
-export function getRealtimeStatus(): RealtimeStatus {
+function getRealtimeStatus(): RealtimeStatus {
   return currentStatus
 }
 
@@ -102,7 +102,7 @@ export function disconnectRealtime() {
   setStatus('disconnected')
 }
 
-export function isRealtimeConnected() {
+function isRealtimeConnected() {
   return connected
 }
 
@@ -111,7 +111,7 @@ const QUICK_PHRASE_WHITELIST = new Set([
 ])
 const QUICK_EMOJI_WHITELIST = new Set(['👍', '🤔', '😅', '🏳️', '⚡', '🎉'])
 
-export function validateQuickPhrase(phrase: unknown, emoji: unknown): { ok: boolean; phrase?: string; emoji?: string } {
+function validateQuickPhrase(phrase: unknown, emoji: unknown): { ok: boolean; phrase?: string; emoji?: string } {
   if (typeof phrase !== 'string' || typeof emoji !== 'string') return { ok: false }
   const trimmed = phrase.trim()
   if (!QUICK_PHRASE_WHITELIST.has(trimmed)) return { ok: false }
@@ -121,7 +121,7 @@ export function validateQuickPhrase(phrase: unknown, emoji: unknown): { ok: bool
 
 const quickPhraseRateLimits = new Map<string, number>()
 
-export function checkQuickPhraseRateLimit(userId: string): boolean {
+function checkQuickPhraseRateLimit(userId: string): boolean {
   const now = Date.now()
   const last = quickPhraseRateLimits.get(userId) ?? 0
   if (now - last < 2000) return false
@@ -129,7 +129,7 @@ export function checkQuickPhraseRateLimit(userId: string): boolean {
   return true
 }
 
-export function sendRealtimeMessage(message: Record<string, unknown>) {
+function sendRealtimeMessage(message: Record<string, unknown>) {
   if (ws && ws.readyState === WebSocket.OPEN) {
     ws.send(JSON.stringify(message))
   }

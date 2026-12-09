@@ -13,7 +13,7 @@ import {
 
 // ---------- User record (with hashed password) ----------
 
-export interface UserRecord extends UserProfile {
+interface UserRecord extends UserProfile {
   passwordHash: string
   createdAt: number
 }

@@ -5,9 +5,9 @@ import { CameraRig } from './CameraRig'
 import { LIAR_CHOREOGRAPHY } from './choreography/liar'
 import { readPrefs, subscribePrefs } from './prefs'
 
-export type ChoreographyBuilder = (payload: Record<string, unknown>) => MotionScript | null
+type ChoreographyBuilder = (payload: Record<string, unknown>) => MotionScript | null
 
-export interface DirectorOptions {
+interface DirectorOptions {
   scene: string
   root: HTMLElement | Document
   cameraRoot?: HTMLElement | null

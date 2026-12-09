@@ -74,7 +74,7 @@ export function rateLimit(
 }
 
 // Rate limit configs
-export const RATE_LIMITS = {
+const RATE_LIMITS = {
   login: { max: 30, window: 60_000 },        // 30 per minute
   register: { max: 30, window: 60_000 },      // 30 per minute
   search: { max: 30, window: 60_000 },         // 30 per minute
@@ -88,11 +88,6 @@ export function checkRateLimit(category: string, identifier: string): { allowed:
   const config = RATE_LIMITS[category as keyof typeof RATE_LIMITS]
   if (!config) return { allowed: true, retryAfterMs: 0 }
   return rateLimit(`${category}:${identifier}`, config.max, config.window)
-}
-
-/** Reset all rate limit buckets — intended for test setup only */
-export function resetRateLimits(): void {
-  rateBuckets.clear()
 }
 
 // ---------- Input validation ----------
@@ -112,10 +107,6 @@ export function validateNickname(nickname: string): boolean {
 
 export function validatePassword(password: string): boolean {
   return password.length >= 4 && password.length <= 100
-}
-
-export function validateRoomCode(code: string): boolean {
-  return ROOM_CODE_REGEX.test(code.toUpperCase())
 }
 
 // ---------- Session expiry ----------
