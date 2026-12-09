@@ -182,7 +182,7 @@ export function JoinPage() {
 
         {/* Ticket footer */}
         <div className="mt-6 pt-4 border-t border-dashed border-club-brass/15 text-center">
-          <p className="text-xs text-club-parchment-dim/40">支持粘贴完整房间码，自动分格填入</p>
+          <p className="text-xs text-club-parchment-dim/60">支持粘贴完整房间码，自动分格填入</p>
         </div>
       </div>
     </div>

@@ -198,7 +198,7 @@ export function RoomPage() {
     )
   }
 
-  const goPlay = () => navigate(`/play/${gameId}/${roomId}`)
+  const goPlay = () => { return navigate(`/play/${gameId}/${roomId}`) }
 
   const handleReady = async () => {
     setReadyLoading(true)
@@ -303,10 +303,10 @@ export function RoomPage() {
       <section className="card-club lux-panel p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs text-club-parchment-dim">房间码</p>
-            <p className="text-room-code font-mono" style={{ color: theme.accent }}>{currentRoom.code}</p>
+            <p className="club-section-label">车次号</p>
+            <p className="text-room-code" style={{ color: theme.accent }}>{currentRoom.code}</p>
           </div>
-          <CopyButton text={currentRoom.code}>复制房间码</CopyButton>
+          <CopyButton text={currentRoom.code}>复制车次号</CopyButton>
         </div>
       </section>
 

@@ -34,6 +34,12 @@
   z-index: 41;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .presentation-layer {
+    display: none;
+  }
+}
+
 .presentation-particle {
   position: absolute;
   width: 6px;

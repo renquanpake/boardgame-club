@@ -485,6 +485,11 @@ describe('UnoEngine — 家规（M1 R3）', () => {
       e.currentPlayer = 'p0'
       e.discardPile = [makeCard(50, 'number', 'red', 5)]
       e.currentColor = 'red'
+      // init flips a random starter card: a reverse flips turn direction and a
+      // draw2 leaves a pending penalty. Pin both so the subject stays "next
+      // player draws 2 and is skipped", not "which way the table turned".
+      e.pendingDraw = 0
+      e.direction = 1
       setHands(eng, { p0: [makeCard(60, 'draw2', 'red'), makeCard(59, 'number', 'red', 6)], p1: [], p2: [] })
       const p1Before = e.hands.get('p1').length
       const r = eng.submitAction('p0', 'play', { cardId: 60 })
@@ -500,6 +505,11 @@ describe('UnoEngine — 家规（M1 R3）', () => {
       e.currentPlayer = 'p0'
       e.discardPile = [makeCard(50, 'number', 'red', 5)]
       e.currentColor = 'red'
+      // init flips a random starter card: a reverse flips turn direction and a
+      // draw2 leaves a pending penalty. Pin both so these tests exercise the
+      // stacking rule, not which way the table happened to turn.
+      e.pendingDraw = 0
+      e.direction = 1
       setHands(eng, {
         p0: [makeCard(60, 'draw2', 'red'), makeCard(59, 'number', 'red', 6)],
         p1: [makeCard(61, 'draw2', 'blue'), makeCard(64, 'number', 'blue', 2)],
@@ -563,6 +573,11 @@ describe('UnoEngine — 家规（M1 R3）', () => {
       e.currentPlayer = 'p0'
       e.discardPile = [makeCard(50, 'number', 'red', 5)]
       e.currentColor = 'red'
+      // init flips a random starter card: a reverse flips turn direction and a
+      // draw2 leaves a pending penalty. Pin both so these tests exercise the
+      // stacking rule, not which way the table happened to turn.
+      e.pendingDraw = 0
+      e.direction = 1
       setHands(eng, { p0: [makeCard(60, 'number', 'red', 0), makeCard(59, 'number', 'red', 8)], p1: [makeCard(61, 'number', 'blue', 1)] })
       eng.submitAction('p0', 'play', { cardId: 60 })
       expect(e.hands.get('p1')[0].value).toBe(1)
@@ -577,6 +592,11 @@ describe('UnoEngine — 家规（M1 R3）', () => {
       e.currentPlayer = 'p0'
       e.discardPile = [makeCard(50, 'number', 'red', 5)]
       e.currentColor = 'red'
+      // init flips a random starter card: a reverse flips turn direction and a
+      // draw2 leaves a pending penalty. Pin both so these tests exercise the
+      // stacking rule, not which way the table happened to turn.
+      e.pendingDraw = 0
+      e.direction = 1
       setHands(eng, {
         p0: [makeCard(60, 'number', 'red', 7), makeCard(59, 'number', 'red', 8)],
         p1: [makeCard(61, 'number', 'blue', 9), makeCard(62, 'skip', 'green')],
@@ -598,6 +618,11 @@ describe('UnoEngine — 家规（M1 R3）', () => {
       e.currentPlayer = 'p0'
       e.discardPile = [makeCard(50, 'number', 'red', 5)]
       e.currentColor = 'red'
+      // init flips a random starter card: a reverse flips turn direction and a
+      // draw2 leaves a pending penalty. Pin both so these tests exercise the
+      // stacking rule, not which way the table happened to turn.
+      e.pendingDraw = 0
+      e.direction = 1
       setHands(eng, { p0: [makeCard(60, 'number', 'red', 7), makeCard(59, 'number', 'red', 8)], p1: [makeCard(61, 'number', 'blue', 9)] })
       const r = eng.submitAction('p0', 'play', { cardId: 60, swapTarget: 'p0' })
       expect(r.ok).toBe(true)

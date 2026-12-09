@@ -24,6 +24,17 @@ export async function apiCall(path: string, options: RequestInit = {}, token?: s
 }
 
 /**
+ * Generate a QA account name that is unique across runs: a fixed slice of
+ * Date.now() repeats every ~47s and collides with earlier runs, where the
+ * account may already be alice's friend — which hides the "加好友" button.
+ */
+export function freshQaAccount(prefix = 'qa'): string {
+  const rand = Math.random().toString(36).slice(2, 8)
+  const stamp = Date.now().toString(36).slice(-4)
+  return (prefix + stamp + rand).slice(0, 20)
+}
+
+/**
  * Sign in with existing account, or register if account doesn't exist.
  *
  * @param account - Account name (e.g., 'alice', 'grace')

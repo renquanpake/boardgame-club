@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { LandlordPlaque } from '@/components/WagonProps'
 
 export function DouScene({
   children,
@@ -89,7 +90,7 @@ export function DouScene({
           {isLandlord && landlordName && (
             <div className="dou-landlord-badge">
               <div className="dou-landlord-prop">
-                <img src="/assets/boardgame/props/dou-landlord-plaque-v1.webp" alt="" />
+                <LandlordPlaque />
                 <span>地主 · {landlordName}</span>
               </div>
               <div className="dou-landlord-lamp" aria-hidden />

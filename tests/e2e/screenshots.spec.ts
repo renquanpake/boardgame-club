@@ -1,13 +1,14 @@
 import { test } from '@playwright/test'
 import { mkdirSync } from 'fs'
-import { signinOrRegister } from './helpers'
+import { signinOrRegister, freshQaAccount } from './helpers'
 
 const screenshotDir = 'e2e-screenshots'
 mkdirSync(screenshotDir, { recursive: true })
 
-// Fresh stranger account per run: seed users have pre-existing relationships
-// with alice, so searching a fixed name finds no "加好友" button.
-const QA_STRANGER = 'qa' + Date.now().toString(36).slice(-3)
+// Fresh stranger account per TEST: the desktop test sends a friend request,
+// so reusing one account across resolutions leaves the later ones a
+// "request-sent" badge instead of the "加好友" button.
+const freshStranger = () => freshQaAccount()
 
 async function clearAndGoto(page: any, context: any, url: string) {
   await context.clearCookies()
@@ -28,6 +29,7 @@ async function login(page: any) {
 test.describe('Screenshots', () => {
   test('desktop 1440x900', async ({ page, context }) => {
     test.setTimeout(120000)
+    const stranger = freshStranger()
     await page.setViewportSize({ width: 1440, height: 900 })
 
     // Auth page
@@ -39,13 +41,13 @@ test.describe('Screenshots', () => {
     await page.screenshot({ path: `${screenshotDir}/desktop-lobby.png` })
 
     // Register a fresh stranger for friend search
-    await signinOrRegister(QA_STRANGER)
+    await signinOrRegister(stranger)
 
     // Friends page
     await page.locator('nav a[href="/friends"]').first().click()
     await page.waitForURL('**/friends')
     await page.waitForSelector('input[aria-label="搜索用户"]', { timeout: 15000 })
-    await page.fill('input[aria-label="搜索用户"]', QA_STRANGER)
+    await page.fill('input[aria-label="搜索用户"]', stranger)
     await page.waitForSelector('button:has-text("加好友")', { timeout: 5000 })
     await page.screenshot({ path: `${screenshotDir}/desktop-friends.png` })
 
@@ -65,6 +67,7 @@ test.describe('Screenshots', () => {
 
   test('tablet 768x1024', async ({ page, context }) => {
     test.setTimeout(120000)
+    const stranger = freshStranger()
     await page.setViewportSize({ width: 768, height: 1024 })
 
     // Auth page
@@ -76,13 +79,13 @@ test.describe('Screenshots', () => {
     await page.screenshot({ path: `${screenshotDir}/tablet-lobby.png` })
 
     // Register a fresh stranger for friend search
-    await signinOrRegister(QA_STRANGER)
+    await signinOrRegister(stranger)
 
     // Friends page
     await page.locator('nav a[href="/friends"]').first().click()
     await page.waitForURL('**/friends')
     await page.waitForSelector('input[aria-label="搜索用户"]', { timeout: 15000 })
-    await page.fill('input[aria-label="搜索用户"]', QA_STRANGER)
+    await page.fill('input[aria-label="搜索用户"]', stranger)
     await page.waitForSelector('button:has-text("加好友")', { timeout: 5000 })
     await page.screenshot({ path: `${screenshotDir}/tablet-friends.png` })
 
@@ -97,6 +100,7 @@ test.describe('Screenshots', () => {
 
   test('mobile 390x844', async ({ page, context }) => {
     test.setTimeout(120000)
+    const stranger = freshStranger()
     await page.setViewportSize({ width: 390, height: 844 })
 
     // Auth page
@@ -108,13 +112,13 @@ test.describe('Screenshots', () => {
     await page.screenshot({ path: `${screenshotDir}/mobile-lobby.png` })
 
 // Register a fresh stranger for friend search
-    await signinOrRegister(QA_STRANGER)
+    await signinOrRegister(stranger)
 
     // Friends page - use mobile nav
     await page.locator('nav.sm\\:hidden a[href="/friends"]').click()
     await page.waitForURL('**/friends')
     await page.waitForSelector('input[aria-label="搜索用户"]', { timeout: 15000 })
-    await page.fill('input[aria-label="搜索用户"]', QA_STRANGER)
+    await page.fill('input[aria-label="搜索用户"]', stranger)
     await page.waitForSelector('button:has-text("加好友")', { timeout: 5000 })
     await page.screenshot({ path: `${screenshotDir}/mobile-friends.png` })
 

@@ -23,3 +23,8 @@ data-e2e/
 
 # Personal agent memory — local only, never pushed
 .monkeycode/MEMORY.md
+.impeccable
+.retired-assets
+e2e-screenshots/
+.retired
+assets/

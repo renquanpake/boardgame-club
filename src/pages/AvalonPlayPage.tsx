@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { Button, Badge } from '@/design-system/components'
+import { Check, X, Star } from 'lucide-react'
 import { GameShell } from '@/components/GameShell'
 import { AvalonScene } from '@/games/AvalonScene'
 import { PrivateReveal } from '@/components/PrivateReveal'
@@ -101,7 +102,7 @@ export function AvalonPlayPage() {
                     </div>
                     <span className={`text-xs ${eliminated ? 'text-club-stone' : 'text-club-parchment-dim'}`}>
                       {nameOf(game.playerNames, id)}
-                      {inProposal && ' ✦'}
+                      {inProposal && <Star size={11} className='inline align-[-1px]' aria-hidden />}
                       {inMission && <DaggerIcon size={11} className="inline ml-0.5 text-red-400" />}
                     </span>
                   </div>
@@ -201,11 +202,13 @@ export function AvalonPlayPage() {
             {/* Show vote results after voting */}
             {phase === 'mission' && proposal.votes && (
               <div className="mt-2 flex justify-center gap-3 text-[10px]">
-                <span className="text-green-400">
-                  ✓ {[...Object.values(proposal.votes)].filter(v => v).length} 赞成
+                <span className="inline-flex items-center gap-1 text-[#7FC38B]">
+                  <Check size={12} strokeWidth={2.4} aria-hidden />
+                  {[...Object.values(proposal.votes)].filter(v => v).length} 赞成
                 </span>
-                <span className="text-red-400">
-                  ✗ {[...Object.values(proposal.votes)].filter(v => !v).length} 反对
+                <span className="inline-flex items-center gap-1 text-[#E88B7A]">
+                  <X size={12} strokeWidth={2.4} aria-hidden />
+                  {[...Object.values(proposal.votes)].filter(v => !v).length} 反对
                 </span>
               </div>
             )}
@@ -258,7 +261,7 @@ export function AvalonPlayPage() {
               onClick={() => handleAct('vote', { approve: true })}
               aria-label="投赞成票"
             >
-              <span>✓</span>
+              <Check size={14} strokeWidth={2.4} aria-hidden />
               <span className="text-[9px]">赞成</span>
             </button>
             <button
@@ -267,7 +270,7 @@ export function AvalonPlayPage() {
               onClick={() => handleAct('vote', { approve: false })}
               aria-label="投反对票"
             >
-              <span>✗</span>
+              <X size={14} strokeWidth={2.4} aria-hidden />
               <span className="text-[9px]">反对</span>
             </button>
           </div>

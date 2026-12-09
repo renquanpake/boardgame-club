@@ -33,7 +33,6 @@ export function AuthPage() {
   const [agree, setAgree] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [success, setSuccess] = useState(false)
   const [forgotMsg, setForgotMsg] = useState<string | null>(null)
 
   useEffect(() => {
@@ -42,6 +41,9 @@ export function AuthPage() {
     }
   }, [user, navigate])
 
+  // ponytail: the success timer must die with the page — AuthPage unmounts the
+  // moment user is set, and a surviving setTimeout would navigate('/lobby')
+  // from a dead page and yank users back out of a room they just created.
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError(null)
@@ -54,10 +56,9 @@ export function AuthPage() {
       setLoading(true)
       const res = await signIn(account, password)
       setLoading(false)
-      if (res.ok) {
-        setSuccess(true)
-        setTimeout(() => navigate('/lobby'), 500)
-      } else {
+      // Navigation is owned by the user effect above — a delayed timer here
+      // once outlived the page and yanked users out of rooms they just created.
+      if (!res.ok) {
         setError(errorMessages[res.error as AuthError] || '登录失败')
       }
     } else {
@@ -76,29 +77,11 @@ export function AuthPage() {
       setLoading(true)
       const res = await signUp(account, nickname, password, avatarId)
       setLoading(false)
-      if (res.ok) {
-        setSuccess(true)
-        setTimeout(() => navigate('/lobby'), 500)
-      } else {
+      // Navigation is owned by the user effect above — see the login branch.
+      if (!res.ok) {
         setError(errorMessages[res.error as AuthError] || '注册失败')
       }
     }
-  }
-
-  if (success) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-club-hall p-4">
-        <div className="text-center animate-fade-in">
-          <div className="w-20 h-20 mx-auto mb-6 flex items-center justify-center rounded-full bg-club-brass/20 border-2 border-club-brass animate-pulse-glow">
-            <svg className="w-10 h-10 text-club-brass-bright" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M20 6L9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </div>
-          <h2 className="font-serif text-2xl text-club-parchment mb-2">欢迎来到桌游收藏馆</h2>
-          <p className="text-club-parchment-dim">正在进入大厅…</p>
-        </div>
-      </div>
-    )
   }
 
   return (
@@ -110,43 +93,26 @@ export function AuthPage() {
       </div>
 
       <div className="relative w-full max-w-md animate-page-enter">
-        {/* Brand */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 mb-3 rounded-full bg-gradient-to-br from-club-walnut to-club-ink border-2 border-club-brass/30 shadow-lg animate-candle-flicker">
-            <svg className="w-8 h-8 text-club-brass-bright" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4" strokeLinecap="round" strokeLinejoin="round" />
+        {/* 车票票头：夜行列车 */}
+        <div className="text-center mb-7">
+          <div className="inline-flex items-center justify-center w-14 h-14 mb-3 rounded-full border border-club-brass/40 bg-club-ink/80 shadow-[0_0_24px_rgba(216,169,68,.25)]">
+            <svg className="w-7 h-7 text-club-brass-bright" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <path d="M4 17h16M6 17V9l6-3 6 3v8" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M9 17v-4h6v4" strokeLinecap="round" strokeLinejoin="round" />
+              <circle cx="8.5" cy="19.5" r="1.2" fill="currentColor" stroke="none" />
+              <circle cx="15.5" cy="19.5" r="1.2" fill="currentColor" stroke="none" />
             </svg>
           </div>
-          <h1 className="font-serif text-3xl text-club-brass-bright tracking-wide text-shadow-candle">桌游收藏馆</h1>
-          <p className="text-sm text-club-parchment-dim/60 mt-1">Board Game Gallery · 五张邀请函</p>
-          {/* Wax seal — 蜡封 */}
-          <div className="wax-seal mx-auto mt-4" aria-hidden>
-            <span className="font-serif italic text-lg text-club-parchment/80" style={{ textShadow: '0 1px 2px rgba(0,0,0,0.4)' }}>B</span>
-          </div>
+          <h1 className="font-display text-4xl text-club-brass-bright tracking-[.12em]">桌游收藏馆</h1>
+          <p className="text-sm text-club-parchment-dim/70 mt-2 tracking-[.28em]">夜行列车 · 每晚发车</p>
         </div>
 
         <div className="invite-card p-6 sm:p-8">
-          {/* Corner flourishes — 角饰 */}
-          <svg className="invite-corner invite-corner-tl" viewBox="0 0 30 30" fill="none" stroke="rgba(184,149,74,0.6)" strokeWidth="1" aria-hidden>
-            <path d="M2 16 Q2 2 16 2" strokeLinecap="round" />
-            <path d="M6 16 Q6 6 16 6" strokeLinecap="round" opacity="0.6" />
-            <circle cx="2.5" cy="2.5" r="1.4" fill="rgba(184,149,74,0.5)" stroke="none" />
-          </svg>
-          <svg className="invite-corner invite-corner-tr" viewBox="0 0 30 30" fill="none" stroke="rgba(184,149,74,0.6)" strokeWidth="1" aria-hidden>
-            <path d="M2 16 Q2 2 16 2" strokeLinecap="round" />
-            <path d="M6 16 Q6 6 16 6" strokeLinecap="round" opacity="0.6" />
-            <circle cx="2.5" cy="2.5" r="1.4" fill="rgba(184,149,74,0.5)" stroke="none" />
-          </svg>
-          <svg className="invite-corner invite-corner-bl" viewBox="0 0 30 30" fill="none" stroke="rgba(184,149,74,0.6)" strokeWidth="1" aria-hidden>
-            <path d="M2 16 Q2 2 16 2" strokeLinecap="round" />
-            <path d="M6 16 Q6 6 16 6" strokeLinecap="round" opacity="0.6" />
-            <circle cx="2.5" cy="2.5" r="1.4" fill="rgba(184,149,74,0.5)" stroke="none" />
-          </svg>
-          <svg className="invite-corner invite-corner-br" viewBox="0 0 30 30" fill="none" stroke="rgba(184,149,74,0.6)" strokeWidth="1" aria-hidden>
-            <path d="M2 16 Q2 2 16 2" strokeLinecap="round" />
-            <path d="M6 16 Q6 6 16 6" strokeLinecap="round" opacity="0.6" />
-            <circle cx="2.5" cy="2.5" r="1.4" fill="rgba(184,149,74,0.5)" stroke="none" />
-          </svg>
+          {/* 票号 */}
+          <div className="ticket-stub">
+            <span>车票</span>
+            <span className="ticket-stub-no">NIGHT LINE · NO. 0731</span>
+          </div>
 
           <div className="relative z-10">
           {/* Mode toggle */}
@@ -172,7 +138,7 @@ export function AuthPage() {
           <form onSubmit={handleSubmit} className="space-y-4">
             {mode === 'register' && (
               <div className="animate-fade-in">
-                <label className="block text-sm text-club-parchment-dim mb-2">选择身份面具</label>
+                <label className="block text-sm text-club-parchment-dim mb-2">选一张面具</label>
                 <div className="grid grid-cols-4 gap-2">
                   {avatarOptions.map((id) => (
                     <button
@@ -304,7 +270,7 @@ export function AuthPage() {
             )}
 
             <Button type="submit" variant="brass" full loading={loading}>
-              {mode === 'login' ? '进入会所' : '注册并进入'}
+              {mode === 'login' ? '上车' : '注册并上车'}
             </Button>
           </form>
 
@@ -316,10 +282,10 @@ export function AuthPage() {
             </div>
           )}
 
-          {/* Credential serial — 会员编号 */}
+          {/* 检票口 */}
           <div className="flex items-center justify-center gap-3 mt-5">
             <span className="h-px w-12 bg-club-brass/15" />
-            <span className="credential-serial">MEMBER · No. 0001</span>
+            <span className="ticket-gate">3号检票口</span>
             <span className="h-px w-12 bg-club-brass/15" />
           </div>
           </div>

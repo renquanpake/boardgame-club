@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import '@/presentation/stageLayers.css'
+import { LiarCylinder } from '@/components/WagonProps'
 
 export function LiarScene({
   children,
@@ -57,7 +58,7 @@ export function LiarScene({
             )}
             {revolverDisplay && (
               <div className="liar-revolver-row">
-                <img className="liar-cylinder-prop" data-presentation="cylinder" src="/assets/boardgame/props/liar-cylinder-v1.webp" alt="" />
+                <LiarCylinder className="liar-cylinder-prop" data-presentation="cylinder" />
                 {revolverDisplay}
               </div>
             )}

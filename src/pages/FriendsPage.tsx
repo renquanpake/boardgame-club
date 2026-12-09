@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { useStore } from '@/store/useStore'
 import { ports } from '@/game-runtime/index'
 import { Avatar, Badge, Button, Input, ConfirmDialog } from '@/design-system/components'
+import { Search, Users, Inbox } from 'lucide-react'
 import type { SearchResult } from '@/game-runtime/types'
 
 export function FriendsPage() {
@@ -74,21 +75,21 @@ export function FriendsPage() {
   return (
     <div className="space-y-4 animate-page-enter">
       <h1 className="page-title text-xl">
-        会员名册
+        乘客名册
       </h1>
 
       {/* Tabs */}
       <div className="flex gap-1 p-1 rounded-lg bg-club-ink/40">
         <TabButton active={tab === 'search'} onClick={() => setTab('search')}>
-          <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" strokeLinecap="round" /></svg>
+          <Search size={15} strokeWidth={1.8} aria-hidden />
           搜索
         </TabButton>
         <TabButton active={tab === 'list'} onClick={() => setTab('list')}>
-          <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <Users size={15} strokeWidth={1.8} aria-hidden />
           名册 {friends.length > 0 && `(${friends.length})`}
         </TabButton>
         <TabButton active={tab === 'requests'} onClick={() => setTab('requests')}>
-          <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zM22 6l-10 7L2 6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <Inbox size={15} strokeWidth={1.8} aria-hidden />
           申请 {friendRequests.length > 0 && (
             <span className="ml-1 inline-flex items-center justify-center w-4 h-4 text-[10px] bg-club-brass text-club-ink rounded-full font-bold animate-badge-pop">
               {friendRequests.length}
@@ -105,7 +106,7 @@ export function FriendsPage() {
             onChange={setQuery}
             placeholder="搜索账号或昵称…"
             ariaLabel="搜索用户"
-            icon={<svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" strokeLinecap="round" /></svg>}
+            icon={<Search size={16} strokeWidth={1.8} aria-hidden />}
           />
 
           {searching && (
@@ -116,7 +117,7 @@ export function FriendsPage() {
 
           {!searching && query.trim() && results.length === 0 && (
             <div className="card-club ledger-card p-8 text-center">
-              <p className="text-club-parchment-dim/50">未找到匹配的用户</p>
+              <p className="text-club-parchment-dim/65">未找到匹配的用户</p>
             </div>
           )}
 
@@ -130,7 +131,7 @@ export function FriendsPage() {
                       <p className="text-sm text-club-parchment truncate">{r.user.nickname}</p>
                       {r.user.online ? <Badge variant="green">在线</Badge> : <Badge>离线</Badge>}
                     </div>
-                    <p className="text-xs text-club-parchment-dim/50 truncate">
+                    <p className="text-xs text-club-parchment-dim/65 truncate">
                       @{r.user.account} · {r.mutualFriends} 位共同好友
                     </p>
                   </div>
@@ -162,8 +163,8 @@ export function FriendsPage() {
 
           {!searching && !query.trim() && (
             <div className="card-club ledger-card p-8 text-center">
-              <p className="text-club-parchment-dim/50 mb-2">搜索账号或昵称来添加好友</p>
-              <p className="text-xs text-club-parchment-dim/30">试试搜索：alice, bob, charlie…</p>
+              <p className="text-club-parchment-dim/65 mb-2">搜索账号或昵称来添加好友</p>
+              <p className="text-xs text-club-parchment-dim/55">试试搜索：alice, bob, charlie…</p>
             </div>
           )}
         </div>
@@ -188,7 +189,7 @@ export function FriendsPage() {
 
           {filteredFriends.length === 0 ? (
             <div className="card-club ledger-card p-8 text-center">
-              <p className="text-club-parchment-dim/50">暂无好友</p>
+              <p className="text-club-parchment-dim/65">暂无好友</p>
             </div>
           ) : (
             <div className="space-y-2">
@@ -204,7 +205,7 @@ export function FriendsPage() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm text-club-parchment truncate">{f.nickname}</p>
-                    <p className="text-xs text-club-parchment-dim/50 truncate">
+                    <p className="text-xs text-club-parchment-dim/65 truncate">
                       @{f.account}
                       {f.status === 'in-game' && ' · 游戏中'}
                     </p>
@@ -228,7 +229,7 @@ export function FriendsPage() {
         <div className="space-y-2 animate-fade-in">
           {friendRequests.length === 0 ? (
             <div className="card-club ledger-card p-8 text-center">
-              <p className="text-club-parchment-dim/50">暂无好友申请</p>
+              <p className="text-club-parchment-dim/65">暂无好友申请</p>
             </div>
           ) : (
             friendRequests.map((req, i) => (
@@ -236,7 +237,7 @@ export function FriendsPage() {
                 <Avatar id={req.fromUser.avatarId} size={44} ring />
                 <div className="flex-1 min-w-0">
                   <p className="text-sm text-club-parchment truncate">{req.fromUser.nickname}</p>
-                  <p className="text-xs text-club-parchment-dim/50 truncate">@{req.fromUser.account} 想加你为好友</p>
+                  <p className="text-xs text-club-parchment-dim/65 truncate">@{req.fromUser.account} 想加你为好友</p>
                 </div>
                 <div className="flex gap-2 shrink-0">
                   <Button

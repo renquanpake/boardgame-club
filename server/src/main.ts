@@ -1,4 +1,5 @@
 import express from 'express'
+import compression from 'compression'
 import http from 'http'
 import { WebSocketServer, WebSocket } from 'ws'
 import { URL } from 'url'
@@ -156,6 +157,7 @@ initSeed()
 
 const app = express()
 app.use(express.json())
+app.use(compression())
 
 // CORS
 app.use((_req, res, next) => {
@@ -1164,7 +1166,18 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const distPath = path.join(__dirname, '..', '..', 'dist')
 
 if (fs.existsSync(distPath)) {
-  app.use(express.static(distPath))
+  // Immutable fingerprinted assets: cache hard; index.html must revalidate.
+  app.use(
+    express.static(distPath, {
+      maxAge: '1y',
+      immutable: true,
+      setHeaders(res, filePath) {
+        if (filePath.endsWith('index.html')) {
+          res.setHeader('Cache-Control', 'no-cache')
+        }
+      },
+    }),
+  )
   app.get('*', (_req, res) => {
     res.sendFile(path.join(distPath, 'index.html'))
   })

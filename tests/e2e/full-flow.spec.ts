@@ -1,14 +1,15 @@
 import { test, expect } from '@playwright/test'
-import { signinOrRegister } from './helpers'
+import { signinOrRegister, freshQaAccount } from './helpers'
 
 // ---------- E2E tests ----------
 
-// Fresh stranger account per run: seed users have pre-existing relationships
-// with alice, so searching a fixed name finds no "加好友" button.
-const QA_STRANGER = 'qa' + Date.now().toString(36).slice(-3)
-// Second account that joins alice's room by code. Host alice must NOT leave
-// first: an empty room is destroyed server-side, so the code would be dead.
-const QA_JOINER = 'qa' + Date.now().toString(36).slice(-3)
+// Fresh stranger account: seed users have pre-existing relationships with
+// alice, so searching a fixed name finds no "加好友" button. Second account
+// joins alice's room by code — host alice must NOT leave first, an empty room
+// is destroyed server-side and the code would be dead. Names are unique per
+// run (see freshQaAccount) so past runs' friend requests don't leak in.
+const QA_STRANGER = freshQaAccount()
+const QA_JOINER = freshQaAccount()
 
 test.describe('Full user flow', () => {
   test('login to room code join', async ({ page, context }) => {
@@ -61,7 +62,7 @@ test.describe('Full user flow', () => {
     expect(roomCode).toMatch(/^[A-Z2-9]{6}$/)
 
     // Copy room code — must verify button exists and works
-    const copyButton = page.locator('button:has-text("复制房间码")')
+    const copyButton = page.locator('button:has-text("复制车次号")')
     await expect(copyButton).toBeVisible({ timeout: 5000 })
     await copyButton.click()
     // Verify copy feedback (button text changes or toast appears)
@@ -203,7 +204,7 @@ test.describe('Full user flow', () => {
       await checkboxes.last().check()
     }
 
-    await page.click('button:has-text("注册并进入")')
+    await page.click('button:has-text("注册并上车")')
     await page.waitForURL('**/lobby', { timeout: 15000 })
 
     // Verify we're actually in the lobby

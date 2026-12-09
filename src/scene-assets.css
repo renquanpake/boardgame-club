@@ -1,10 +1,7 @@
-.club-lobby-backdrop {
-  background-image: url('/assets/boardgame/scenes/club-lobby-v1.webp');
-  background-size: cover;
-  background-position: center;
-  filter: brightness(.66) saturate(.84);
-}
-
+/* ============================================================
+   夜行列车 · 对局包厢
+   车厢壁 = 夜幕蓝墨 + 一盏台灯；每款游戏换一盏灯的色温与桌巾
+   ============================================================ */
 .scene-dou-bg,
 .scene-uno-bg,
 .scene-avalon-bg,
@@ -16,95 +13,55 @@
   filter: none;
 }
 
-.scene-dou-bg { background-image: url('/assets/boardgame/scenes/dou-teahouse-v1.webp'); }
-.scene-uno-bg { background-image: url('/assets/boardgame/scenes/uno-rec-room-v1.webp'); }
-.scene-avalon-bg { background-image: url('/assets/boardgame/scenes/avalon-hall-v1.webp'); }
-.scene-spy-bg { background-image: url('/assets/boardgame/scenes/spy-room-v1.webp'); }
-.scene-liar-bg { background-image: url('/assets/boardgame/scenes/liar-cellar-v1.webp'); }
-
-.scene-dou .scene-overlay { background: rgba(7, 9, 8, .2); }
-.scene-uno .scene-overlay { background: rgba(8, 12, 21, .12); }
-.scene-avalon .scene-overlay { background: rgba(7, 8, 13, .2); }
-.scene-spy .scene-overlay { background: rgba(6, 6, 6, .14); }
-.scene-liar .scene-overlay { background: rgba(8, 5, 3, .22); }
-
-.scene-dou-bg::before,
-.scene-dou-bg::after,
-.scene-uno-bg::before,
-.scene-uno-bg::after,
-.scene-avalon-bg::before,
-.scene-avalon-bg::after,
-.scene-spy-bg::before,
-.scene-spy-bg::after,
-.scene-liar-bg::before,
-.scene-liar-bg::after {
-  content: none;
-  display: none;
+/* 车厢壁：竖窗框 + 台灯锥 */
+.scene-dou-bg,
+.scene-uno-bg,
+.scene-avalon-bg,
+.scene-spy-bg,
+.scene-liar-bg {
+  background-color: #0A1219;
+  background-image:
+    radial-gradient(46% 34% at 50% 42%, var(--scene-lamp, rgba(216,169,68,.16)), transparent 70%),
+    repeating-linear-gradient(90deg, transparent 0 236px, rgba(216,169,68,.045) 236px 238px),
+    linear-gradient(180deg, #101A26 0%, #0A1219 58%, #080E15 100%);
 }
 
+.scene-uno-bg { --scene-lamp: rgba(255,210,63,.14); }
+.scene-avalon-bg { --scene-lamp: rgba(91,123,184,.18); }
+.scene-spy-bg { --scene-lamp: rgba(232,224,208,.10); }
+.scene-liar-bg { --scene-lamp: rgba(196,147,58,.13); }
+
+.scene-dou .scene-overlay { background: rgba(8,14,21,.18); }
+.scene-uno .scene-overlay { background: rgba(8,12,21,.14); }
+.scene-avalon .scene-overlay { background: rgba(8,12,20,.18); }
+.scene-spy .scene-overlay { background: rgba(6,10,14,.14); }
+.scene-liar .scene-overlay { background: rgba(8,10,14,.2); }
+
+/* 桌：提亮桌巾 + 黄铜压边 + 木扶手（全部代码绘制，读得清是家具） */
 .scene-dou .table-dou,
 .scene-uno .table-uno,
 .scene-avalon .table-avalon,
 .scene-spy .table-spy,
 .scene-liar .table-liar {
-  border-color: rgba(255, 255, 255, .1);
-  background-image: none;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, .25);
+  border: 1px solid rgba(216,169,68,.34);
+  border-radius: 20px;
+  background-image:
+    radial-gradient(72% 52% at 50% 26%, rgba(255,233,184,.09), transparent 70%),
+    radial-gradient(120% 90% at 50% 120%, rgba(5,10,17,.5), transparent 60%),
+    linear-gradient(180deg, #24374E 0%, #1B2A3C 58%, #14202D 100%);
+  box-shadow:
+    inset 0 0 0 6px rgba(216,169,68,.16),
+    inset 0 0 0 8px rgba(10,18,25,.85),
+    inset 0 -40px 80px rgba(5,10,17,.45),
+    0 34px 80px rgba(5,10,17,.6),
+    0 0 60px rgba(216,169,68,.06);
   backdrop-filter: none;
 }
 
-@media (max-width: 700px) {
-  .scene-dou-bg { background-position: 52% center; }
-  .scene-uno-bg { background-position: 50% center; }
-  .scene-avalon-bg { background-position: 50% center; }
-  .scene-spy-bg { background-position: 50% center; }
-  .scene-liar-bg { background-position: 48% center; }
-}
+.scene-dou .dou-play-surface,
+.dou-hand-zone { background: transparent !important; }
 
-/* Final tabletop integration: the photograph supplies the room; UI sits on its table. */
-.game-scene-content {
-  padding-top: clamp(58px, 8vh, 82px);
-}
-
-.scene-dou .scene-overlay,
-.scene-uno .scene-overlay,
-.scene-avalon .scene-overlay,
-.scene-spy .scene-overlay,
-.scene-liar .scene-overlay {
-  background: linear-gradient(180deg, rgba(4, 4, 4, .08), rgba(4, 4, 4, .02) 42%, rgba(4, 4, 4, .2));
-}
-
-.scene-dou .table-dou,
-.scene-uno .table-uno,
-.scene-avalon .table-avalon,
-.scene-spy .table-spy,
-.scene-liar .table-liar {
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-}
-.scene-dou .table-dou::before,
-.scene-dou .table-dou::after,
-.scene-uno .table-uno::before,
-.scene-uno .table-uno::after,
-.scene-avalon .table-avalon::before,
-.scene-avalon .table-avalon::after,
-.scene-spy .table-spy::before,
-.scene-spy .table-spy::after,
-.scene-liar .table-liar::before,
-.scene-liar .table-liar::after {
-  content: none !important;
-  display: none !important;
-}
-
-.scene-dou .dou-play-surface {
-  position: relative;
-  min-height: clamp(430px, 58vh, 610px);
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  overflow: visible;
-}
+.dou-play-surface { position: relative; min-height: clamp(430px, 58vh, 610px); overflow: visible; }
 .dou-hand-zone {
   position: absolute;
   left: 50%;
@@ -130,7 +87,7 @@
   filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .55));
 }
 .dou-landlord-prop img { position: absolute; inset: -26px -18px; width: calc(100% + 36px); height: calc(100% + 52px); object-fit: contain; }
-.dou-landlord-prop span { position: relative; z-index: 1; color: #f5dfad; font-size: 12px; font-weight: 700; text-shadow: 0 1px 3px #000; }
+.dou-landlord-prop span { position: relative; z-index: 1; color: #FFE9B8; font-size: 12px; font-weight: 700; text-shadow: 0 1px 3px #000; letter-spacing: .2em; }
 
 .uno-color-ring {
   width: clamp(112px, 11vw, 154px);
@@ -192,8 +149,7 @@
   width: 30px;
   height: 30px;
   margin-inline: auto;
-  background: url('/assets/boardgame/props/avalon-crown-v1.webp') center / contain no-repeat;
-  filter: sepia(1) saturate(.5);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D8A944' stroke-width='1.6'%3E%3Cpath d='M12 3v3M5 8h14l-2 12H7L5 8Z' stroke-linejoin='round'/%3E%3Cpath d='M9 13c1.5 1 4.5 1 6 0'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 @media (max-width: 767px) {
@@ -223,4 +179,24 @@
   .uno-color-ring,
   .avalon-crown-prop,
   .liar-cylinder-prop { animation: none !important; transition: none !important; }
+}
+/* 车厢桌面整合：UI 直接坐在桌巾上 */
+.game-scene-content {
+  padding-top: clamp(58px, 8vh, 82px);
+}
+
+.scene-dou .dou-play-surface {
+  position: relative;
+  min-height: clamp(430px, 58vh, 610px);
+  overflow: visible;
+}
+
+.dou-landlord-prop span {
+  position: relative;
+  z-index: 1;
+  color: #FFE9B8;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-shadow: 0 1px 3px #000;
 }

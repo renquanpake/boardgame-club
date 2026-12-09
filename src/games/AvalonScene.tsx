@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { AvalonCrown, AvalonEnvelope } from '@/components/WagonProps'
 
 export function AvalonScene({
   children,
@@ -19,7 +20,7 @@ export function AvalonScene({
           {/* Leader badge — crown moves along seats */}
           {leaderBadge && (
             <div className="avalon-leader-row">
-              <img className="avalon-crown-prop" src="/assets/boardgame/props/avalon-crown-v1.webp" alt="" />
+              <AvalonCrown className="avalon-crown-prop" />
               {leaderBadge}
             </div>
           )}
@@ -33,7 +34,7 @@ export function AvalonScene({
 
           {/* Round stone table — central ritual area */}
           <div className="flex-1 table-avalon avalon-ritual-area flex flex-col items-center justify-center p-5 relative">
-            <img className="avalon-envelope-prop" src="/assets/boardgame/props/avalon-envelope-v1.webp" alt="" />
+            <AvalonEnvelope className="avalon-envelope-prop" />
             {children}
           </div>
         </div>

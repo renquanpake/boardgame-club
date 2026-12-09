@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { RotateCw } from 'lucide-react'
+import { UnoColorRing } from '@/components/WagonProps'
 
 export function UnoScene({
   children,
@@ -42,7 +43,7 @@ export function UnoScene({
               {/* Color ring — central disc showing current color */}
               {colorRingColor && (
                 <div className="uno-color-ring" style={{ '--uno-current-color': colorRingColor } as CSSProperties} aria-label="当前颜色">
-                  <img src="/assets/boardgame/props/uno-color-ring-v1.webp" alt="" />
+                  <UnoColorRing />
                 </div>
               )}
 

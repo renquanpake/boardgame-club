@@ -1,4 +1,4 @@
-# 桌游会所｜网页版多人桌游
+# 桌游收藏馆｜网页版多人桌游
 
 一个前后端一体的网页版桌游项目：注册登录、加好友、开房间，和朋友们在线玩五款桌游。前端 React + Vite，后端 Express + WebSocket，JSON 文件存档，Docker 一键部署。
 
@@ -20,6 +20,7 @@
 - 后端：Express 4 + ws（WebSocket），Node 20，tsx 直跑（无需构建）
 - 存储：不依赖数据库，内存状态 + JSON 文件落盘（原子写入、防中途断电写坏）
 - 部署：多阶段 Dockerfile + docker-compose（Express 同时吐 API 和前端静态页）+ nginx 反代 + 一键部署脚本
+- 视觉：夜行列车包厢设计系统（见 DESIGN.md）——全部场景与道具为代码绘制的 SVG，字体本地自托管，静态资源 1 年强缓存
 
 ## 快速开始
 
@@ -68,10 +69,13 @@ bash deploy.sh your-domain.com
 
 ```text
 src/                 前端（页面、Zustand store、API 适配器、演出动画）
+  components/TrainScenes.tsx   五节车厢车窗线稿（SVG，无位图照片）
+  components/WagonProps.tsx    包厢道具线稿（SVG）
+  assets/fonts/                自托管展示字体（ZCOOL XiaoWei 子集）
 server/src/          后端（Express 路由、WebSocket、游戏引擎、机器人、JSON 存档）
 tests/               单元 / 服务端 / 集成 / e2e 四层测试
-scripts/gen-assets.mjs  程序化生成音效资源
-public/assets/       棋牌场景、材质、道具素材
+scripts/gen-assets.mjs  程序化生成音效与桌纹资源
+public/assets/       生成的音效、桌纹 SVG 与字体（无照片素材）
 ```
 
 Mock 适配器（`src/game-runtime/mockAdapter.ts`）让前端不依赖后端也能单独跑，端口文件在 `src/game-runtime/ports.ts`——页面只认接口，不关心背后是 Mock 还是真服务器。

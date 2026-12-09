@@ -161,7 +161,7 @@ export function Input({
           maxLength={maxLength}
           aria-label={ariaLabel || label}
           aria-invalid={!!error}
-          className={`w-full touch-target px-4 ${icon ? 'pl-10' : ''} ${rightSlot ? 'pr-12' : ''} bg-club-ink/70 border rounded-xl text-club-parchment placeholder:text-club-stone/60 transition-all shadow-[inset_0_1px_8px_rgba(0,0,0,0.22)] focus:outline-none focus:border-club-brass/70 focus:shadow-[0_0_0_3px_rgba(184,149,74,0.13),inset_0_1px_8px_rgba(0,0,0,0.18)] ${
+          className={`w-full touch-target px-4 ${icon ? 'pl-10' : ''} ${rightSlot ? 'pr-12' : ''} bg-club-ink/70 border rounded-xl text-club-parchment placeholder:text-club-stone/60 transition-all shadow-[inset_0_1px_8px_rgba(0,0,0,0.22)] focus:outline-none focus:border-club-brass/70 focus:shadow-[0_0_0_3px_rgba(216,169,68,.16),inset_0_1px_8px_rgba(0,0,0,0.18)] ${
             error ? 'border-[#7a2a2a]/60 animate-shake-x' : 'border-club-stone/30'
           }`}
         />
@@ -400,7 +400,7 @@ export function ProfileEditor({
             maxLength={12}
             placeholder="输入新昵称"
             aria-label="昵称"
-            className={`w-full touch-target px-4 bg-club-ink/70 border rounded-xl text-club-parchment placeholder:text-club-stone/60 transition-all shadow-[inset_0_1px_8px_rgba(0,0,0,0.22)] focus:outline-none focus:border-club-brass/70 focus:shadow-[0_0_0_3px_rgba(184,149,74,0.13),inset_0_1px_8px_rgba(0,0,0,0.18)] ${
+            className={`w-full touch-target px-4 bg-club-ink/70 border rounded-xl text-club-parchment placeholder:text-club-stone/60 transition-all shadow-[inset_0_1px_8px_rgba(0,0,0,0.22)] focus:outline-none focus:border-club-brass/70 focus:shadow-[0_0_0_3px_rgba(216,169,68,.16),inset_0_1px_8px_rgba(0,0,0,0.18)] ${
               error ? 'border-[#7a2a2a]/60 animate-shake-x' : 'border-club-stone/30'
             }`}
           />
@@ -408,9 +408,9 @@ export function ProfileEditor({
             {error ? (
               <p className="text-xs text-[#e8a0a0] animate-slide-up">{error}</p>
             ) : (
-              <p className="text-xs text-club-parchment-dim/40">2–12 个字符</p>
+              <p className="text-xs text-club-parchment-dim/60">2–12 个字符</p>
             )}
-            <span className="text-xs text-club-parchment-dim/40">{nickname.length}/12</span>
+            <span className="text-xs text-club-parchment-dim/60">{nickname.length}/12</span>
           </div>
         </div>
 
@@ -437,7 +437,7 @@ export function ProfileEditor({
                   <div className="flex justify-center">
                     <Avatar id={id} size={40} />
                   </div>
-                  <p className={`text-[10px] text-center mt-1 transition-colors ${selected ? 'text-club-brass-bright' : 'text-club-parchment-dim/40'}`}>
+                  <p className={`text-[10px] text-center mt-1 transition-colors ${selected ? 'text-club-brass-bright' : 'text-club-parchment-dim/60'}`}>
                     {meta.label}
                   </p>
                   {selected && (

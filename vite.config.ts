@@ -16,12 +16,15 @@ export default defineConfig({
     // app-code updates don't force users to re-download React/Router/Zustand.
     rollupOptions: {
       output: {
+        // Long-cacheable vendor split: framework/runtime changes rarely, app
+        // code changes often — one invalidated vendor chunk re-downloads all
+        // of React on every deploy otherwise.
         manualChunks(id) {
-          // Group all third-party code into a single long-cacheable vendor
-          // chunk. A single vendor chunk avoids Rollup circular-chunk cycles
-          // that multi-chunk vendor splits can introduce.
-          if (id.includes('node_modules')) return 'vendor'
-          return undefined
+          if (!id.includes('node_modules')) return undefined
+          if (id.includes('react-router') || id.includes('/react/') || id.includes('react-dom') || id.includes('scheduler')) return 'vendor-react'
+          if (id.includes('zustand')) return 'vendor-state'
+          if (id.includes('gsap')) return 'vendor-motion'
+          return 'vendor'
         },
       },
     },

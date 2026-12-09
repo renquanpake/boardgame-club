@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { SpyBallotBox } from '@/components/WagonProps'
 
 export function SpyScene({
   children,
@@ -32,7 +33,7 @@ export function SpyScene({
 
           {/* Central podium table */}
           <div className="flex-1 table-spy spy-podium p-4 space-y-3">
-            <img className="spy-ballot-prop" src="/assets/boardgame/props/spy-ballot-box-v1.webp" alt="" />
+            <SpyBallotBox className="spy-ballot-prop" />
             {children}
           </div>
         </div>

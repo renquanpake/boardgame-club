@@ -62,7 +62,7 @@ describe('AuthPage', () => {
 
   it('renders login form by default', () => {
     renderWithRouter(<AuthPage />)
-    expect(screen.getByText('进入会所')).toBeInTheDocument()
+    expect(screen.getByText('上车')).toBeInTheDocument()
     expect(screen.getByLabelText('账号')).toBeInTheDocument()
     expect(screen.getByLabelText('密码')).toBeInTheDocument()
   })
@@ -70,14 +70,14 @@ describe('AuthPage', () => {
   it('switches to register mode', () => {
     renderWithRouter(<AuthPage />)
     fireEvent.click(screen.getByText('注册'))
-    expect(screen.getByText('注册并进入')).toBeInTheDocument()
+    expect(screen.getByText('注册并上车')).toBeInTheDocument()
     expect(screen.getByLabelText('昵称')).toBeInTheDocument()
     expect(screen.getByText('确认密码')).toBeInTheDocument()
   })
 
   it('shows error on empty submit', async () => {
     renderWithRouter(<AuthPage />)
-    fireEvent.click(screen.getByText('进入会所'))
+    fireEvent.click(screen.getByText('上车'))
     await waitFor(() => {
       expect(screen.getByText('请填写所有字段')).toBeInTheDocument()
     })

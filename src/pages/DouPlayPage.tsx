@@ -171,7 +171,7 @@ export function DouPlayPage() {
             <div className="flex gap-0.5 flex-wrap justify-center">
               {lastPlay.cards.map((c, i) => <PlayingCard key={`${c.id}-${i}`} card={c} small />)}
             </div>
-            <span className={`text-[10px] mt-1 ${isLastPlayBomb ? 'text-red-400 font-bold' : 'text-club-parchment-dim/50'}`}>
+            <span className={`text-[10px] mt-1 ${isLastPlayBomb ? 'text-red-400 font-bold' : 'text-club-parchment-dim/65'}`}>
               {TYPE_LABELS[lastPlay.type] ?? lastPlay.type}
             </span>
           </div>
