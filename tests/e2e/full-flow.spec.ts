@@ -3,6 +3,13 @@ import { signinOrRegister } from './helpers'
 
 // ---------- E2E tests ----------
 
+// Fresh stranger account per run: seed users have pre-existing relationships
+// with alice, so searching a fixed name finds no "加好友" button.
+const QA_STRANGER = 'qa' + Date.now().toString(36).slice(-3)
+// Second account that joins alice's room by code. Host alice must NOT leave
+// first: an empty room is destroyed server-side, so the code would be dead.
+const QA_JOINER = 'qa' + Date.now().toString(36).slice(-3)
+
 test.describe('Full user flow', () => {
   test('login to room code join', async ({ page, context }) => {
     test.setTimeout(90000)
@@ -21,17 +28,17 @@ test.describe('Full user flow', () => {
     await page.waitForURL('**/lobby', { timeout: 15000 })
 
     // Verify five entrances
-    await page.waitForSelector('.game-card-3d', { timeout: 10000 })
-    const doors = page.locator('.game-card-3d')
+    await page.waitForSelector('.lobby-room-entry', { timeout: 10000 })
+    const doors = page.locator('.lobby-room-entry')
     await expect(doors).toHaveCount(5)
 
-    // Register grace via API to ensure user exists for friend search
-    await signinOrRegister('grace', '123456')
+    // Register a fresh stranger via API to ensure user exists for friend search
+    await signinOrRegister(QA_STRANGER)
 
     // Search and add friend — must work deterministically
     await page.goto('http://localhost:5174/friends', { waitUntil: 'domcontentloaded' })
     await page.waitForSelector('input[aria-label="搜索用户"]', { timeout: 10000 })
-    await page.fill('input[aria-label="搜索用户"]', 'grace')
+    await page.fill('input[aria-label="搜索用户"]', QA_STRANGER)
     // Wait for search results to appear
     await page.waitForSelector('button:has-text("加好友")', { timeout: 10000 })
     const addButtons = page.locator('button:has-text("加好友")')
@@ -42,8 +49,8 @@ test.describe('Full user flow', () => {
 
     // Create room
     await page.goto('http://localhost:5174/lobby', { waitUntil: 'domcontentloaded' })
-    await page.waitForSelector('.game-card-3d', { timeout: 15000 })
-    await page.locator('.game-card-3d').first().click()
+    await page.waitForSelector('.lobby-room-entry', { timeout: 15000 })
+    await page.locator('.lobby-room-entry').first().click()
     await page.waitForURL('**/room/**', { timeout: 30000 })
     await page.waitForSelector('.text-room-code', { timeout: 10000 })
 
@@ -70,9 +77,17 @@ test.describe('Full user flow', () => {
     await page.keyboard.press('Escape')
     await page.waitForSelector('[role="dialog"], .fixed.inset-0', { state: 'detached', timeout: 5000 })
 
-    // Exit room
-    await page.locator('button:has-text("离开房间")').click()
-    await page.waitForURL('**/lobby', { timeout: 10000 })
+    // A second user joins by room code — alice stays host so the room survives
+    const joiner = await signinOrRegister(QA_JOINER)
+
+    // Sign out alice, sign in as the joiner
+    await page.locator('button[aria-label="退出登录"]').click()
+    await page.waitForURL('**/auth', { timeout: 10000 })
+    await page.waitForSelector('input[aria-label="账号"]', { timeout: 10000 })
+    await page.fill('input[aria-label="账号"]', joiner.user.account)
+    await page.fill('input[aria-label="密码"]', '123456')
+    await page.click('button[type="submit"]')
+    await page.waitForURL('**/lobby', { timeout: 15000 })
 
     // Join by room code
     await page.click('a[href="/join"]')
@@ -87,6 +102,14 @@ test.describe('Full user flow', () => {
     await page.click('button:has-text("进入房间")')
     await page.waitForURL('**/room/**', { timeout: 15000 })
     await expect(page.locator('.text-room-code')).toBeVisible({ timeout: 10000 })
+
+    // Verify the joiner landed in alice's room (same code)
+    const joinedCode = ((await page.locator('.text-room-code').first().textContent()) || '').trim()
+    expect(joinedCode).toBe(roomCode)
+
+    // Exit room — non-host leave keeps the room alive for the host
+    await page.locator('button:has-text("离开房间")').click()
+    await page.waitForURL('**/lobby', { timeout: 10000 })
   })
 
   test('mobile flow at 390x844', async ({ page, context }) => {
@@ -104,10 +127,10 @@ test.describe('Full user flow', () => {
     await page.click('button[type="submit"]')
     await page.waitForURL('**/lobby', { timeout: 15000 })
 
-    const doors = page.locator('.game-card-3d')
+    const doors = page.locator('.lobby-room-entry')
     await expect(doors).toHaveCount(5)
 
-    await page.locator('.game-card-3d').first().click()
+    await page.locator('.lobby-room-entry').first().click()
     await page.waitForURL('**/room/**', { timeout: 15000 })
     await expect(page.locator('.text-room-code')).toBeVisible({ timeout: 10000 })
   })
@@ -127,7 +150,7 @@ test.describe('Full user flow', () => {
     await page.click('button[type="submit"]')
     await page.waitForURL('**/lobby', { timeout: 15000 })
 
-    const doors = page.locator('.game-card-3d')
+    const doors = page.locator('.lobby-room-entry')
     await expect(doors).toHaveCount(5)
 
     // Verify all 5 game names are visible at this viewport
@@ -138,7 +161,7 @@ test.describe('Full user flow', () => {
     expect(bodyText).toContain('谁是卧底')
     expect(bodyText).toContain('骗子酒馆')
 
-    await page.locator('.game-card-3d').first().click()
+    await page.locator('.lobby-room-entry').first().click()
     await page.waitForURL('**/room/**', { timeout: 15000 })
     await expect(page.locator('.text-room-code')).toBeVisible({ timeout: 10000 })
 
@@ -184,8 +207,8 @@ test.describe('Full user flow', () => {
     await page.waitForURL('**/lobby', { timeout: 15000 })
 
     // Verify we're actually in the lobby
-    await page.waitForSelector('.game-card-3d', { timeout: 10000 })
-    await expect(page.locator('.game-card-3d')).toHaveCount(5)
+    await page.waitForSelector('.lobby-room-entry', { timeout: 10000 })
+    await expect(page.locator('.lobby-room-entry')).toHaveCount(5)
   })
 
   test('profile editing flow', async ({ page, context }) => {

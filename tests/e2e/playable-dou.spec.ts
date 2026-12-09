@@ -20,8 +20,8 @@ test('dou playable end-to-end', async ({ page, context }) => {
   await page.waitForURL('**/lobby', { timeout: 15000 })
 
   // 2. Create dou room (first door = dou)
-  await page.waitForSelector('.game-card-3d', { timeout: 10000 })
-  await page.locator('.game-card-3d').first().click()
+  await page.waitForSelector('.lobby-room-entry', { timeout: 10000 })
+  await page.locator('.lobby-room-entry').first().click()
   await page.waitForURL('**/room/**', { timeout: 15000 })
   await page.waitForSelector('.text-room-code', { timeout: 10000 })
 
@@ -65,22 +65,25 @@ test('dou playable end-to-end', async ({ page, context }) => {
   // 6. Must reach /play/dou/
   await page.waitForURL('**/play/dou/**', { timeout: 15000 })
 
-  // 7. Must see buttons "叫地主" and "不叫"
-  await page.waitForSelector('button:has-text("叫地主")', { timeout: 10000 })
-  await expect(page.locator('button:has-text("叫地主")')).toBeVisible()
-  await expect(page.locator('button:has-text("不叫")')).toBeVisible()
+  // 7. Bid 3 points — the engine awards the landlord instantly on a max bid,
+  //    so no further bids are needed and the playing phase starts right away.
+  await page.waitForSelector('button[aria-label="叫地主3分"]', { timeout: 10000 })
+  await expect(page.locator('button[aria-label="叫地主3分"]')).toBeVisible()
+  await expect(page.locator('button[aria-label="不叫"]')).toBeVisible()
+  await page.locator('button[aria-label="叫地主3分"]').click()
 
-  // 8. Click "叫地主" → must enter play-card state
-  await page.locator('button:has-text("叫地主")').click()
+  // Wait until the bid shows up in the event log (proves the action round-tripped)
+  await page.waitForSelector('text=/叫地主/', { timeout: 10000 })
 
-  // Wait for playing phase — should see "出牌" and "过牌" buttons
-  await page.waitForSelector('button:has-text("出牌")', { timeout: 10000 })
-  await expect(page.locator('button:has-text("出牌")')).toBeVisible()
-  await expect(page.locator('button:has-text("过牌")')).toBeVisible()
+  // 8. Playing phase — alice won the bid and leads: 出牌 / 过牌
+  //    (anchor the name so the quick-phrase "快出牌" button doesn't match)
+  const playButton = page.getByRole('button', { name: /^出牌/ })
+  const passButton = page.getByRole('button', { name: '过牌' })
+  await expect(playButton).toBeVisible({ timeout: 15000 })
+  await expect(passButton).toBeVisible()
 
-  // Should have selectable hand cards
-  const cardButtons = page.locator('button[class*="rounded-lg border"]')
-  const cardCount = await cardButtons.count()
+  // Should have selectable hand cards (PlayingCard renders divs, not buttons)
+  const cardCount = await page.locator('.playing-card:not(.playing-card-small)').count()
   expect(cardCount).toBeGreaterThan(0)
 
   // Verify the URL is still /play/dou/

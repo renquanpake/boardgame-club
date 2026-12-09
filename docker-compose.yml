@@ -7,7 +7,10 @@ services:
       - "127.0.0.1:3001:3001"
     environment:
       - NODE_ENV=production
-    # ponytail: no volume needed — in-memory state, restart = fresh game
+    volumes:
+      # Accounts, friendships and game sessions persist to JSON on disk;
+      # without a named volume they are lost whenever the container is recreated.
+      - boardgame-data:/app/data
 
   nginx:
     image: nginx:alpine
@@ -21,3 +24,6 @@ services:
       - ./certs:/etc/nginx/certs:ro
     depends_on:
       - boardgame
+
+volumes:
+  boardgame-data:

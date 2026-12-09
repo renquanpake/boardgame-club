@@ -4,7 +4,7 @@ WORKDIR /app
 COPY package.json package-lock.json* ./
 RUN npm ci || npm install
 # Copy all frontend build config + source
-COPY tsconfig.json tsconfig.node.json vite.config.ts ./
+COPY tsconfig.json tsconfig.node.json vite.config.ts vite.config.js* ./
 COPY index.html ./
 COPY postcss.config.js tailwind.config.ts ./
 COPY src/ ./src/

@@ -36,6 +36,8 @@ export function RoomPage() {
   const removeBot = useStore((s) => s.removeBot)
   const kickPlayer = useStore((s) => s.kickPlayer)
   const transferHost = useStore((s) => s.transferHost)
+  const inviteFriends = useStore((s) => s.inviteFriends)
+  const friends = useStore((s) => s.friends)
   const gameState = useStore((s) => s.gameState)
   const currentSessionId = useStore((s) => s.currentSessionId)
 
@@ -45,6 +47,9 @@ export function RoomPage() {
   const [botLoading, setBotLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [confirmAction, setConfirmAction] = useState<{ type: 'kick' | 'transfer'; userId: string; nickname: string } | null>(null)
+  const [inviteOpen, setInviteOpen] = useState(false)
+  const [inviteSelected, setInviteSelected] = useState<string[]>([])
+  const [inviteLoading, setInviteLoading] = useState(false)
   const [ruleDraft, setRuleDraft] = useState<Record<string, unknown>>({})
   const [ruleSaved, setRuleSaved] = useState(false)
 
@@ -66,6 +71,16 @@ export function RoomPage() {
   useEffect(() => {
     if (currentRoom) setRuleDraft({ ...currentRoom.settings })
   }, [currentRoom?.id])
+
+  // 邀请对话框：Escape 关闭
+  useEffect(() => {
+    if (!inviteOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setInviteOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [inviteOpen])
 
   const saveRules = async () => {
     if (!roomId) return
@@ -240,6 +255,20 @@ export function RoomPage() {
     if (!res.ok) setError(res.reason || '移交房主失败')
   }
 
+  const handleInvite = async () => {
+    if (inviteSelected.length === 0) return
+    setInviteLoading(true)
+    setError(null)
+    const res = await inviteFriends(roomId, inviteSelected)
+    setInviteLoading(false)
+    if (res.ok) {
+      setInviteSelected([])
+      setInviteOpen(false)
+    } else {
+      setError(res.reason || '邀请失败')
+    }
+  }
+
   return (
     <div className="space-y-5 animate-page-enter">
       <section
@@ -377,6 +406,9 @@ export function RoomPage() {
             <Button variant="secondary" onClick={handleFillBots} loading={botLoading} full>
               电脑补齐
             </Button>
+            <Button variant="secondary" onClick={() => setInviteOpen(true)} full>
+              邀请好友
+            </Button>
           </>
         )}
         {(currentSessionId || gameState || currentRoom.status === 'playing') && (
@@ -400,6 +432,61 @@ export function RoomPage() {
           </div>
           <p className="text-[11px] text-club-parchment-dim">设置对局内所有玩家生效，开局后仍可调整（下次开局生效）。</p>
         </section>
+      )}
+
+      {inviteOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
+          role="dialog"
+          aria-label="邀请好友"
+          onClick={() => setInviteOpen(false)}
+        >
+          <div
+            className="card-club w-full max-w-sm space-y-4 p-5 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between">
+              <h2 className="font-serif text-lg text-club-brass">邀请好友</h2>
+              <button onClick={() => setInviteOpen(false)} className="text-club-parchment-dim hover:text-club-parchment" aria-label="关闭">✕</button>
+            </div>
+            {friends.length === 0 ? (
+              <p className="py-4 text-center text-sm text-club-parchment-dim">还没有好友，先去会员名册添加吧</p>
+            ) : (
+              <div className="max-h-60 space-y-2 overflow-y-auto">
+                {friends.map((f) => (
+                  <label key={f.id} className="flex cursor-pointer items-center gap-3 rounded-lg bg-club-ink/40 px-3 py-2">
+                    <input
+                      type="checkbox"
+                      className="accent-amber-500"
+                      checked={inviteSelected.includes(f.id)}
+                      onChange={(e) => {
+                        setInviteSelected((sel) =>
+                          e.target.checked ? [...sel, f.id] : sel.filter((id) => id !== f.id)
+                        )
+                      }}
+                    />
+                    <Avatar id={f.avatarId} size={32} />
+                    <span className="flex-1 truncate text-sm text-club-parchment">{f.nickname}</span>
+                  </label>
+                ))}
+              </div>
+            )}
+            <div className="flex gap-2">
+              <Button
+                variant="brass"
+                onClick={handleInvite}
+                loading={inviteLoading}
+                disabled={inviteSelected.length === 0}
+                full
+              >
+                发送邀请{inviteSelected.length > 0 && ` (${inviteSelected.length})`}
+              </Button>
+              <Button variant="secondary" onClick={() => setInviteOpen(false)} disabled={inviteLoading} full>
+                取消
+              </Button>
+            </div>
+          </div>
+        </div>
       )}
 
       {confirmAction && (

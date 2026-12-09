@@ -20,6 +20,9 @@ export default defineConfig({
       name: 'chromium',
       use: {
         browserName: 'chromium',
+        // Full chromium (not headless-shell): captureScreenshot is stable under
+        // CSS animations with the stripped-down headless shell.
+        channel: 'chromium',
         viewport: { width: 1440, height: 900 },
       },
     },

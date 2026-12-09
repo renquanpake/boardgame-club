@@ -1,8 +1,10 @@
 import { expect, test } from '@playwright/test'
 
 const API = 'http://localhost:3001'
-const FE = 'http://localhost:3001'
-const OUT = 'D:/桌游/reports/screenshots/BG-FINAL-TABLETOP-20260722'
+// Dev server (5174): the production bundle on :3001 is built without
+// VITE_USE_HTTP=true in local runs, so it would talk to the mock adapter.
+const FE = 'http://localhost:5174'
+const OUT = 'e2e-screenshots/final-immersive'
 
 async function apiCall(path: string, options: RequestInit = {}, token?: string) {
   const headers: Record<string, string> = { 'Content-Type': 'application/json', ...(options.headers as Record<string, string> ?? {}) }
@@ -188,17 +190,19 @@ test.describe('Final Immersive Visual Screenshots', () => {
       for (let i = 0; i < Math.min(3, cardCount); i++) {
         await handCards.nth(i).click()
       }
-      // Try to play
-      const playBtn = page.locator('button:has-text("暗出")')
+      // Try to play (only when it is our turn — button disabled otherwise)
+      const playBtn = page.locator('button:has-text("暗出"):not([disabled])')
       if (await playBtn.count() > 0) {
         await playBtn.click()
         await page.waitForTimeout(1000)
       }
-      // Try to challenge
-      const challengeBtn = page.locator('button:has-text("质疑")')
-      if (await challengeBtn.count() > 0) {
-        await challengeBtn.click()
+      // The challenge window only opens after a claim; skip if it never enables
+      const challengeBtn = page.locator('button:has-text("质疑"):not([disabled])')
+      try {
+        await challengeBtn.first().click({ timeout: 5000 })
         await page.waitForTimeout(2000)
+      } catch {
+        // 质疑窗口未开启 — 按当前牌局状态采集截图
       }
     }
 

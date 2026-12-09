@@ -3,7 +3,7 @@ import { signinOrRegister, apiCall } from './helpers'
 
 const API = 'http://localhost:3001'
 const FE = 'http://localhost:5174'
-const OUT = 'D:/桌游/reports/screenshots/BG-ASSET-VISUAL-QA-ROUND2-20260720'
+const OUT = 'e2e-screenshots/visual-qa-round2'
 
 async function loginUI(page: any, context: any) {
   await context.clearCookies()
@@ -25,8 +25,8 @@ test.describe('Visual QA Round 2', () => {
     await loginUI(page, context)
 
     // Create UNO room (second door = UNO)
-    await page.waitForSelector('.game-card-3d', { timeout: 10000 })
-    await page.locator('.game-card-3d').nth(1).click()
+    await page.waitForSelector('.lobby-room-entry', { timeout: 10000 })
+    await page.locator('.lobby-room-entry').nth(1).click()
     await page.waitForURL('**/room/**', { timeout: 15000 })
     await page.waitForSelector('.text-room-code', { timeout: 10000 })
 

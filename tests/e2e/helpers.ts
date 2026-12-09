@@ -52,12 +52,15 @@ export async function signinOrRegister(account: string, password = '123456') {
 
   // Register the account
   const uniqueId = Math.random().toString(36).substring(2, 8)
+  // Server rejects nicknames longer than 12 chars — trim so long account
+  // names (e.g. 'charlie' + suffix) stay valid.
+  const nickname = (account.charAt(0).toUpperCase() + account.slice(1) + uniqueId).slice(0, 12)
   const res = await apiCall('/api/auth/signup', {
     method: 'POST',
     body: JSON.stringify({
       account,
       password,
-      nickname: account.charAt(0).toUpperCase() + account.slice(1) + uniqueId,
+      nickname,
       avatarId: 'cat',
     }),
   })
