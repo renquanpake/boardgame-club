@@ -102,12 +102,3 @@ export function LiarCylinder({ className, style, ...rest }: { className?: string
     </svg>
   )
 }
-
-export const props = {
-  plaque: LandlordPlaque,
-  crown: AvalonCrown,
-  envelope: AvalonEnvelope,
-  ballot: SpyBallotBox,
-  ring: UnoColorRing,
-  cylinder: LiarCylinder,
-}

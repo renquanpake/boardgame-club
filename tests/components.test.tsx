@@ -1,7 +1,8 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { render, screen, fireEvent, waitFor, act } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { AuthPage } from '@/pages/AuthPage'
+import { QuickPhraseBar } from '@/components/GameOverlay'
 import { useStore } from '@/store/useStore'
 import { gameThemes } from '@/design-system/tokens'
 import type { GameThemeId } from '@/design-system/tokens'
@@ -263,3 +264,60 @@ describe('Room code generation', () => {
     expect(code1).toBe(code2)
   })
 })
+
+describe('QuickPhraseBar — phrase bubbles follow the newest event', () => {
+  beforeEach(() => {
+    useStore.setState({
+      user: { id: 'me', nickname: '我', avatarId: 'cat', account: 'me' },
+      currentRoom: {
+        id: 'room1',
+        code: 'ABC234',
+        gameId: 'dou',
+        hostId: 'me',
+        seats: [
+          { index: 0, userId: 'me', nickname: '我', avatarId: 'cat', isHost: true, isReady: true, isBot: false },
+          { index: 1, userId: 'friend', nickname: '好友', avatarId: 'cat', isHost: false, isReady: true, isBot: false },
+        ],
+        maxPlayers: 3,
+        status: 'waiting',
+        isPublic: false,
+        createdAt: Date.now(),
+        settings: {},
+      },
+      gameEvents: [],
+      settings: { quickPhrasesEnabled: true, muted: true, reduceMotion: true },
+    } as never)
+  })
+
+  it('shows the newest phrase even when an older one is stale', async () => {
+    const { container } = renderWithRouter(<QuickPhraseBar />)
+    const now = Date.now()
+    act(() => {
+      useStore.setState({ gameEvents: [phraseEvent('evt-old', '让我想想', now - 6000)] })
+    })
+    act(() => {
+      useStore.setState({
+        gameEvents: [
+          phraseEvent('evt-old', '让我想想', now - 6000),
+          phraseEvent('evt-new', '好牌！', now),
+        ],
+      })
+    })
+    const bubbles = container.querySelector('.quick-phrase-bubbles')
+    expect(bubbles?.textContent).toContain('好牌！')
+    expect(bubbles?.textContent).not.toContain('让我想想')
+  })
+
+  it('does not echo my own phrases back as bubbles', async () => {
+    const { container } = renderWithRouter(<QuickPhraseBar />)
+    act(() => {
+      useStore.setState({ gameEvents: [phraseEvent('evt-mine', '厉害', Date.now(), 'me')] })
+    })
+    await new Promise((r) => setTimeout(r, 60))
+    expect(container.querySelector('.quick-phrase-bubbles')?.textContent ?? '').not.toContain('厉害')
+  })
+})
+
+function phraseEvent(id: string, text: string, timestamp: number, userId = 'friend') {
+  return { id, text, type: 'phrase' as const, userId, timestamp }
+}

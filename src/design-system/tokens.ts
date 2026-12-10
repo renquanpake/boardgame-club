@@ -1,69 +1,6 @@
 // Design tokens for the board game club
-// Public brand: walnut, stone, brass, parchment, candle light
-
-export const tokens = {
-  color: {
-    club: {
-      walnut: '#2a1f1a',
-      walnutLight: '#3d2f26',
-      stone: '#4a4441',
-      stoneDark: '#1e1a18',
-      brass: '#b8954a',
-      brassBright: '#d4af5f',
-      brassDim: '#8a7038',
-      parchment: '#e8dcc8',
-      parchmentDim: '#c4b497',
-      ink: '#1a1614',
-      inkDeep: '#0f0d0c',
-      candle: '#f5e6c8',
-      shadow: '#0a0807',
-    },
-  },
-  spacing: {
-    xs: '0.25rem',
-    sm: '0.5rem',
-    md: '1rem',
-    lg: '1.5rem',
-    xl: '2rem',
-    '2xl': '3rem',
-    '3xl': '4rem',
-  },
-  radius: {
-    sm: '6px',
-    md: '12px',
-    lg: '16px',
-    xl: '24px',
-    full: '9999px',
-  },
-  shadow: {
-    soft: '0 4px 12px rgba(0,0,0,0.3)',
-    medium: '0 8px 24px rgba(0,0,0,0.4)',
-    deep: '0 16px 48px rgba(0,0,0,0.5)',
-    glow: '0 0 24px rgba(184,149,74,0.2)',
-    inner: 'inset 0 1px 0 rgba(184,149,74,0.1)',
-  },
-  motion: {
-    duration: {
-      instant: '80ms',
-      fast: '140ms',
-      normal: '220ms',
-      deliberate: '360ms',
-      slow: '520ms',
-    },
-    ease: {
-      standard: 'cubic-bezier(0.2, 0, 0, 1)',
-      entrance: 'cubic-bezier(0.16, 1, 0.3, 1)',
-      exit: 'cubic-bezier(0.7, 0, 0.84, 0)',
-      tactile: 'cubic-bezier(0.22, 1, 0.36, 1)',
-    },
-  },
-  transition: {
-    fast: '150ms ease',
-    normal: '300ms ease',
-    slow: '500ms cubic-bezier(0.16, 1, 0.3, 1)',
-  },
-  touchTarget: '44px',
-} as const
+// Colors live in tailwind.config.ts (club-* palette); this file keeps the
+// per-game entrance themes.
 
 // Game entrance themes — names are clean game names only
 // Style words appear only in styleLabel, subtitle, description
@@ -83,7 +20,7 @@ export const gameThemes = {
     iconEn: 'DOU',
     playerCount: '3人',
     maxPlayers: 3,
-    sceneImage: null,
+    
     sceneCssBg: 'radial-gradient(46% 34% at 50% 42%, rgba(216,169,68,.18), transparent 70%), repeating-linear-gradient(90deg, transparent 0 236px, rgba(216,169,68,.045) 236px 238px), linear-gradient(180deg, #101A26 0%, #0A1219 58%, #080E15 100%)',
     sceneOverlay: 'linear-gradient(180deg, rgba(8,14,21,.18), rgba(8,14,21,.55) 60%, rgba(5,10,17,.78))',
   },
@@ -102,7 +39,7 @@ export const gameThemes = {
     iconEn: 'UNO',
     playerCount: '4-8人',
     maxPlayers: 8,
-    sceneImage: null,
+    
     sceneCssBg: 'radial-gradient(46% 34% at 50% 42%, rgba(255,210,63,.16), transparent 70%), repeating-linear-gradient(90deg, transparent 0 236px, rgba(255,210,63,.045) 236px 238px), linear-gradient(180deg, #101A26 0%, #0A1219 58%, #080E15 100%)',
     sceneOverlay: 'linear-gradient(180deg, rgba(8,12,21,.14), rgba(8,12,21,.5) 60%, rgba(5,10,17,.76))',
   },
@@ -121,7 +58,7 @@ export const gameThemes = {
     iconEn: 'AVL',
     playerCount: '5-10人',
     maxPlayers: 10,
-    sceneImage: null,
+    
     sceneCssBg: 'radial-gradient(46% 34% at 50% 42%, rgba(91,123,184,.2), transparent 70%), repeating-linear-gradient(90deg, transparent 0 236px, rgba(91,123,184,.05) 236px 238px), linear-gradient(180deg, #101A26 0%, #0A1219 58%, #080E15 100%)',
     sceneOverlay: 'linear-gradient(180deg, rgba(8,12,20,.18), rgba(8,12,20,.55) 60%, rgba(5,10,17,.78))',
   },
@@ -140,7 +77,7 @@ export const gameThemes = {
     iconEn: 'SPY',
     playerCount: '4-12人',
     maxPlayers: 12,
-    sceneImage: null,
+    
     sceneCssBg: 'radial-gradient(46% 34% at 50% 42%, rgba(232,224,208,.12), transparent 70%), repeating-linear-gradient(90deg, transparent 0 236px, rgba(232,224,208,.04) 236px 238px), linear-gradient(180deg, #101A26 0%, #0A1219 58%, #080E15 100%)',
     sceneOverlay: 'linear-gradient(180deg, rgba(6,10,14,.14), rgba(6,10,14,.5) 60%, rgba(5,10,17,.76))',
   },
@@ -159,7 +96,7 @@ export const gameThemes = {
     iconEn: 'LIR',
     playerCount: '2-8人',
     maxPlayers: 8,
-    sceneImage: null,
+    
     sceneCssBg: 'radial-gradient(46% 34% at 50% 42%, rgba(196,147,58,.15), transparent 70%), repeating-linear-gradient(90deg, transparent 0 236px, rgba(196,147,58,.05) 236px 238px), linear-gradient(180deg, #101A26 0%, #0A1219 58%, #080E15 100%)',
     sceneOverlay: 'linear-gradient(180deg, rgba(8,10,14,.2), rgba(8,10,14,.55) 60%, rgba(5,10,17,.8))',
   },

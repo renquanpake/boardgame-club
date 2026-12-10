@@ -59,31 +59,40 @@ export function QuickPhraseBar({
   // Listen for phrases from other players via game events
   const gameEvents = useStore((s) => s.gameEvents)
   const currentRoom = useStore((s) => s.currentRoom)
+  const lastPhraseIdRef = useRef('')
 
   useEffect(() => {
     if (!settings.quickPhrasesEnabled) return
-    const recentPhrase = gameEvents.find(
-      (e) => e.type === 'phrase'
-    )
-    if (!recentPhrase || Date.now() - recentPhrase.timestamp > 4000) return
-    const userId = recentPhrase.userId
+    // Newest first: the array is append-ordered, and find() on the oldest
+    // phrase event stalls every later bubble after the 4s window passes.
+    let latest: GameEvent | undefined
+    for (let i = gameEvents.length - 1; i >= 0; i--) {
+      if (gameEvents[i].type === 'phrase') { latest = gameEvents[i]; break }
+    }
+    if (!latest || latest.id === lastPhraseIdRef.current) return
+    lastPhraseIdRef.current = latest.id
+    // Stale replay guard: events from before this bar mounted (e.g. a
+    // previous game's tail) must not bubble.
+    if (Date.now() - latest.timestamp > 4000) return
+    const userId = latest.userId
     if (!userId) return
     const currentUser = useStore.getState().user
     if (userId === currentUser?.id) return
 
-    const matchingPhrase = QUICK_PHRASES.find((item) => item.label === recentPhrase.text)
-    const phrase = recentPhrase.text
+    const matchingPhrase = QUICK_PHRASES.find((item) => item.label === latest.text)
+    const phrase = latest.text
     const emoji = matchingPhrase?.emoji ?? ''
+    const ts = latest.timestamp
     setBubbles((prev) => {
-      const exists = prev.some((b) => b.userId === userId && b.timestamp === recentPhrase.timestamp)
+      const exists = prev.some((b) => b.userId === userId && b.timestamp === ts)
       if (exists) return prev
       const seat = currentRoom?.seats.find((s) => s.userId === userId)
       const nickname = seat?.nickname ?? userId
-      const next: QuickPhraseBubble[] = [...prev, { userId, nickname, phrase, emoji, timestamp: recentPhrase.timestamp }]
+      const next: QuickPhraseBubble[] = [...prev, { userId, nickname, phrase, emoji, timestamp: ts }]
       return next
     })
     const timer = setTimeout(() => {
-      setBubbles((prev) => prev.filter((b) => b.timestamp !== recentPhrase.timestamp))
+      setBubbles((prev) => prev.filter((b) => b.timestamp !== ts))
     }, 4000)
     return () => clearTimeout(timer)
   }, [gameEvents, settings.quickPhrasesEnabled, currentRoom])
@@ -102,7 +111,7 @@ export function QuickPhraseBar({
   if (!settings.quickPhrasesEnabled) return null
 
   return (
-    <div className="quick-phrase-container">
+    <div>
       {/* Bubbles from other players */}
       <div className="quick-phrase-bubbles" aria-live="polite" aria-atomic="false">
         {bubbles.map((b) => (
@@ -141,7 +150,7 @@ export function EventLogPanel({ events, playerNames }: { events: GameEvent[]; pl
   if (events.length === 0) return null
 
   return (
-    <div className="event-log-panel">
+    <div>
       <button
         className="event-log-toggle touch-target"
         onClick={() => setExpanded(!expanded)}

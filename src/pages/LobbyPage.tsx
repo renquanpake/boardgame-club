@@ -4,7 +4,6 @@ import { ArrowRight, DoorOpen, Gamepad2, Users } from 'lucide-react'
 import { useStore } from '@/store/useStore'
 import { gameThemes } from '@/design-system/tokens'
 import type { GameThemeId } from '@/design-system/tokens'
-import { ProfileEditor } from '@/design-system/components'
 import { TrainWindow } from '@/components/TrainScenes'
 
 export function LobbyPage() {
@@ -12,10 +11,10 @@ export function LobbyPage() {
   const currentRoom = useStore((s) => s.currentRoom)
   const createRoom = useStore((s) => s.createRoom)
   const joinRoom = useStore((s) => s.joinRoom)
-  const [profileOpen, setProfileOpen] = useState(false)
   const [creating, setCreating] = useState<GameThemeId | null>(null)
   const [joinCode, setJoinCode] = useState('')
   const [joinError, setJoinError] = useState<string | null>(null)
+  const [createError, setCreateError] = useState<string | null>(null)
   const lobbyRef = useRef<HTMLDivElement>(null)
 
   // ponytail: 五扇门的一次编排入场用 CSS stagger 就够，gsap 留给游戏内的
@@ -45,9 +44,11 @@ export function LobbyPage() {
 
   const handleCreateRoom = async (gameId: GameThemeId) => {
     setCreating(gameId)
+    setCreateError(null)
     const room = await createRoom(gameId)
     setCreating(null)
     if (room) navigate(`/room/${room.id}`)
+    else setCreateError('创建房间失败，请稍后重试')
   }
 
   const handleQuickJoin = async () => {
@@ -89,7 +90,8 @@ export function LobbyPage() {
                   <ArrowRight size={19} />
                 </button>
               </div>
-              {joinError && <p className="club-inline-error">{joinError}</p>}
+              {createError && <p className="club-inline-error">{createError}</p>}
+            {joinError && <p className="club-inline-error">{joinError}</p>}
             </div>
 
             {currentRoom && (
@@ -134,7 +136,6 @@ export function LobbyPage() {
         </section>
       </main>
 
-      <ProfileEditor open={profileOpen} onClose={() => setProfileOpen(false)} />
-    </div>
+      </div>
   )
 }

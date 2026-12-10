@@ -3,91 +3,49 @@ import { useNavigate } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 
 const SPOTLIGHT_R = 260
+// One gradient, positioned by CSS variables the rAF loop writes directly to
+// the DOM: no per-frame canvas PNG encoding, no React re-render.
+const REVEAL_MASK =
+  `radial-gradient(circle ${SPOTLIGHT_R}px at var(--reveal-x, -999px) var(--reveal-y, -999px), ` +
+  'rgba(255,255,255,1) 0%, rgba(255,255,255,1) 40%, rgba(255,255,255,0.75) 60%, ' +
+  'rgba(255,255,255,0.4) 75%, rgba(255,255,255,0.12) 88%, rgba(255,255,255,0) 100%)'
 
 const BG_IMAGE_1 = 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260609_195923_b0ba8ace-1d1d-4f2c-9a28-1ab84b330680.png&w=1280&q=85'
 const BG_IMAGE_2 = 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260609_201152_bba90a12-bf12-459f-91f0-51f237dbaf3b.png&w=1280&q=85'
 
-function RevealLayer({ image, cursorX, cursorY }: { image: string; cursorX: number; cursorY: number }) {
-  const canvasRef = useRef<HTMLCanvasElement>(null)
-  const maskUrlRef = useRef<string>('')
-
-  useEffect(() => {
-    const canvas = canvasRef.current
-    if (!canvas) return
-    const resize = () => {
-      canvas.width = window.innerWidth
-      canvas.height = window.innerHeight
-    }
-    resize()
-    window.addEventListener('resize', resize)
-    return () => window.removeEventListener('resize', resize)
-  }, [])
-
-  useEffect(() => {
-    const canvas = canvasRef.current
-    if (!canvas) return
-    const ctx = canvas.getContext('2d')
-    if (!ctx) return
-
-    ctx.clearRect(0, 0, canvas.width, canvas.height)
-    const gradient = ctx.createRadialGradient(cursorX, cursorY, 0, cursorX, cursorY, SPOTLIGHT_R)
-    gradient.addColorStop(0, 'rgba(255,255,255,1)')
-    gradient.addColorStop(0.4, 'rgba(255,255,255,1)')
-    gradient.addColorStop(0.6, 'rgba(255,255,255,0.75)')
-    gradient.addColorStop(0.75, 'rgba(255,255,255,0.4)')
-    gradient.addColorStop(0.88, 'rgba(255,255,255,0.12)')
-    gradient.addColorStop(1, 'rgba(255,255,255,0)')
-
-    ctx.fillStyle = gradient
-    ctx.beginPath()
-    ctx.arc(cursorX, cursorY, SPOTLIGHT_R, 0, Math.PI * 2)
-    ctx.fill()
-
-    maskUrlRef.current = canvas.toDataURL()
-  }, [cursorX, cursorY])
-
-  return (
-    <>
-      <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none" style={{ display: 'none' }} />
-      <div
-        className="absolute inset-0 bg-center bg-cover bg-no-repeat z-30 pointer-events-none"
-        style={{
-          backgroundImage: `url(${image})`,
-          WebkitMaskImage: `url(${maskUrlRef.current})`,
-          maskImage: `url(${maskUrlRef.current})`,
-          WebkitMaskSize: '100% 100%',
-          maskSize: '100% 100%',
-        }}
-      />
-    </>
-  )
-}
-
 export function LithosHero() {
   const navigate = useNavigate()
-  const [cursorPos, setCursorPos] = useState({ x: -999, y: -999 })
   const mouse = useRef({ x: -999, y: -999 })
   const smooth = useRef({ x: -999, y: -999 })
+  const rootRef = useRef<HTMLElement>(null)
   const [menuOpen, setMenuOpen] = useState(false)
 
-  const handleMouseMove = useCallback((e: React.MouseEvent) => {
-    mouse.current = { x: e.clientX, y: e.clientY }
-  }, [])
-
+  // ponytail: spotlight follow — one setProperty per frame on the section,
+  // skipped entirely when the pointer is still. React state is not touched.
   useEffect(() => {
     let raf: number
     const loop = () => {
-      smooth.current.x += (mouse.current.x - smooth.current.x) * 0.1
-      smooth.current.y += (mouse.current.y - smooth.current.y) * 0.1
-      setCursorPos({ x: smooth.current.x, y: smooth.current.y })
+      const dx = mouse.current.x - smooth.current.x
+      const dy = mouse.current.y - smooth.current.y
+      if (Math.abs(dx) > 0.1 || Math.abs(dy) > 0.1) {
+        smooth.current.x += dx * 0.1
+        smooth.current.y += dy * 0.1
+        rootRef.current?.style.setProperty('--reveal-x', `${smooth.current.x}px`)
+        rootRef.current?.style.setProperty('--reveal-y', `${smooth.current.y}px`)
+      }
       raf = requestAnimationFrame(loop)
     }
     raf = requestAnimationFrame(loop)
     return () => cancelAnimationFrame(raf)
   }, [])
 
+  const handleMouseMove = useCallback((e: React.MouseEvent) => {
+    mouse.current = { x: e.clientX, y: e.clientY }
+  }, [])
+
   return (
     <section
+      ref={rootRef}
       className="relative w-full overflow-hidden bg-black select-none"
       style={{ height: '100dvh' }}
       onMouseMove={handleMouseMove}
@@ -99,7 +57,16 @@ export function LithosHero() {
       />
 
       {/* Reveal layer */}
-      <RevealLayer image={BG_IMAGE_2} cursorX={cursorPos.x} cursorY={cursorPos.y} />
+      <div
+        className="absolute inset-0 bg-center bg-cover bg-no-repeat z-30 pointer-events-none"
+        style={{
+          backgroundImage: `url(${BG_IMAGE_2})`,
+          WebkitMaskImage: REVEAL_MASK,
+          maskImage: REVEAL_MASK,
+          WebkitMaskSize: '100% 100%',
+          maskSize: '100% 100%',
+        }}
+      />
 
       {/* Heading */}
       <div className="absolute top-[14%] left-0 right-0 flex flex-col items-center text-center px-5 pointer-events-none z-50">

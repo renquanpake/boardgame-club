@@ -34,7 +34,7 @@ export function DouScene({
         <div className="dou-table-space">
           {/* Top bar: left opponent · bottom cards · right opponent */}
           <div className="dou-opponents-row">
-            <div className="game-seat dou-seat dou-seat-left">
+            <div className="game-seat dou-seat">
               {leftOpponent ?? (
                 <div className="dou-seat-inner">
                   <div className="dou-seat-avatar" aria-hidden>
@@ -64,7 +64,7 @@ export function DouScene({
               </div>
             )}
 
-            <div className="game-seat dou-seat dou-seat-right">
+            <div className="game-seat dou-seat">
               {rightOpponent ?? (
                 <div className="dou-seat-inner dou-seat-inner-right">
                   {rightCount !== undefined && rightCount > 0 && (

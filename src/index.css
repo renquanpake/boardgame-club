@@ -10,6 +10,11 @@
   src: url('/assets/fonts/display-zh.woff2') format('woff2');
 }
 
+/* 封面专用衬线：index.html 异步加载 Playfair Display（仅封面用） */
+.font-playfair {
+  font-family: 'Playfair Display', 'Songti SC', serif;
+}
+
 @layer base {
   :root {
     color-scheme: dark;
@@ -401,9 +406,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .door-enter { animation: none; }
-}
 
-@media (prefers-reduced-motion: reduce) {
   .lobby-room-entry,
   .lobby-room-entry img { transition: none; }
 }
@@ -414,9 +417,7 @@
     min-height: 44px;
   }
 
-  .text-shadow-candle {
-    text-shadow: 0 0 8px rgba(240, 231, 212, 0.3);
-  }
+  
 
   /* 夜行列车基础地面 */
   .bg-club-hall {
@@ -1017,11 +1018,7 @@
 
   /* Nav button hover glow */
 
-  .nav-btn.active {
-    background: linear-gradient(135deg, rgba(242, 203, 107, 0.2) 0%, rgba(216, 169, 68, 0.15) 100%);
-    border-color: rgba(242, 203, 107, 0.5);
-    box-shadow: 0 0 20px rgba(242, 203, 107, 0.2);
-  }
+
 
   /* Room item hover */
 
@@ -1207,21 +1204,10 @@
   }
 
   /* Side panel (player list) — slightly more transparent */
-  .scene-side-panel {
-    background: linear-gradient(135deg, rgba(61,47,38,0.55) 0%, rgba(26,22,18,0.65) 100%);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(216,169,68,0.12);
-    border-radius: 16px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
-  }
+  
 
   /* Info card inside scene panel — more transparent than old card-club */
-  .scene-info-card {
-    background: rgba(15,12,10,0.4);
-    border: 1px solid rgba(216,169,68,0.08);
-    border-radius: 10px;
-    backdrop-filter: blur(4px);
-  }
+  
 
   /* Status badge area — transparent */
 
@@ -1440,9 +1426,7 @@
 
   /* Card fly-in animation — 出牌飞入中央 */
   .dou-play-area .playing-card,
-  .dou-play-area .card-mini {
-    animation: cardFlyIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  }
+  
 
   @keyframes cardFlyIn {
     0% {
@@ -1846,13 +1830,13 @@
   .playing-card-button:focus-visible { outline: 2px solid #e0b961; outline-offset: 3px; }
   .playing-card-button .playing-card-selected { transform: translateY(-9px); box-shadow: 0 0 0 2px #e0b961, 0 8px 16px rgba(0,0,0,.4); }
   .playing-card-target .playing-card { box-shadow: 0 0 0 2px rgba(90,200,120,.7), 0 5px 10px rgba(0,0,0,.35); }
-  .playing-card-stack, .uno-discard-stack { position: relative; display: flex; align-items: center; justify-content: center; min-width: 150px; min-height: 92px; }
+  .uno-discard-stack { position: relative; display: flex; align-items: center; justify-content: center; min-width: 150px; min-height: 92px; }
   .uno-discard-stack .uno-real-card { margin-left: -48px; transform: rotate(-2deg); }
   .uno-discard-stack .uno-real-card:first-child { margin-left: 0; }
   .uno-discard-stack .uno-real-card:nth-child(3n) { transform: rotate(3deg) translateY(-2px); }
-  .playing-card-stack-button, .uno-discard-stack-button { border: 0; background: transparent; cursor: pointer; padding: 2px 8px; }
-  .playing-card-stack-button:hover, .uno-discard-stack-button:hover { filter: brightness(1.12); }
-  .uno-card-history .uno-real-card { margin: 0; transform: none; }
+  .uno-discard-stack-button { border: 0; background: transparent; cursor: pointer; padding: 2px 8px; }
+  .uno-discard-stack-button:hover { filter: brightness(1.12); }
+  
 
   /* UNO color dot */
   .uno-color-dot {
@@ -2681,6 +2665,12 @@
     padding: 0.3rem 0.6rem;
     max-width: 220px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  .quick-phrase-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
   }
 
   /* Event log floating dock */

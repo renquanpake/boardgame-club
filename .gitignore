@@ -21,6 +21,10 @@ data-e2e/
 *-error.txt
 *.tsbuildinfo
 
+# tsc -b 会把 vite.config.ts 反向编译出 js/d.ts；真源是 .ts（项目约定）
+vite.config.js
+vite.config.d.ts
+
 # Personal agent memory — local only, never pushed
 .monkeycode/MEMORY.md
 .impeccable

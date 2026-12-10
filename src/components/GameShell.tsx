@@ -51,6 +51,12 @@ export function GameShell({
   const rootRef = useRef<HTMLDivElement>(null)
   const prevVisualStateRef = useRef<Record<string, unknown> | null>(null)
 
+  // Player names map — shared by the event-log effect below and the render pass
+  const playerNames = new Map<string, string>()
+  room?.seats.forEach((seat) => {
+    if (seat.userId) playerNames.set(seat.userId, seat.nickname ?? seat.userId)
+  })
+
   useEffect(() => {
     if (!state || !rootRef.current) return
     const current = state as Record<string, unknown>
@@ -106,11 +112,7 @@ export function GameShell({
     const generateEvents = () => {
       const events: Array<{ text: string; type: 'play' | 'pass' | 'bid' | 'vote' | 'mission' | 'reveal' | 'info' | 'round' | 'win'; userId?: string }> = []
 
-      // Build player names map from current room seats
-      const namesMap = new Map<string, string>()
-      room?.seats.forEach((seat) => {
-        if (seat.userId) namesMap.set(seat.userId, seat.nickname ?? seat.userId)
-      })
+      // Player names map shared with the render pass (playerNames above)
 
       // Check for new lastPlay in dou
       const prevLastPlay = prevState?.lastPlay as { userId: string; cards: unknown[]; type: string } | null
@@ -177,7 +179,7 @@ export function GameShell({
       if (currVoteResult && JSON.stringify(prevVoteResult) !== JSON.stringify(currVoteResult)) {
         const result = currVoteResult as { targetId: string; tied: boolean }
         events.push({
-          text: result.tied ? '投票平票，进入加赛' : `${nameOf(namesMap, result.targetId)}被淘汰`,
+          text: result.tied ? '投票平票，进入加赛' : `${nameOf(playerNames, result.targetId)}被淘汰`,
           type: 'vote',
         })
       }
@@ -200,12 +202,6 @@ export function GameShell({
     }
     prevStateRef.current = { ...currentState }
   }, [state, addGameEvent, room])
-
-  // Build player names map
-  const playerNames = new Map<string, string>()
-  room?.seats.forEach((seat) => {
-    if (seat.userId) playerNames.set(seat.userId, seat.nickname ?? seat.userId)
-  })
 
   // Determine waiting info
   const waitingInfo = (() => {
@@ -300,12 +296,9 @@ export function GameShell({
     )
   }
 
-  // Build the scene background style
-  const fallbackBg = theme.bg
-  const cssBg = theme.sceneCssBg
-  const sceneBgStyle: CSSProperties = theme.sceneImage
-    ? { backgroundImage: `url('${theme.sceneImage}')` }
-    : { background: cssBg ?? fallbackBg }
+  // Build the scene background style — every theme ships a sceneCssBg, so the
+  // old sceneImage escape hatch (always null) went away.
+  const sceneBgStyle: CSSProperties = { background: theme.sceneCssBg }
 
   const isFinished = (state.phase as string) === 'finished'
   const winners = (state.winners as string[]) ?? []

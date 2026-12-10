@@ -82,7 +82,7 @@ export function AppLayout() {
   return (
     <div className="min-h-screen bg-club-ink flex flex-col">
       {/* Header */}
-      <header className="car-corridor sticky top-0 z-40 bg-club-ink/92 backdrop-blur-xl shadow-[0_10px_30px_rgba(5,10,17,.45)]">
+      <header className="sticky top-0 z-40 bg-club-ink/92 backdrop-blur-xl shadow-[0_10px_30px_rgba(5,10,17,.45)]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           {/* Logo */}
           <NavLink to="/lobby" className="flex items-center gap-2 shrink-0">
@@ -176,7 +176,8 @@ export function AppLayout() {
         <Outlet />
       </main>
 
-      <ScenarioSwitcher />
+      {/* ponytail: the dev-scenario pill must never ship to real players. */}
+      {import.meta.env.DEV && <ScenarioSwitcher />}
       <ProfileEditor open={profileOpen} onClose={() => setProfileOpen(false)} />
     </div>
   )

@@ -45,6 +45,7 @@ export function RoomPage() {
   const [readyLoading, setReadyLoading] = useState(false)
   const [startLoading, setStartLoading] = useState(false)
   const [botLoading, setBotLoading] = useState(false)
+  const [memberLoading, setMemberLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [confirmAction, setConfirmAction] = useState<{ type: 'kick' | 'transfer'; userId: string; nickname: string } | null>(null)
   const [inviteOpen, setInviteOpen] = useState(false)
@@ -237,20 +238,20 @@ export function RoomPage() {
 
   const handleKickPlayer = async () => {
     if (!confirmAction || confirmAction.type !== 'kick') return
-    setBotLoading(true)
+    setMemberLoading(true)
     setError(null)
     const res = await kickPlayer(roomId, confirmAction.userId)
-    setBotLoading(false)
+    setMemberLoading(false)
     setConfirmAction(null)
     if (!res.ok) setError(res.reason || '移出失败')
   }
 
   const handleTransferHost = async () => {
     if (!confirmAction || confirmAction.type !== 'transfer') return
-    setBotLoading(true)
+    setMemberLoading(true)
     setError(null)
     const res = await transferHost(roomId, confirmAction.userId)
-    setBotLoading(false)
+    setMemberLoading(false)
     setConfirmAction(null)
     if (!res.ok) setError(res.reason || '移交房主失败')
   }
@@ -360,15 +361,15 @@ export function RoomPage() {
                       {isHost && !seat.isBot && !isMe && !seat.isHost && currentRoom.status === 'waiting' && (
                         <div className="mt-1 flex justify-center gap-2">
                           <button
-                            onClick={() => setConfirmAction({ type: 'kick', userId: seat.userId!, nickname: seat.nickname! })}
-                            disabled={botLoading}
+onClick={() => setConfirmAction({ type: 'kick', userId: seat.userId!, nickname: seat.nickname! })}
+                          disabled={memberLoading}
                             className="text-[10px] text-red-400 hover:text-red-300"
                           >
                             移出
                           </button>
                           <button
-                            onClick={() => setConfirmAction({ type: 'transfer', userId: seat.userId!, nickname: seat.nickname! })}
-                            disabled={botLoading}
+onClick={() => setConfirmAction({ type: 'transfer', userId: seat.userId!, nickname: seat.nickname! })}
+                          disabled={memberLoading}
                             className="text-[10px] text-club-brass hover:text-club-brass/80"
                           >
                             移交房主
@@ -492,7 +493,7 @@ export function RoomPage() {
       {confirmAction && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
-          onClick={() => !botLoading && setConfirmAction(null)}
+          onClick={() => !memberLoading && setConfirmAction(null)}
         >
           <div
             className="card-club max-w-xs space-y-4 p-5 shadow-2xl"
@@ -506,8 +507,8 @@ export function RoomPage() {
             <div className="flex gap-2">
               <Button
                 variant={confirmAction.type === 'kick' ? 'danger' : 'brass'}
-                onClick={confirmAction.type === 'kick' ? handleKickPlayer : handleTransferHost}
-                loading={botLoading}
+onClick={confirmAction.type === 'kick' ? handleKickPlayer : handleTransferHost}
+              loading={memberLoading}
                 full
               >
                 确认
