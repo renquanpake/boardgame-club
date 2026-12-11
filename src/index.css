@@ -874,8 +874,7 @@
     animation: badgePop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  @keyframes pageEnter {
-  }
+  
 
   @keyframes fadeIn {
     from { opacity: 0; }
@@ -932,6 +931,7 @@
 
   @keyframes heroReveal {
     0% { opacity: 0; transform: translateY(28px); filter: blur(12px); }
+    100% { opacity: 1; transform: translateY(0); filter: blur(0); }
   }
 
   @keyframes heroFadeUp {
@@ -994,8 +994,7 @@
     }
   }
 
-  @keyframes rippleSpin {
-  }
+  
 
   /* Star particles in center */
 
@@ -1220,8 +1219,7 @@
     animation: sceneEnter 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
-  @keyframes sceneEnter {
-  }
+  
 
   /* ─── Responsive scene adjustments ─── */
 

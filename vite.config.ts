@@ -12,22 +12,10 @@ export default defineConfig({
   },
   build: {
     target: 'es2020',
-    // Split stable vendor libraries into their own long-cacheable chunk so
-    // app-code updates don't force users to re-download React/Router/Zustand.
-    rollupOptions: {
-      output: {
-        // Long-cacheable vendor split: framework/runtime changes rarely, app
-        // code changes often — one invalidated vendor chunk re-downloads all
-        // of React on every deploy otherwise.
-        manualChunks(id) {
-          if (!id.includes('node_modules')) return undefined
-          if (id.includes('react-router') || id.includes('/react/') || id.includes('react-dom') || id.includes('scheduler')) return 'vendor-react'
-          if (id.includes('zustand')) return 'vendor-state'
-          if (id.includes('gsap')) return 'vendor-motion'
-          return 'vendor'
-        },
-      },
-    },
+    // No manualChunks: the react/react-dom/jsx-runtime export-name collision
+    // under manual splitting produced a prod bundle whose React namespace
+    // resolved to jsx-runtime (useState undefined, blank page). Rollup's
+    // default splitting is correct; e2e now covers :3001's dist directly.
   },
   test: {
     globals: true,
